@@ -211,7 +211,7 @@ YAMLの実行用Schemaにfieldを追加せず、無効部分の復元状態は�
 - `dsl4PreviewReloadOverlay`はruntimeとapp shellを必要とする
 - `dsl4SpeechAdvanceTypewriter`はruntimeを必要とする
 
-4.0.24から（公開前の候補）、includeはflagなしの正式な機能です。`build-dsl4`と`preview-dsl4`は、entry sourceが
+4.0.24から（公開版では4.0.29以降）、includeはflagなしの正式な機能です。`build-dsl4`と`preview-dsl4`は、entry sourceが
 top-levelに`include`を宣言したときだけSource Graph経路で合成し、宣言しない台本は単一sourceとして読みます。
 判定は`src/dsl4/source-include-detection.ts`の`dsl4SourceDeclaresIncludes`に一本化されています。
 graph上限の`--max-source-files`、`--max-total-source-bytes`、`--max-include-depth`は任意で、省略時は

@@ -446,7 +446,7 @@ npx --no-install turbowarp-kamishibai build-dsl4 \
   --control-profile production --channel bundled --replace-existing
 ```
 
-主台本が`include`を宣言していれば、4.0.24（公開前の候補）以降のCLIは追加の指定なしで合成します。
+主台本が`include`を宣言していれば、4.0.24以降（公開版では4.0.29以降）のCLIは追加の指定なしで合成します。
 graph上限は任意で、省略時は64ファイル、合計4 MiB、深さ32です。4.0.23以前のCLIでは
 `--enable-source-includes`と`--max-source-files`、`--max-total-source-bytes`、`--max-include-depth`も指定します。
 

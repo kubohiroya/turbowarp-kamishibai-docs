@@ -11,7 +11,7 @@
       "example": "include:\n  - chapters/opening.k4.yml\n  - chapters/ending.k4.yml",
       "notes": [
         "`include`はJSON Schemaのfieldではなく、Schema検証前に処理されます。",
-        "4.0.24（公開前の候補）からは、起点の台本がtop-levelに`include`を宣言したときだけ合成し、機能フラグやCLIの指定は要りません。4.0.23以前は`--enable-source-includes`などで明示的に有効にします。",
+        "4.0.24（公開版では4.0.29）からは、起点の台本がtop-levelに`include`を宣言したときだけ合成し、機能フラグやCLIの指定は要りません。4.0.23以前は`--enable-source-includes`などで明示的に有効にします。",
         "pathは記述したファイルを基準にproject内へ解決し、循環、重複宣言、root外path、件数・byte数・深さの上限違反はエラーになります。",
         "`kamishibai`は起点の台本だけに書きます。"
       ]
@@ -793,7 +793,8 @@
           "summary": "Scratch／TurboWarpのmessageを送り、そのmessageで開始されたreceiver threadがすべて終了するまで待ちます。",
           "example": "broadcastMessageAndWait:\n  stableId: play-mini-game\n  message: playMiniGame",
           "notes": [
-            "receiverが終了しない場合は台本も次のactionへ進みません。有限時間で完了する処理へ使用します。"
+            "receiverが終了しない場合は台本も次のactionへ進みません。有限時間で完了する処理へ使用します。",
+            "4.0.39以降は`saveSafe: true`を指定できます。そのmessageで動くscriptがセーブポイントで戻すべき状態を残さないという作者の宣言で、このactionの後でもセーブできます。復元ではmessageを送り直しません。指定しない場合、このactionを実行した後のセーブは拒否されます。"
           ]
         },
         {
@@ -952,17 +953,6 @@
             "再生音量の省略時は現在値を保持します。setVolumeはvolumeを指定します。ブロックではVALUE欄を使用し、再生用VOLUME欄を空にします。",
             "loopの周回ごとにはfadeOutせず、stopで指定秒数を待って停止します。scene終了時は即時解放です。",
             "CORSとブラウザのautoplay許可に従い、拒否はK4-AUDIO-AUTOPLAYとして診断します。詳細は[音声再生ガイド](dsl-4.0-audio-guide.md)を参照してください。"
-          ]
-        },
-        {
-          "pointer": "#/$defs/gotoSegmentAction",
-          "order": 85,
-          "title": "`gotoSegment`",
-          "summary": "4.0.24（公開前の候補）で廃止します。以前はpublication manifestで宣言した次の章へ移りました。",
-          "example": "gotoSegment: chapter2",
-          "notes": [
-            "4.0.24以降は、台本の分割は`include`、ファイルをまたぐ場面の移動は`goto`で書きます。合成後はすべてのsceneが一つの名前空間に入り、変数も物語全体で引き継がれます。",
-            "この項目は固定した公開版のSchemaに残っているため掲載しています。新しい台本では使いません。"
           ]
         }
       ]
