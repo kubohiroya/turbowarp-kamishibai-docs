@@ -40,8 +40,8 @@ test('pins the upstream DSL 4.0 Schema with its source and SHA-256', () => {
 
 test('covers every top-level field and every Schema action with validated annotations', () => {
   assert.deepEqual(validateReferenceInputs({schema, annotations}), {
-    actionCount: 37,
-    annotationCount: 119,
+    actionCount: 36,
+    annotationCount: 118,
     topLevelFieldCount: 16,
   });
 });
@@ -105,7 +105,8 @@ test('generates the checked-in reference byte-for-byte deterministically', () =>
   assert.match(generated, /include:\n  - chapters\/opening\.k4\.yml/u);
   assert.match(generated, /JSON Schemaのfieldではなく/u);
   assert.match(generated, /top-levelに`include`を宣言したときだけ/u);
-  assert.match(generated, /4\.0\.24（公開前の候補）で廃止します/u);
+  assert.doesNotMatch(generated, /gotoSegment/u);
+  assert.match(generated, /saveSafe: true/u);
   assert.doesNotMatch(generated, /DSL 3\.[12]|kamishibai=3\.[12]/u);
 });
 

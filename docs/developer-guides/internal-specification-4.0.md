@@ -208,7 +208,7 @@ pathはproject rootから脱出できず、source suffixも検査します。cyc
 
 `createDsl4SourceGraphFrontend(sourceFrontend)`は、entry sourceがtop-levelに`include`を宣言したときだけ使います。
 判定は`src/dsl4/source-include-detection.ts`の`dsl4SourceDeclaresIncludes`に一本化され、build、asset audit／lock、
-Nodeとbrowserのpreviewが共有します。4.0.24から（公開前の候補）feature flagは要りません。
+Nodeとbrowserのpreviewが共有します。4.0.24から（公開版では4.0.29以降）feature flagは要りません。
 各nodeへrestricted YAML policyを適用し、named declarationとsingletonを一つへ構成します。
 root優先や後勝ち規則はありません。構成後のcanonical sourceにも明示上限を適用し、その後は単一sourceと
 同じfrontendへ渡します。
