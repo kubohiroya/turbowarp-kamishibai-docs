@@ -2205,7 +2205,11 @@
           "required": ["message"],
           "properties": {
             "stableId": {"$ref": "#/$defs/stableId"},
-            "message": {"type": "string", "minLength": 1}
+            "message": {"type": "string", "minLength": 1},
+            "saveSafe": {
+              "type": "boolean",
+              "description": "Declares that the scripts this message starts leave no state a save point must restore, so a save may hold this action. Restore never sends the message again."
+            }
           }
         }
       ]
@@ -3044,12 +3048,6 @@
       "required": ["goto"],
       "properties": {"goto": {"$ref": "#/$defs/sceneReferenceArgs"}}
     },
-    "gotoSegmentAction": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["gotoSegment"],
-      "properties": {"gotoSegment": {"$ref": "#/$defs/id"}}
-    },
     "branchAction": {
       "type": "object",
       "additionalProperties": false,
@@ -3254,7 +3252,6 @@
         {"$ref": "#/$defs/broadcastMessageAndWaitAction"},
         {"$ref": "#/$defs/transitionAction"},
         {"$ref": "#/$defs/gotoAction"},
-        {"$ref": "#/$defs/gotoSegmentAction"},
         {"$ref": "#/$defs/branchAction"},
         {"$ref": "#/$defs/setVariableAction"},
         {"$ref": "#/$defs/changeVariableAction"},
