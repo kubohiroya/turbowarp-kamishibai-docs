@@ -125,6 +125,10 @@ test('gives each current 4.0 guide its reviewed release scope', () => {
       assert.ok(source.includes(currentSurfaces.samples.runtime.version), document.sourceFilename);
       continue;
     }
+    if (document.sourceFilename === 'save-and-resume-4.0.md') {
+      assert.match(source, /4\.0\.40/u);
+      continue;
+    }
     if (document.sourceFilename === 'dsl-4.0-audio-guide.md') {
       assert.match(source, /4\.0\.0-rc\.39/u);
       assert.match(source, /rc\.38以前は未対応/u);

@@ -143,6 +143,8 @@ rc.56のStandard SB3では、これらを含む拡張が「Kamishibai DSL 4.0 Ru
 
 長押しすると複数の場面を飛ばすことがあります。画面が変わるまで、次のキーは押さないでください。
 
+ここに挙げたキーは一例です。作品によって割り当てが違い、一つ前のアクションやシーンへ戻るキーを用意した作品もあります。4.0.40以降の作品では、再生中に`Esc`で開く[再生設定画面](#playback-settings)の「キー操作」で、その作品のキーを確かめたり、押しやすいキーに割り当て直したりできます。戻るキーの動きは[セーブと続きからの再生](save-and-resume-4.0.md)で説明します。
+
 ## 再生設定画面 {#playback-settings}
 
 4.0.1から、再生する人が変えられる設定を一つの画面にまとめました。次の二つの方法で開きます。
@@ -158,13 +160,17 @@ rc.56のStandard SB3では、これらを含む拡張が「Kamishibai DSL 4.0 Ru
 | BGM                                 | オン／オフと音量（0〜100）。鳴っている音にもすぐ効く | この端末に保存する           |
 | 効果音                              | オン／オフと音量（0〜100）                           | この端末に保存する           |
 | カメラ、Teachable Machineの計算方式 | それぞれの設定パネルを開く                           | 各パネルの設定に従う         |
+| キー操作（4.0.40以降、再生中だけ）  | 作品が使う操作ごとのキーの確認と割り当て直し         | このブラウザーに保存する     |
+| セーブデータ（4.0.40以降）          | セーブデータ一覧を開き、保存・再生・削除・終了をする | このブラウザーに保存する     |
+
+4.0.40以降では、再生中に`Esc`で開いたとき、BGMと効果音の音量がいつも出ます。タイトル画面から開いたときは、従来どおり作品が使うものだけが出ます。セーブデータ一覧とキー操作の使い方は[セーブと続きからの再生](save-and-resume-4.0.md)を参照してください。
 
 - スキップの上書きは「台本の設定に戻す」で外せます。別の作品を読み込んだときも台本の設定に戻ります。
 - 作品が独自に`Esc`を使っていても、再生中の`Esc`はこの画面を開きます。文字を入力している間や、カメラ・計算方式・エラーの画面を操作している間は開きません。
 - フォルダーから開いた台本のWebプレビューでは、`Esc`でこの画面は開きません。
 - 音量を保存できない環境（プライベートブラウズなど）でも、ページを開いている間は設定が効きます。
 
-仕様の詳細はAppの[再生設定画面の設計](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/main/docs/design/dsl-4-playback-settings.md)と[4.0.1のリリースノート](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/main/docs/releases/v4.0.1.md)を参照してください。
+仕様の詳細はAppの[再生設定画面の設計](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/main/docs/design/dsl-4-playback-settings.md)、[4.0.1のリリースノート](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/main/docs/releases/v4.0.1.md)、[4.0.40のリリースノート](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/main/docs/releases/v4.0.40.md)を参照してください。
 
 ## カメラとポーズを使う
 
@@ -203,6 +209,7 @@ rc.56のStandard SB3では、これらを含む拡張が「Kamishibai DSL 4.0 Ru
 ## 終える・もう一度見る
 
 - 同じ作品を最初から見る: ページを再読み込みし、タイトル画面から始める
+- 途中でやめて、あとで続きを見る: 4.0.40以降の作品では、再生中に`Esc`→「セーブデータ一覧」→「保存」で今の場面を残せる。手順は[セーブと続きからの再生](save-and-resume-4.0.md)を参照する
 - 別の作品を見る: [作品一覧](https://kubohiroya.github.io/turbowarp-kamishibai-samples/)へ戻る
 - 完全に終了する: タブを閉じ、カメラ使用中の表示が消えたことを確かめる
 
