@@ -96,6 +96,19 @@
           ]
         },
         {
+          "pointer": "#/properties/constants",
+          "order": 85,
+          "title": "`constants` — 台本定数",
+          "summary": "再生中に変わらない名前付きの値（文字列・数値・真偽値）を宣言します。`{constant: 名前}`で参照し、Schema検証と意味検証の前に宣言した値へ置き換えます。",
+          "example": "useRyoshi: false\nsuitorName: 入江の漁師",
+          "exampleContext": "`constants` fieldの値:",
+          "notes": [
+            "参照できるのは`invalidate`と`if`の`condition`、`compare`の`left`・`right`、台詞・字幕の式（`interpolate`）の中、`repeat`・`forEach`の本体の値を書ける引数です。",
+            "宣言のない名前や型の合わない定数は`K4-CONSTANT-001`で拒否します。条件が`false`になった`invalidate`の本体の中の参照は置き換えず、検査もしません。",
+            "公開版では4.0.51以降で使えます（4.0.47で追加）。それより前のruntimeは未知の最上位keyとして拒否します。"
+          ]
+        },
+        {
           "pointer": "#/properties/loading",
           "order": 90,
           "title": "`loading` — 読み込み画面",
@@ -157,6 +170,19 @@
           "summary": "BGMを切り替えるときのcrossfadeの作品既定値を指定します。`bgm` actionの`transition`が既定値を上書きします。",
           "example": "bgm:\n  transition:\n    effect: crossfade\n    seconds: 1.5\n    curve: equalPower",
           "exampleContext": "`audio` fieldの値:"
+        },
+        {
+          "pointer": "#/properties/localization",
+          "order": 155,
+          "title": "`localization` — 言語稿",
+          "summary": "既定言語と、言語ごとの言語稿（`.k4.yml`）への相対パスを宣言します。言語稿の`lines`に台詞ごとの字幕と録音素材、`labels`に`setText`の表示文を書きます。",
+          "example": "default: ja\ntracks:\n  ja: tracks/ja.k4.yml\n  en: tracks/en.k4.yml",
+          "exampleContext": "`localization` fieldの値:",
+          "notes": [
+            "観客は再生設定で字幕と音声の言語を個別に選べます。再生中の変更は次の台詞から反映されます。",
+            "共通台本では`Actor.say`の`lineId`と`Actor.setText`の`labelId`で言語稿の項目を参照します。単言語作品は従来どおり`text`で書けます。",
+            "公開版では4.0.45以降のSchemaに含まれます。作成手順はAppリポジトリの`docs/dsl4-localized-story-authoring.md`を参照してください。"
+          ]
         },
         {
           "pointer": "#/properties/viewport",
@@ -850,6 +876,20 @@
           "example": "poseInputToChangeScene:\n  wave: greeting\n  jump: celebration"
         },
         {
+          "pointer": "#/$defs/choiceAction",
+          "order": 125,
+          "title": "`choice`",
+          "summary": "キー・タッチ・ポーズを一つのactionで同時に待ち、最初に届いた入力のoptionの`scene`へ移動します。各optionは`scene`と、`key`または`touch`の少なくとも一方を持ちます。",
+          "example": "choice:\n  options:\n    stairs:\n      scene: upstairs\n      key: KeyA\n      touch: StairsButton\n      pose: raiseRight\n      variables:\n        - changeVariable: {name: courage, by: 1}\n    door: {scene: outside, key: KeyB, touch: DoorButton}",
+          "notes": [
+            "`pose`だけのoptionは拒否します。カメラが使えない環境でもキーかタッチで選べるようにするためです。`pose`を使うsceneには`recognitionModel`が必要です。",
+            "二つのoptionが同じキー・actor・pose labelを使うと`K4-CHOICE-001`で拒否します。",
+            "optionの`variables`（最大16件）は、選ばれたoptionの分だけ`choice`の完了と同時に確定します。取り消し・中断・失敗では何も変わりません。",
+            "選択肢の文言は`choice`自体ではなく`Actor.setText`で表示します。timeoutはありません。",
+            "公開版では4.0.45以降で使えます。optionの`variables`は4.0.51以降です。"
+          ]
+        },
+        {
           "pointer": "#/$defs/stopBgmAction",
           "order": 130,
           "title": "`stopBgm`",
@@ -995,7 +1035,8 @@
           "example": "Hero.say:\n  text: こんにちは！\n  closePolicy: advance-or-timeout\n  styles:\n    - Typing\n    - Hero style\n  startSound: GreetingVoice",
           "notes": [
             "`closePolicy`とaction内の`seconds`／`waitFor`は併用できません。",
-            "`closePolicy`はトップレベルの`bubbleClosePolicies`に存在する名前を参照します。"
+            "`closePolicy`はトップレベルの`bubbleClosePolicies`に存在する名前を参照します。",
+            "多言語作品では`text`の代わりに`lineId`を書き、言語稿の`lines`にある字幕と録音を参照します。`lineId`を使う場合も`closePolicy`・`seconds`・`waitFor`のいずれかが必要です。"
           ]
         },
         {
@@ -1038,7 +1079,10 @@
           "order": 100,
           "title": "`Actor.setText`",
           "summary": "SVG Text actorの本文と名前付きstyleを更新します。`text`は文字列、またはrubyを含められるcontent runの並びです。旧Text Assetの更新命令ではありません。",
-          "example": "Caption.setText:\n  text:\n    - むかしむかし、\n    - ruby: {base: 竹取, reading: たけとり}\n    - の翁がいました。\n  style: title"
+          "example": "Caption.setText:\n  text:\n    - むかしむかし、\n    - ruby: {base: 竹取, reading: たけとり}\n    - の翁がいました。\n  style: title",
+          "notes": [
+            "多言語作品では`text`の代わりに`labelId`を書き、言語稿の`labels`にある表示文を使います。`text`と`labelId`はどちらか一方だけを書きます。"
+          ]
         },
         {
           "pointer": "#/$defs/poseAction",
