@@ -376,7 +376,7 @@ tekona/
 | ------------------------------------------- | ------------------------------------- | ------ |
 | 手児奈・8人の求婚者の絵                      | Samples（`stories/tekona/assets`）     | 仮素材（SVG）あり |
 | 5人をオフにしたベース作品（`tekona-workshop-blocks-4.0.sb3`） | Samples（`stories/tekona`）  | **要作成**。空き枠（`suitor-NN`）をやめ、5の注記の構成で作り直す。取り込みを囲める版のAppが必要 |
-| デモ・救済用の作品（`tekona-4.0.sb3`）      | Samples                               | 作り直し済み（作業ブランチ。公開はApp 4.0.50の公開後） |
+| デモ・救済用の作品（`tekona-4.0.sb3`）      | Samples                               | 作り直し済み（作業ブランチ。公開はApp 4.0.51の公開後） |
 | 作品紹介ページと当日の再生用URL             | Samples（作品一覧に掲載済み）          | 再生用URLは要確認（参加者向け資料1.2） |
 | 3人（里の若者・国府の役人・都の貴族）のポーズモデル | Samples（`resources/tekona-workshop/pose-dataset-plan.md`） | 未着手。デモで認識を見せる場合に必要 |
 | 救済用ポーズモデル（5人分）                 | スタッフ事前作成                      | 未着手 |
@@ -410,10 +410,10 @@ tekona/
    | --- | --- |
    | 取り込みの区間・台本定数・視聴順の記録を載せたApp 4.0.47の凍結（生成済みランタイムの再生成を含む） | 済み（Appのmainへマージ済み） |
    | Appのマージ | 済み |
-   | Appのリリース（4.0.47の公開前にmainが4.0.50へ進んだため、4.0.47の内容を含む4.0.50として公開。`v4.0.50`でGitHub Release・npm・Pagesが流れる） | 未着手 |
+   | Appのリリース（4.0.47の公開前にmainが進んだため、4.0.47〜4.0.50の内容を含む4.0.51として公開。`v4.0.51`でGitHub Release・npm・Pagesが流れる） | 未着手 |
    | Samplesの`tekona.k4.yml`に5人の定数を加え、取り込み・ポーズ認識・継橋の`shown`を定数で囲む／参照する | 済み（Samples作業ブランチ） |
    | Samplesの`build-tekona`から空き枠の生成を外す。4.0.47の候補で全成果物をプレビュー生成し、5人とも off／1人だけ on の両方を確かめる | 済み（Samples作業ブランチ） |
-   | App 4.0.50の公開後、Samplesで`pnpm update:app-release`と`pnpm update:dsl4-artifacts`を流し、SB3をRelease添付（`pnpm sb3:publish`） | 未着手 |
+   | App 4.0.51の公開後、Samplesで`pnpm update:app-release`と`pnpm update:dsl4-artifacts`を流し、SB3をRelease添付（`pnpm sb3:publish`） | 未着手 |
    | 公開Plus Editorで、定数のフォームでの切り替え・反映・保存・再読み込みと、5人の取り込みの灰色表示を確かめる | 未着手 |
 
    取り込みを囲める版が開催に間に合わない場合は、5人の場面の中身全体を「この部分を使う：🚫 オフ」で囲む方式に切り替えます（現行の公開版で動く）。
