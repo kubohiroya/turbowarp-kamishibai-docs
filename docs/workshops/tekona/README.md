@@ -56,7 +56,7 @@ Copyright © 2026 Hiroya Kubo. All rights reserved.
 この改訂で空き枠をやめ、眠っている5人の求婚者から選んでオンにし、そのモデルを参加者が作る方式に変えました。
 
 - 参加者は台本の文字を書かず、共通の文書のモデルのURLと、求婚者ごとの台本定数（`useRyoshi`など）の2か所を変える
-- 5人を場面ごとオフにするため、Appに「この部分を使う」で取り込み（include）を囲む機能と、真偽値の台本定数でその区間を切り替える機能を加えた（App側の作業ブランチ、未公開）
+- 5人を場面ごとオフにするため、Appに「この部分を使う」で取り込み（include）を囲む機能と、真偽値の台本定数でその区間を切り替える機能を加えた（[App 4.0.51](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.51)で公開済み。[Samples #354](https://github.com/kubohiroya/turbowarp-kamishibai-samples/pull/354)で反映し、[ワークショップ用SB3](https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261130-a195cec4/tekona-workshop-blocks-4.0.sb3)を公開済み）
 - Samplesの手児奈に巻き戻しのキー（↑・←）を加え、公開App 4.0.45へ追従した（Samples側の作業ブランチ）
 - 用意済みの5人のモデル（未作成だった）を、参加者が作ることになる
 
