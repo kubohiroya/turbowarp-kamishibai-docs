@@ -15,7 +15,8 @@ export const documentUpdatedAt = Object.freeze({
   'executive-summary-kids.md': '2026-08-08',
   'executive-summary-kids-4.0.md': '2026-10-19',
   'user-guide.md': '2026-08-08',
-  'user-guide-4.0.md': '2026-10-24',
+  'user-guide-4.0.md': '2026-11-30',
+  'save-and-resume-4.0.md': '2026-11-30',
   'dsl-manual.md': '2026-08-08',
   'command-reference.md': '2026-08-08',
   'history.md': '2026-08-04',
@@ -104,6 +105,14 @@ export const documentCollections = [
         audience: '初めてサンプル作品を試す方・進行役',
         description:
           '4.0のサンプル作品を開き、キー・タッチ・ポーズで進め、困ったときに戻る方法を順番に説明します。',
+      },
+      {
+        sourceFilename: 'save-and-resume-4.0.md',
+        version: '4.0',
+        title: '紙芝居アプリ 4.0 セーブと続きからの再生',
+        audience: '作品を見る方・進行役',
+        description:
+          '4.0.40以降の作品で、今の場面を保存して続きから見る方法、戻るキー、キーの割り当て直しを説明します。',
       },
     ],
   },

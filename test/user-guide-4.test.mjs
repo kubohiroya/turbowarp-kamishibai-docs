@@ -129,3 +129,25 @@ test('explains legacy sealed refusal and preserves source and compiled recovery'
   assert.match(developerGuide, /--distribution-profile compiled/u);
   assert.match(developerGuide, /\{#compiled-sealed-rc51\}/u);
 });
+
+test('publishes the 4.0.40 save and resume guide for audiences', () => {
+  const entry = documentationConfig.documents.find(
+    ({sourceFilename}) => sourceFilename === 'save-and-resume-4.0.md',
+  );
+  assert.ok(entry);
+  assert.equal(entry.version, '4.0');
+
+  const saveGuide = read('docs/user-guides/save-and-resume-4.0.md');
+  for (const expected of [
+    '4.0.40',
+    '最初から再生',
+    'セーブデータ一覧',
+    '保存できませんでした',
+    '32件',
+    'キー操作',
+    '台本の設定に戻す',
+  ]) {
+    assert.match(saveGuide, new RegExp(expected, 'u'));
+  }
+  assert.match(guide, /save-and-resume-4\.0\.md/u);
+});

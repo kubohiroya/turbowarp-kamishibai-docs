@@ -23,6 +23,7 @@ const expectedCollections = {
     'executive-summary-kids-4.0.md',
     'user-guide.md',
     'user-guide-4.0.md',
+    'save-and-resume-4.0.md',
   ],
   'dsl-3.2-guides': ['dsl-manual.md', 'command-reference.md', 'history.md'],
   'block-author-guides': ['dsl-4.0-block-author-guide.md'],
