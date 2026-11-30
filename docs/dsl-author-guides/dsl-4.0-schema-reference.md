@@ -11,8 +11,8 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 増やすときに[紙芝居DSL 4.0 台本作成ガイド](dsl-4.0-author-guide.md)の必要な節をお読みください。
 
 文書状態: **固定実装基準を説明するSchemaリファレンス（正式リリースの操作資料ではない）**\
-Schema固定commit: [`d6e3851`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/d6e3851a4b45e3e3d3f587726010600e0eb5c172)\
-Schema SHA-256: `68440aeb2ab2aafd3d96303ff021b86de2d95c8db8b29313d1b9185ce257326f`
+Schema固定commit: [`c1e9c01`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/c1e9c019553c65039f566c5ca747bfdca40c3213)\
+Schema SHA-256: `aa0d86bb92d9b39fb63ae3dc9127fc53eb61a748684ce08d6cd4980dae46c085`
 
 > **権威関係と配布状態:** このSchemaの出典は上記の固定commitです。
 > 現在の公開版と配布状況は[4.0の入口](https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/)で確認してください。
@@ -22,7 +22,7 @@ Schema SHA-256: `68440aeb2ab2aafd3d96303ff021b86de2d95c8db8b29313d1b9185ce257326
 
 ## このリファレンスについて
 
-この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/d6e3851a4b45e3e3d3f587726010600e0eb5c172/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
+この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/c1e9c019553c65039f566c5ca747bfdca40c3213/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
 決定的に生成しています。型、必須性、既定値、数値範囲、列挙値、patternはSchemaから取得し、説明、掲載順、
 注意事項、例はAnnotationで管理します。Schemaで定義される項目についてSchemaと生成物が異なる場合はSchemaを
 優先します。include文はSchema検証前に処理されるためJSON Schema外であり、固定した表層仕様と実装に基づいて掲載します。
@@ -34,8 +34,8 @@ Schema SHA-256: `68440aeb2ab2aafd3d96303ff021b86de2d95c8db8b29313d1b9185ce257326
 
 - 上流repository: [`kubohiroya/turbowarp-kamishibai-app`](https://github.com/kubohiroya/turbowarp-kamishibai-app)
 - Schema path: `schema/dsl-4.schema.json`
-- 上流commit日時: `2026-11-28T22:00:46Z`
-- 掲載範囲: トップレベル16 field、action 36種類、Annotation 118項目
+- 上流commit日時: `2026-11-30T14:23:39Z`
+- 掲載範囲: トップレベル18 field、action 37種類、Annotation 121項目
 - 更新方法: `pnpm docs:dsl4:sync -- --repository ../turbowarp-kamishibai-app --commit <commit>`
 - 差分確認: `pnpm docs:dsl4:check`
 
@@ -230,6 +230,27 @@ score: 0
 ready: false
 ```
 
+### `constants` — 台本定数
+
+再生中に変わらない名前付きの値を定義します。値は文字列、有限の数値、真偽値に限定されます。`{constant: 名前}`で参照し、検証の前に宣言した値へ置き換えます。
+
+Schema位置: `#/properties/constants`
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| 任意のID key | 任意 | 文字列 または 数値 または 真偽値（`variableValue`） | — |
+
+- 真偽値の定数は、`invalidate`（「この部分を使う」）の`condition`と`if`の条件に書けます。最上位の`invalidate`で`include`を囲む場合は、その`invalidate`と同じ文書に宣言した定数を使います。
+- 台詞などの文字列の引数では`{interpolate: {constant: 名前}}`のように式の中に書きます。宣言のない名前と型の合わない定数は`K4-CONSTANT-001`で拒否します。
+- App 4.0.47以降が対応します。
+
+`constants` fieldの値:
+
+```yaml
+useRyoshi: false
+suitorName: 入江の漁師
+```
+
 ### `loading` — 読み込み画面
 
 asset準備中に表示する背景と、一つ以上のcostume列を指定します。
@@ -339,7 +360,7 @@ Schema位置: `#/properties/scenes`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| 任意のID key | 1件以上 | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`）の配列（`actions`） または object（`longScene`）（`scene`） | — |
+| 任意のID key | 1件以上 | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または object（`choiceAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`）の配列（`actions`） または object（`longScene`）（`scene`） | — |
 
 `scenes` fieldの値:
 
@@ -417,6 +438,29 @@ width: 360
 height: 640
 orientation: portrait
 fit: contain
+```
+
+### `localization` — 言語別の台詞
+
+既定の言語と、言語ごとの言語稿（台詞の字幕と録音の素材ID）の入口を宣言します。共通台本の発話は`lineId`で言語稿の台詞を参照します。
+
+Schema位置: `#/properties/localization`
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `default` | 必須 | 文字列（`localizedLocale`） | pattern `^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$` |
+| `tracks` | 必須 | mapping | 1 field以上 |
+
+- 観客は再生設定で字幕と音声を個別に選べます。初期値はブラウザの優先言語に従います。
+- App 4.0.44以降が対応します。
+
+`localization` fieldの値:
+
+```yaml
+default: ja
+tracks:
+  ja: tracks/ja.k4.yml
+  en: tracks/en.k4.yml
 ```
 
 ## asset種別
@@ -1764,7 +1808,7 @@ Schema位置: `#/$defs/actions`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| 各項目 | 任意件数 | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`） | — |
+| 各項目 | 任意件数 | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または object（`choiceAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`） | — |
 
 Schemaで検証できる値の例:
 
@@ -1785,7 +1829,7 @@ Schema位置: `#/$defs/longScene`
 | `recognitionMode` | 任意 | `pose` / `image` | — |
 | `posePreview` | 任意 | object（`scenePosePreview`） | 未知field不可 |
 | `entryTransition` | 任意 | 数値 または object または object（`visualTransition`） | — |
-| `actions` | 必須 | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`）の配列（`actions`） | — |
+| `actions` | 必須 | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または object（`choiceAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`）の配列（`actions`） | — |
 
 - `posePreview`はそのsceneだけの非stickyな上書きです。次のsceneに指定がなければstory既定へ戻ります。
 - `recognitionModel`は`kind: recognitionModel`のasset IDを参照します。旧名の`poseModel`は受理しません。
@@ -1812,7 +1856,7 @@ Schema位置: `#/$defs/scene`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| 形式1 | いずれか一つ | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`）の配列（`actions`） | — |
+| 形式1 | いずれか一つ | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または object（`choiceAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`）の配列（`actions`） | — |
 | 形式2 | いずれか一つ | object（`longScene`） | 未知field不可 |
 
 Schemaで検証できる値の例:
@@ -1829,7 +1873,7 @@ Schema位置: `#/$defs/scenes`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| 任意のID key | 1件以上 | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`）の配列（`actions`） または object（`longScene`）（`scene`） | — |
+| 任意のID key | 1件以上 | object（`stageAction`） または object（`presentationEffectAction`） または object（`bgmAction`） または object（`stopBgmAction`） または object（`setBgmVolumeAction`） または object（`soundAction`） または object（`audioAction`） または object（`audioControlAction`） または object（`videoAction`） または object（`videoControlAction`） または object（`waitAction`） または object（`debuggerAction`） または object（`broadcastMessageAndWaitAction`） または object（`transitionAction`） または object（`gotoAction`） または object（`branchAction`） または object（`setVariableAction`） または object（`changeVariableAction`） または object（`toggleVariableAction`） または object（`keyInputAction`） または object（`touchInputAction`） または object（`poseInputAction`） または object（`imageInputAction`） または object（`choiceAction`） または mapping（`showAction`） または mapping（`setTransparencyAction`） または mapping（`moveToAction`） または mapping（`animateAction`） または mapping（`sayAction`） または mapping（`thinkAction`） または mapping（`setSkinAction`） または mapping（`hideAction`） または mapping（`setLayerAction`） または mapping（`loopAction`） または mapping（`setTextAction`） または mapping（`poseAction`） または mapping（`customActorAction`）（`action`）の配列（`actions`） または object（`longScene`）（`scene`） | — |
 
 - YAML 1.2一般ではmappingのkey順にapplication上の意味はありません（[YAML 1.2.2 Mapping Key Order](https://yaml.org/spec/1.2.2/#3221-mapping-key-order)）。DSL 4.0は固有規則として、source YAMLのserialization treeに現れるpair順をscene順として使用します。JSON Schemaはmappingのshapeを検証しますが、この順序セマンティクスは検証しません。
 - scene keyをsortするformatter、serializer、editorを使用しないでください。並べ替え後もSchema検証には成功しますが、台本の実行順が変わります。
@@ -2172,6 +2216,39 @@ Schemaで検証できる値の例:
 poseInputToChangeScene:
   wave: greeting
   jump: celebration
+```
+
+### `choice`
+
+キー・touch・ポーズを同時に待ち、最初に選ばれた選択肢のsceneへ移ります。選択肢ごとに、選ばれたときのstory変数の更新を書けます。
+
+Schema位置: `#/$defs/choiceAction`
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `choice` | 必須 | object（`choiceArgs`） | 未知field不可 |
+
+引数の詳細:
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `options` | 必須 | mapping | 1 field以上、16 field以下 |
+
+- どの選択肢にも`key`か`touch`が必要です。`pose`だけの選択肢は書けないため、cameraがなくても必ず選べます。
+- `variables`の更新は選択の確定と同時に反映します。取り消しや失敗で終わった選択では何も変えません（App 4.0.51以降）。
+
+Schemaで検証できる値の例:
+
+```yaml
+choice:
+  options:
+    stairs:
+      scene: upstairs
+      key: KeyA
+      variables:
+        - changeVariable: {name: courage, by: 1}
+    door: {scene: outside, key: KeyB, touch: Door}
 ```
 
 ### `stopBgm`
@@ -2536,24 +2613,7 @@ Schema位置: `#/$defs/sayAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| key pattern `^[\p{L}_][\p{L}\p{N}_-]*\.say$` | 1件以上 | object（`speechArgs`） | 未知field不可 |
-
-引数の詳細:
-
-| field／形式 | 必須性 | 型 | 既定値・制約 |
-| --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
-| `text` | 必須 | 文字列 または 文字列 または object（`rubyContentRun`）（`contentRun`）の配列（`contentRuns`） または object（`textInterpolation`）（`bodyText`） | — |
-| `closePolicy` | 任意 | 文字列（`bubbleStyleName`）（`bubbleClosePolicyName`） | — |
-| `seconds` | 任意 | 数値 | 0以上 |
-| `waitFor` | 任意 | 固定値 `advance` | — |
-| `styles` | 任意 | 文字列（`bubbleStyleName`）の配列 | 1項目以上 |
-| `characterIntervalSeconds` | 任意 | 数値 | 0より大きい |
-| `startSound` | 任意 | 文字列（`literalId`）（`assetId`） | — |
-| `characterSound` | 任意 | 文字列（`literalId`）（`assetId`） | — |
-| `noSoundCharacters` | 任意 | 文字列 | 1文字以上 |
-| `restCharacters` | 任意 | 文字列 | 1文字以上 |
-| `restCharacterIntervalSeconds` | 任意 | 数値 | 0より大きい |
+| key pattern `^[\p{L}_][\p{L}\p{N}_-]*\.say$` | 1件以上 | object（`sayArgs`） | — |
 
 - `closePolicy`とaction内の`seconds`／`waitFor`は併用できません。
 - `closePolicy`はトップレベルの`bubbleClosePolicies`に存在する名前を参照します。
@@ -2716,14 +2776,15 @@ Schema位置: `#/$defs/setTextAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| key pattern `^[\p{L}_][\p{L}\p{N}_-]*\.setText$` | 1件以上 | object（`setTextArgs`） | 未知field不可 |
+| key pattern `^[\p{L}_][\p{L}\p{N}_-]*\.setText$` | 1件以上 | object または object（`setTextArgs`） | 未知field不可 |
 
 引数の詳細:
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
+| `labelId` | 任意 | 文字列（`id`）（`localizedLineId`） | — |
 | `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
-| `text` | 必須 | 文字列 または 文字列 または object（`rubyContentRun`）（`contentRun`）の配列（`contentRuns`） または object（`textInterpolation`）（`bodyText`） | — |
+| `text` | 任意 | 文字列 または 文字列 または object（`rubyContentRun`）（`contentRun`）の配列（`contentRuns`） または object（`textInterpolation`）（`bodyText`） | — |
 | `style` | 必須 | 文字列（`id`）（`styleId`） | — |
 
 Schemaで検証できる値の例:

@@ -171,6 +171,31 @@
             "`fit: contain`は全体を収めて余白を作り、`cover`は比率を保って広げて外側を切り取ります。動画の矩形に指定する`fit`とは別の設定です。",
             "作品の論理寸法は、ウィンドウを回転しても変わりません。"
           ]
+        },
+        {
+          "pointer": "#/properties/constants",
+          "order": 85,
+          "title": "`constants` — 台本定数",
+          "summary": "再生中に変わらない名前付きの値を定義します。値は文字列、有限の数値、真偽値に限定されます。`{constant: 名前}`で参照し、検証の前に宣言した値へ置き換えます。",
+          "example": "useRyoshi: false\nsuitorName: 入江の漁師",
+          "exampleContext": "`constants` fieldの値:",
+          "notes": [
+            "真偽値の定数は、`invalidate`（「この部分を使う」）の`condition`と`if`の条件に書けます。最上位の`invalidate`で`include`を囲む場合は、その`invalidate`と同じ文書に宣言した定数を使います。",
+            "台詞などの文字列の引数では`{interpolate: {constant: 名前}}`のように式の中に書きます。宣言のない名前と型の合わない定数は`K4-CONSTANT-001`で拒否します。",
+            "App 4.0.47以降が対応します。"
+          ]
+        },
+        {
+          "pointer": "#/properties/localization",
+          "order": 170,
+          "title": "`localization` — 言語別の台詞",
+          "summary": "既定の言語と、言語ごとの言語稿（台詞の字幕と録音の素材ID）の入口を宣言します。共通台本の発話は`lineId`で言語稿の台詞を参照します。",
+          "example": "default: ja\ntracks:\n  ja: tracks/ja.k4.yml\n  en: tracks/en.k4.yml",
+          "exampleContext": "`localization` fieldの値:",
+          "notes": [
+            "観客は再生設定で字幕と音声を個別に選べます。初期値はブラウザの優先言語に従います。",
+            "App 4.0.44以降が対応します。"
+          ]
         }
       ]
     },
@@ -953,6 +978,17 @@
             "再生音量の省略時は現在値を保持します。setVolumeはvolumeを指定します。ブロックではVALUE欄を使用し、再生用VOLUME欄を空にします。",
             "loopの周回ごとにはfadeOutせず、stopで指定秒数を待って停止します。scene終了時は即時解放です。",
             "CORSとブラウザのautoplay許可に従い、拒否はK4-AUDIO-AUTOPLAYとして診断します。詳細は[音声再生ガイド](dsl-4.0-audio-guide.md)を参照してください。"
+          ]
+        },
+        {
+          "pointer": "#/$defs/choiceAction",
+          "order": 125,
+          "title": "`choice`",
+          "summary": "キー・touch・ポーズを同時に待ち、最初に選ばれた選択肢のsceneへ移ります。選択肢ごとに、選ばれたときのstory変数の更新を書けます。",
+          "example": "choice:\n  options:\n    stairs:\n      scene: upstairs\n      key: KeyA\n      variables:\n        - changeVariable: {name: courage, by: 1}\n    door: {scene: outside, key: KeyB, touch: Door}",
+          "notes": [
+            "どの選択肢にも`key`か`touch`が必要です。`pose`だけの選択肢は書けないため、cameraがなくても必ず選べます。",
+            "`variables`の更新は選択の確定と同時に反映します。取り消しや失敗で終わった選択では何も変えません（App 4.0.51以降）。"
           ]
         }
       ]
