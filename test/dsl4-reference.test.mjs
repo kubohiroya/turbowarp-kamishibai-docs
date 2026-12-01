@@ -41,8 +41,8 @@ test('pins the upstream DSL 4.0 Schema with its source and SHA-256', () => {
 test('covers every top-level field and every Schema action with validated annotations', () => {
   assert.deepEqual(validateReferenceInputs({schema, annotations}), {
     actionCount: 37,
-    annotationCount: 121,
-    topLevelFieldCount: 18,
+    annotationCount: 122,
+    topLevelFieldCount: 19,
   });
 });
 

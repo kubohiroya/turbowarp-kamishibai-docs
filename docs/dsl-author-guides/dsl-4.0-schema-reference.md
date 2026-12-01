@@ -11,8 +11,8 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 増やすときに[紙芝居DSL 4.0 台本作成ガイド](dsl-4.0-author-guide.md)の必要な節をお読みください。
 
 文書状態: **固定実装基準を説明するSchemaリファレンス（正式リリースの操作資料ではない）**\
-Schema固定commit: [`c1e9c01`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/c1e9c019553c65039f566c5ca747bfdca40c3213)\
-Schema SHA-256: `aa0d86bb92d9b39fb63ae3dc9127fc53eb61a748684ce08d6cd4980dae46c085`
+Schema固定commit: [`8068ef8`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/8068ef8c1ded53bb017664076ff44a6e1202e5d0)\
+Schema SHA-256: `3a2e9e5c1e9a0000f2173192f285fa4d6481e5543068fa7c8b8707ebeb17129d`
 
 > **権威関係と配布状態:** このSchemaの出典は上記の固定commitです。
 > 現在の公開版と配布状況は[4.0の入口](https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/)で確認してください。
@@ -22,7 +22,7 @@ Schema SHA-256: `aa0d86bb92d9b39fb63ae3dc9127fc53eb61a748684ce08d6cd4980dae46c08
 
 ## このリファレンスについて
 
-この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/c1e9c019553c65039f566c5ca747bfdca40c3213/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
+この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/8068ef8c1ded53bb017664076ff44a6e1202e5d0/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
 決定的に生成しています。型、必須性、既定値、数値範囲、列挙値、patternはSchemaから取得し、説明、掲載順、
 注意事項、例はAnnotationで管理します。Schemaで定義される項目についてSchemaと生成物が異なる場合はSchemaを
 優先します。include文はSchema検証前に処理されるためJSON Schema外であり、固定した表層仕様と実装に基づいて掲載します。
@@ -34,8 +34,8 @@ Schema SHA-256: `aa0d86bb92d9b39fb63ae3dc9127fc53eb61a748684ce08d6cd4980dae46c08
 
 - 上流repository: [`kubohiroya/turbowarp-kamishibai-app`](https://github.com/kubohiroya/turbowarp-kamishibai-app)
 - Schema path: `schema/dsl-4.schema.json`
-- 上流commit日時: `2026-11-30T14:23:39Z`
-- 掲載範囲: トップレベル18 field、action 37種類、Annotation 121項目
+- 上流commit日時: `2026-12-01T00:32:20Z`
+- 掲載範囲: トップレベル19 field、action 37種類、Annotation 122項目
 - 更新方法: `pnpm docs:dsl4:sync -- --repository ../turbowarp-kamishibai-app --commit <commit>`
 - 差分確認: `pnpm docs:dsl4:check`
 
@@ -142,6 +142,26 @@ Schema位置: `#/properties/cover`
 ```yaml
 backdrop: Title
 bgm: Theme
+```
+
+### `titleScreen` — 起動画面の作品情報
+
+起動画面に表示する作品名、副題、作者名を指定します。各項目は任意です。
+
+Schema位置: `#/properties/titleScreen`
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `title` | 任意 | 文字列 | — |
+| `subtitle` | 任意 | 文字列 | — |
+| `author` | 任意 | 文字列 | — |
+
+`titleScreen` fieldの値:
+
+```yaml
+title: 河辺の紙芝居
+subtitle: 小さな船の旅
+author: 川辺文庫
 ```
 
 ### `textStyles` — SVG Text style
@@ -2235,6 +2255,7 @@ Schema位置: `#/$defs/choiceAction`
 | --- | --- | --- | --- |
 | `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
 | `options` | 必須 | mapping | 1 field以上、16 field以下 |
+| `timeout` | 任意 | object | 未知field不可 |
 
 - `pose`だけのoptionは拒否します。カメラが使えない環境でもキーかタッチで選べるようにするためです。`pose`を使うsceneには`recognitionModel`が必要です。
 - 二つのoptionが同じキー・actor・pose labelを使うと`K4-CHOICE-001`で拒否します。
@@ -2319,14 +2340,15 @@ Schema位置: `#/$defs/setVariableAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `setVariable` | 必須 | object（`setVariableArgs`） | 未知field不可 |
+| `setVariable` | 必須 | object または object（`setVariableArgs`） | 未知field不可 |
 
 引数の詳細:
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
 | `name` | 必須 | 文字列（`id`） | pattern `^[\p{L}_][\p{L}\p{N}_-]*$` |
-| `value` | 必須 | 文字列 または 数値 または 真偽値（`variableValue`） | — |
+| `value` | 任意 | 文字列 または 数値 または 真偽値（`variableValue`） | — |
+| `expression` | 任意 | 文字列 | 1文字以上 |
 
 - 未宣言の変数は`K4-VARIABLE-WRITE-UNKNOWN`、型の違う値は`K4-VARIABLE-WRITE-TYPE`でactionが失敗します。
 - 代入式は使えません。値はリテラルだけです。

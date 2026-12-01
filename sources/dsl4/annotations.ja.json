@@ -56,6 +56,14 @@
           "exampleContext": "`cover` fieldの値:"
         },
         {
+          "pointer": "#/properties/titleScreen",
+          "order": 45,
+          "title": "`titleScreen` — 起動画面の作品情報",
+          "summary": "起動画面に表示する作品名、副題、作者名を指定します。各項目は任意です。",
+          "example": "title: 河辺の紙芝居\nsubtitle: 小さな船の旅\nauthor: 川辺文庫",
+          "exampleContext": "`titleScreen` fieldの値:"
+        },
+        {
           "pointer": "#/properties/textStyles",
           "order": 50,
           "title": "`textStyles` — SVG Text style",
