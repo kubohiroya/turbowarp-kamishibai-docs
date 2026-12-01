@@ -1058,6 +1058,38 @@ actionの更新は破棄されます。
 `variables`は物語の意味を持つ値だけに使います。cameraの物理device ID、プレビューのボタンの選択状態、
 DOM node、listener、Object URLはapp shell所有の一時状態であり、story変数やScratch変数へ写さないでください。
 
+#### 巻き戻しても得点を重複させない
+
+巻き戻しでは台本変数の値を保持します。たとえば、得点に `changeVariable` で1点を加えるアクションを巻き戻して再実行すると、同じ得点がもう一度加算されます。
+
+重複を避けたい作品では、得点要素ごとに固有の真偽値フラグを `variables` に宣言し、初期値を `false` にします。シーン内の得点操作は、対応するフラグに `setVariable` で `true` または `false` を代入するだけにします。得点は必要なときにフラグから式で計算します。得点の式では `true` が1、`false` が0になります。
+
+次の例では「手がかり発見」に3点、「案内役を助けた」に2点を割り当てます。同じフラグに `true` を繰り返し代入しても、式の得点は変わりません。
+
+```yaml
+kamishibai: '4.0'
+variables:
+  foundClue: false
+  helpedGuide: false
+
+branches:
+  scoreResult:
+    - if: '3 * foundClue + 2 * helpedGuide >= 5'
+      goto: success
+    - else: retry
+
+scenes:
+  opening:
+    - setVariable: {name: foundClue, value: true}
+    - setVariable: {name: helpedGuide, value: true}
+    - branch: scoreResult
+  success:
+    - goto: ending
+  retry:
+    - goto: ending
+  ending: []
+```
+
 ### 分岐
 
 分岐は上から順に条件を評価し、最初に真になった移動先を選びます。最後の規則は必ず`else`にします。
