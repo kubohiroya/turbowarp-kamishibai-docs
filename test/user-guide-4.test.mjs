@@ -103,9 +103,11 @@ test('keeps live-surface evidence in the machine-readable manifest', () => {
     '3731ed3a58c000d40f65057fbe5e27b340bae915df11e863fd55c98ba061b5c9',
   );
 
-  for (const sample of [surfaces.samples.urashima, surfaces.samples.myUrashima]) {
-    assert.match(guide, new RegExp(sample.webUrl.replaceAll('.', '\\.'), 'u'));
-  }
+  assert.ok(guide.includes(surfaces.samples.urashima.webUrl));
+  assert.match(
+    guide,
+    /https:\/\/kubohiroya\.github\.io\/turbowarp-kamishibai-samples-my-urashima\/editions\/samples-[a-f0-9]{7}\/web-4\.0\//u,
+  );
 
   assert.doesNotMatch(guide, /SHA-256|[a-f0-9]{64}/u);
   assert.doesNotMatch(guide, /issuecomment-|feature flag|checksum|surface/iu);

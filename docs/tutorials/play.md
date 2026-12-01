@@ -46,7 +46,7 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 
 ## 1. サンプル作品を選ぶ
 
-[チュートリアル用サンプル作品](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/tutorial/)を開き、
+[チュートリアル用サンプル作品](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/)を開き、
 「Web版を開く」を押します。作品の説明で、この公開サンプルの対象バージョンが`4.0.0-rc.58`であることと、カメラを
 使うことを確認してから開きます。
 
@@ -57,7 +57,7 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 _公開サンプルの詳細ページから「Web版を開く」を選びます。_
 
 Web版へ直接進む場合は、
-[地震だ！頭を守ろう](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/tutorial/web-4.0/)を開きます。
+[地震だ！頭を守ろう](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/web-4.0/)を開きます。
 
 ## 2. 紙芝居を開始する
 

@@ -139,7 +139,7 @@ startSceneIndexは作品変数の既定値です。値を変えるだけで開�
 
 ## ワークショップでポーズ数を選ぶ {#workshop-poses}
 
-[私の浦島太郎の詳細ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/my-urashima/#block-workshop)の
+[私の浦島太郎の詳細ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/samples-291cec0/#block-workshop)の
 「台本ブロックでワークショップを行う場合」から、2・3・4ポーズを選びます。
 選んだ数のasset定義と`Princess.pose`の手順を設定したSB3が、日本語のTurboWarp-Plus-Editorで開きます。
 台本の行頭の`#`を外して候補を選ぶ二つの操作は不要です。ポーズ列は2回繰り返します。
@@ -1345,7 +1345,7 @@ YAMLの直接編集へ移る場合は、編集用SB3を退避してから復元�
 
 ## 総合サンプル
 
-公開rc.25に対応した[チュートリアル完成版のブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/tutorial/tutorial-blocks-4.0.sb3)と
+[チュートリアル完成版のブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/tutorial-blocks-4.0.sb3)と
 [浦島太郎のブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/urashima-blocks-4.0.sb3)には素材bundleが同梱されています。
 Editorで開き、緑の旗で起動してタイトルを閉じると、組み込まれた物語を再生できます。
 
