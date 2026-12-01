@@ -58,7 +58,7 @@ Node.js、pnpm、ターミナルは使いません。Scratchのブロックは�
 
 次の二つをダウンロードします。
 
-- [チュートリアル用スターター](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/tutorial/tutorial-story-starter-4.0.zip)
+- [チュートリアル用スターター](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/tutorial-story-starter-4.0.zip)
 - [紙芝居4.0.0-rc.58のStandard SB3](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.0-rc.58/kamishibai-4.0.0-rc.58.sb3)
 
 新しい作業フォルダーを作り、スターターのZIPをその中へ展開します。Standard SB3も同じ作業フォルダーへ

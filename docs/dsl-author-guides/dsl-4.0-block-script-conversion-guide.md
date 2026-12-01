@@ -629,7 +629,7 @@ SB3を保持してブロック側で編集するか、YAML直接編集へ移る�
 
 ## 関連資料
 
-- [公開チュートリアルの素材入りブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/tutorial/tutorial-blocks-4.0.sb3)
+- [公開チュートリアルの素材入りブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/tutorial-blocks-4.0.sb3)
 - [公開浦島太郎の素材入りブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/urashima-blocks-4.0.sb3)
 
 - [DSL 4.0 台本作成ガイド](dsl-4.0-author-guide.md)

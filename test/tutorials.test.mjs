@@ -571,7 +571,10 @@ test('routes general users and script authors before implementation details', ()
   assert.match(tutorialSources['create.md'], /text: なにがおきたの？/u);
   assert.match(tutorialSources['create.md'], /text: 地震だ！/u);
   assert.match(tutorialSources['create.md'], /Scratchのブロックは追加しません/u);
-  assert.match(tutorialSources['play.md'], /stories\/tutorial\/web-4\.0\//u);
+  assert.match(
+    tutorialSources['play.md'],
+    /turbowarp-kamishibai-samples-earthquake\/editions\/samples-[a-f0-9]+\/web-4\.0\//u,
+  );
   assert.match(tutorialSources['create.md'], /tutorial-story-starter-4\.0\.zip/u);
 
   const previewStep = tutorialSources['create.md'].indexOf('## 3. TurboWarpで作品フォルダーを開く');

@@ -26,7 +26,7 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 ## ブロック台本SB3を再生する
 
 [浦島太郎](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/)と
-[チュートリアル](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/tutorial/)の「ブロック台本SB3」は、台本と必要な素材を同梱しています。
+[チュートリアル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/)の「ブロック台本SB3」は、台本と必要な素材を同梱しています。
 
 1. 配布SB3を<a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>で開き、[機能拡張セキュリティ](#extension-security)の情報を確認して、必要なモードを明示的に選び「OK」を押す
 2. rc.79では、独立した`embedded YAML root [4.0] [ファイル名]`が開始文書を指していることを確認する。本文は同じファイル名の通常文書の下にある。rc.71までの旧SB3は、ステージ上の`kamishibai [4.0] []`という空名ルートを使う
@@ -249,10 +249,10 @@ rc.56のStandard SB3では、これらを含む拡張が「Kamishibai DSL 4.0 Ru
 
 ## 自分の台本を試す
 
-自分で台本を作っている方は、[私の浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/my-urashima/web-4.0/)で
+自分で台本を作っている方は、[私の浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/samples-291cec0/web-4.0/)で
 台本ファイルを選んで試せます。
 
-ブロック台本で実習する方は、[私の浦島太郎のポーズ数選択](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/my-urashima/#block-workshop)から
+ブロック台本で実習する方は、[私の浦島太郎のポーズ数選択](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/samples-291cec0/#block-workshop)から
 2・3・4ポーズのいずれかを選び、フォーム編集を始められます。操作は[ブロック版ガイド](../block-author-guides/dsl-4.0-block-author-guide.md#workshop-poses)を参照してください。
 
 YAMLは、場面や登場人物を項目ごとに記述するテキスト形式です。4.0の台本ファイルは`.k4.yml`という名前で
