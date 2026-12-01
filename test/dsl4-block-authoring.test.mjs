@@ -95,7 +95,7 @@ test('prepares native actor targets and replaces existing runtime components in 
   const preparation = tutorial.slice(tutorial.indexOf('## 2.'), tutorial.indexOf('## 3.'));
   assert.match(
     preparation,
-    /https:\/\/kubohiroya\.github\.io\/turbowarp-kamishibai-samples\/stories\/tutorial\/tutorial-4\.0\.sb3/u,
+    /https:\/\/kubohiroya\.github\.io\/turbowarp-kamishibai-samples-earthquake\/editions\/samples-[a-f0-9]{7}\/tutorial-4\.0\.sb3/u,
   );
   assert.doesNotMatch(preparation, /releases\/download\/[^\n]+kamishibai-4\.0\.0-rc\.25\.sb3/u);
   assert.match(preparation, /Student[\s\S]*Scratchスプライト/u);
