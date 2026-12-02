@@ -108,7 +108,7 @@ AI紙芝居アプリも、ここから遊べます。
 
 「参加型」AI紙芝居アプリを、「浦島太郎」の物語を組み込んだ状態で開きましょう。
 
-https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/web/
+https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/web/
 
 ![](../../images/image09.png){alt="浦島太郎のサンプルを開くリンク" style="width: 209.50px;"}
 

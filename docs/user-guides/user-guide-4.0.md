@@ -15,7 +15,7 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 
 ## まず遊んでみる
 
-1. [浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/web-4.0/)を開く
+1. [浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/web-4.0/)を開く
 2. 読み込みが終わるまで待つ
 3. タイトル画面に4.0と表示されていることを確かめ、右上の「×」を押す
 4. 最初の場面が表示されたら、画面の案内に従って進める
@@ -25,7 +25,7 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 
 ## ブロック台本SB3を再生する
 
-[浦島太郎](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/)と
+[浦島太郎](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/)と
 [チュートリアル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/)の「ブロック台本SB3」は、台本と必要な素材を同梱しています。
 
 1. 配布SB3を<a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>で開き、[機能拡張セキュリティ](#extension-security)の情報を確認して、必要なモードを明示的に選び「OK」を押す

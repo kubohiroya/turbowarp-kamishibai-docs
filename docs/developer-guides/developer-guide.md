@@ -64,7 +64,7 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 | 埋め込み機能拡張                      | 各機能拡張のGitHubリポジトリまたはnpmパッケージ                                                         | `app/`には検証済み成果物と由来情報だけを同期する                                      |
 | TurboWarp Extension Galleryの機能拡張 | Galleryの公開URL                                                                                        | SB3から外部URLを参照する                                                              |
 
-[公開サンプル](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/)
+[公開サンプル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/)
 の固有ファイルを本体へコピーしません。本体の汎用性と、サンプルの独立した更新・配布を
 維持します。
 
