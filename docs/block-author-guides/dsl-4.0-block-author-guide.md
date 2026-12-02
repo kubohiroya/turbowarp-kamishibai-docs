@@ -114,6 +114,11 @@ SB3のStageに背景Beachがあり、Heroスプライトの最初の衣装がHer
 
 startSceneIndexは作品変数の既定値です。値を変えるだけで開始シーンが切り替わる指定ではありません。control、独自変数、必要なtextStyle・loading・recognitionまで自動で定義されるわけではありません。
 
+ナレーション対応版の `narration [SPEC]` は、話者のない本文をステージに表示します。
+`SPEC` のフォームで本文、`seconds` または `waitFor: advance`、必要な Bubble スタイル名を入力します。
+たとえば `{"text":"教室がゆれ始めました。","seconds":2}` です。配置と文字送りは
+[ナレーションを表示する](../dsl-author-guides/dsl-4.0-author-guide.md#ナレーションを表示する)を参照してください。
+
 セリフは`actor [Hero] say text [こんにちは！] seconds [2]`、心の声は`actor [Hero] think text [どうしよう] seconds [1]`で指定します。TEXTは普通の文字列、SECONDSは0以上の秒数で、引用符やJSONは不要です。textとsecondsだけの命令は生成時も簡易ブロックになります。入力待ち・装飾・効果音・stableIdなどを含む命令には既存のSPEC版を使います。
 
 旧ランタイムを含むベースからの生成では、簡易say/thinkに対応しない場合にSPEC版を維持します。宣言省略は対応ランタイムで再生します。coverの既定値は、対応ランタイムが既存のsource作品・compiled作品を読む場合にも適用されるため、従来coverなしだった作品では表紙や音が増えることがあります。意図が異なる場合はcoverを明示します。元のSB3とYAMLを残し、切戻しは元の対応CLI・ランタイム・台本をセットで戻してください。
