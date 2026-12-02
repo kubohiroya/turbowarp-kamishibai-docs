@@ -807,7 +807,7 @@ abc
 
 ## 付録: `urashima.txt` の構成例
 
-ここまでの要素を実際に組み合わせた例として、公開中の[`urashima.txt`](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/urashima.txt)を紹介します。Web版と用途別SB3は、[浦島太郎の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/)から利用できます。
+ここまでの要素を実際に組み合わせた例として、公開中の[`urashima.txt`](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/urashima.txt)を紹介します。Web版と用途別SB3は、[浦島太郎の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/)から利用できます。
 
 | シーン | 内容 | 主な機能 |
 |---|---|---|

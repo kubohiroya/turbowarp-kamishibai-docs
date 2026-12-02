@@ -46,7 +46,7 @@ TurboWarp紙芝居は、TurboWarpで作られた紙芝居にカメラ映像を�
 
 <p class="application-callout"><strong>具体例の役割:</strong> 昔話の順序は保ちながら、要所をポーズ入力に置き換えます。物語を知っている人にも、アプリが「何を認識し、何を変えるか」が伝わります。</p>
 
-<p class="application-source">出典: <a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/">浦島太郎 公開サンプル</a>、<a href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">TurboWarp紙芝居 公式サイト</a></p>
+<p class="application-source">出典: <a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/">浦島太郎 公開サンプル</a>、<a href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">TurboWarp紙芝居 公式サイト</a></p>
 
 ## ポーズをシーンの出来事へ変換する {#urashima-script .application-sheet .unnumbered}
 
@@ -65,7 +65,7 @@ action=scene:dragon-palace</code></pre><p>シーン、ポーズ名、信頼度�
 
 <p class="application-callout"><strong>演出の要点:</strong> 一つのポーズを長く待つ場面では、案内表示や効果音で「今何をすればよいか」を伝えます。キー入力・タッチ入力も併設できるため、会場条件に合わせた代替操作を用意できます。</p>
 
-<p class="application-source">出典: <a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/urashima.txt">浦島太郎 台本</a>、<a href="../dsl-author-guides/dsl-manual.md">紙芝居DSL 3.2 ファイル作成マニュアル</a></p>
+<p class="application-source">出典: <a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/urashima.txt">浦島太郎 台本</a>、<a href="../dsl-author-guides/dsl-manual.md">紙芝居DSL 3.2 ファイル作成マニュアル</a></p>
 
 ## 体験会教材が結ぶ三つの技術 {#workshop-concepts .application-sheet .unnumbered}
 
