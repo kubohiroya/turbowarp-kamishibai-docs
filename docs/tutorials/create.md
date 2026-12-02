@@ -108,6 +108,9 @@ _スターターを開き、編集する台本と後で使う追加素材を確�
 7. フォルダー選択画面で、スターターを展開した`tutorial-story`フォルダーを選ぶ
 8. ブラウザーから確認を求められたら、このフォルダーの読み取りを許可する
 
+タイトル画面に「台本ファイルを開く」がある版では、手順6でそのボタンを押すか、「設定」から同じボタンを押します。
+続いて「プロジェクトディレクトリを開く」を選び、手順7へ進みます。
+
 <figure class="security-dialog-detail" tabindex="0">
   <img src="../images/security-dialog/rc53-runtime-ja.png" alt="機能拡張の選択部分の拡大。サンドボックスありは非対応で選べず、名前の下に動作しない理由、サンドボックスなしに動作に必要と表示">
   <figcaption>TurboWarp-Plus-Editorでrc.53のStandard SB3を開いた実画面です。「非対応」のモードは選べません。「動作に必要」は必要な実行方法を示し、安全性の保証ではありません。単体のCamera Source・Asset Cache・Bubbleも同じ実行モードが必要です。詳しくは<a href="../user-guides/user-guide-4.0.md#extension-security">機能拡張セキュリティの説明</a>を参照してください。</figcaption>
