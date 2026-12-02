@@ -93,8 +93,8 @@ rc.41は`ajv@8.20.0`を実行時依存に含むため、Ajvの追加導入は不
 
 次の二つをダウンロードします。
 
-- [チュートリアル用スターター](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/tutorial-story-starter-4.0.zip)
-- [チュートリアル完成版SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/tutorial-4.0.sb3)
+- [チュートリアル用スターター](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.74-966ef65/tutorial-story-starter-4.0.zip)
+- [チュートリアル完成版SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.74-966ef65/tutorial-4.0.sb3)
 
 CLIをインストールした作業用フォルダーに`output/tutorial-blocks`を作り、ZIPを展開して、その直下へ`tutorial-story`を置きます。
 完成版SB3は`output/tutorial-blocks/base.sb3`へ保存します。完成版には`Student`というScratchスプライトが入っています。
@@ -298,7 +298,7 @@ npx --no-install turbowarp-kamishibai build-dsl4 \
 ガイドに従い`author-block-dsl --block-sections true`で編集用SB3を生成して使います。
 
 今回のmy-urashimaワークショップは、この追加機能の準備をせずに進められます。
-[公開ページの2・3・4ポーズ選択](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/samples-291cec0/#block-workshop)から
+[公開ページの2・3・4ポーズ選択](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.74-c7d7aee/#block-workshop)から
 設定済みSB3を開き、同ページの「ワークショップ資料の読み替え」に沿って編集してください。
 
 ## 完了チェック

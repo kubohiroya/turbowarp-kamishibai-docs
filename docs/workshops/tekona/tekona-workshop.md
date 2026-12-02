@@ -93,7 +93,7 @@ AI紙芝居アプリも、ここから遊べます。
 
 まず、完成形を見てみましょう。次のURLを開いてください。
 
-https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/samples-d316974/stories/tekona/
+https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/app-4.0.74-390ad4a/stories/tekona/
 
 【当日の再生用URLは要確認：上は作品の紹介ページ】
 
