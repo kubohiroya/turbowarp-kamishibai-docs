@@ -573,7 +573,7 @@ test('routes general users and script authors before implementation details', ()
   assert.match(tutorialSources['create.md'], /Scratchのブロックは追加しません/u);
   assert.match(
     tutorialSources['play.md'],
-    /turbowarp-kamishibai-samples-earthquake\/editions\/samples-[a-f0-9]+\/web-4\.0\//u,
+    /turbowarp-kamishibai-samples-earthquake\/editions\/app-4\.0\.\d+-[a-f0-9]{7}\/web-4\.0\//u,
   );
   assert.match(tutorialSources['create.md'], /tutorial-story-starter-4\.0\.zip/u);
 

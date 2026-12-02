@@ -22,7 +22,7 @@ test('covers the public start-to-finish operation path', () => {
   for (const expected of [
     '浦島太郎 Web版',
     'Loading',
-    '右上の「×」',
+    '起動画面の版表示を確認し、「紙芝居を始める」を押す',
     'Space',
     'ArrowRight',
     'ArrowDown',
@@ -105,12 +105,12 @@ test('keeps live-surface evidence in the machine-readable manifest', () => {
 
   assert.ok(
     guide.includes(
-      'https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/web-4.0/',
+      'https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.74-2b718cd/stories/urashima/web-4.0/',
     ),
   );
   assert.match(
     guide,
-    /https:\/\/kubohiroya\.github\.io\/turbowarp-kamishibai-samples-my-urashima\/editions\/samples-[a-f0-9]{7}\/web-4\.0\//u,
+    /https:\/\/kubohiroya\.github\.io\/turbowarp-kamishibai-samples-my-urashima\/editions\/app-4\.0\.\d+-[a-f0-9]{7}\/web-4\.0\//u,
   );
 
   assert.doesNotMatch(guide, /SHA-256|[a-f0-9]{64}/u);

@@ -1,41 +1,41 @@
 {
   "formatVersion": 1,
-  "checkedOn": "2026-12-01",
+  "checkedOn": "2026-12-02",
   "repository": "kubohiroya/turbowarp-kamishibai-app",
-  "version": "4.0.58",
-  "tag": "v4.0.58",
-  "commit": "8068ef8c1ded53bb017664076ff44a6e1202e5d0",
-  "publishedAt": "2026-12-01T00:38:47Z",
+  "version": "4.0.74",
+  "tag": "v4.0.74",
+  "commit": "cab5b44368f9b12947e64ec3eaab94c9a21cde49",
+  "publishedAt": "2026-12-02T06:54:19Z",
   "prerelease": false,
-  "latestStableRelease": "v4.0.58",
-  "officialDsl4Release": "v4.0.58",
-  "releaseUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.58",
+  "latestStableRelease": "v4.0.74",
+  "officialDsl4Release": "v4.0.74",
+  "releaseUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.74",
   "artifact": {
-    "filename": "kamishibai-4.0.58.sb3",
-    "sha256": "9c27f221c71dfa3eaadf6f4e2fd680ac926507301859fcf6d35583e0f8b2b887",
-    "size": 1629487,
-    "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.58/kamishibai-4.0.58.sb3"
+    "filename": "kamishibai-4.0.74.sb3",
+    "sha256": "47bf3fbecedb5f160c407c52286fc625564d7efa75d90014b83a044e56bc9f5c",
+    "size": 1646118,
+    "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.74/kamishibai-4.0.74.sb3"
   },
-  "sourceIdentity": "sha256:4cd78465aca03b75fb511493ebec4a78f8b544da646515c46245ebb2834ac143",
+  "sourceIdentity": "sha256:f9a7a40bf83cfde66b962938bf5d53880d7c4dc202a8fdcaac1369ca185f28e4",
   "schema": {
     "repository": "kubohiroya/turbowarp-kamishibai-app",
     "sourceKind": "commit",
-    "commit": "8068ef8c1ded53bb017664076ff44a6e1202e5d0",
-    "commitDate": "2026-12-01T00:32:20Z",
+    "commit": "cab5b44368f9b12947e64ec3eaab94c9a21cde49",
+    "commitDate": "2026-12-02T06:49:14Z",
     "schemaPath": "schema/dsl-4.schema.json",
     "schemaSha256": "3a2e9e5c1e9a0000f2173192f285fa4d6481e5543068fa7c8b8707ebeb17129d",
-    "schemaUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/8068ef8c1ded53bb017664076ff44a6e1202e5d0/schema/dsl-4.schema.json",
-    "surfaceSpecificationUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/8068ef8c1ded53bb017664076ff44a6e1202e5d0/docs/design/dsl-4-surface.md",
+    "schemaUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/cab5b44368f9b12947e64ec3eaab94c9a21cde49/schema/dsl-4.schema.json",
+    "surfaceSpecificationUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/cab5b44368f9b12947e64ec3eaab94c9a21cde49/docs/design/dsl-4-surface.md",
     "snapshotLicense": "MPL-2.0"
   },
   "narrativeSchema": {
-    "commit": "8068ef8c1ded53bb017664076ff44a6e1202e5d0",
+    "commit": "cab5b44368f9b12947e64ec3eaab94c9a21cde49",
     "path": "schema/dsl-4-narrative-control.schema.json",
-    "sha256": "3848c4ab3faf2e2c8d432a4a513c4bb360553e90562d2068bcd951af530a6360",
-    "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/8068ef8c1ded53bb017664076ff44a6e1202e5d0/schema/dsl-4-narrative-control.schema.json"
+    "sha256": "7774e2fc5da4c6b300e20979cbb8a652bb27b3d2237245c083a3830d139436d2",
+    "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/cab5b44368f9b12947e64ec3eaab94c9a21cde49/schema/dsl-4-narrative-control.schema.json"
   },
   "npm": {
     "published": true,
-    "url": "https://www.npmjs.com/package/@kubohiroya/turbowarp-kamishibai-app/v/4.0.58"
+    "url": "https://www.npmjs.com/package/@kubohiroya/turbowarp-kamishibai-app/v/4.0.74"
   }
 }

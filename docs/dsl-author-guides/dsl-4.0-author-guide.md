@@ -2047,7 +2047,7 @@ App **4.0.0-rc.44以降のStandard**では、物語の有限反復・条件分�
 [App #989](https://github.com/kubohiroya/turbowarp-kamishibai-app/issues/989)で標準配布へ昇格しました。
 低水準APIの`dsl4NarrativeControl`は既定OFFを維持し、Standardは起動時固定でONにします。通常の4.0作品の意味は維持します。
 
-[三人の訪問の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/samples-d316974/stories/three-visits/)から、
+[三人の訪問の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/app-4.0.74-279d2c1/stories/three-visits/)から、
 Web再生・ブロック台本SB3のダウンロード・TurboWarp-Plus-Editorでの編集を始められます。
 現在の公開版は**4.0.1**です。CLIは[公開版を固定する手順](dsl-4.0-block-script-conversion-guide.md#migrate-embedded-yaml)で準備できます。同版のnpm公開状態は[4.0の入口](https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/)で確認し、公開済みnpmを使う場合もSB3と版を揃えてください。
 CLIは前記手順でローカル導入後、`npx --no-install turbowarp-kamishibai --help`で起動できます。

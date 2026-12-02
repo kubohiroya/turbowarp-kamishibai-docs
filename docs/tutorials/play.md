@@ -46,9 +46,8 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 
 ## 1. サンプル作品を選ぶ
 
-[チュートリアル用サンプル作品](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/)を開き、
-「Web版を開く」を押します。作品の説明で、この公開サンプルの対象バージョンが`4.0.0-rc.58`であることと、カメラを
-使うことを確認してから開きます。
+[チュートリアル用サンプル作品](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.74-966ef65/)を開き、
+「Web版を開く」を押します。作品の説明で、対応バージョンとカメラの利用を確認してから開きます。
 
 <!-- screenshot:P-01 -->
 
@@ -57,19 +56,17 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 _公開サンプルの詳細ページから「Web版を開く」を選びます。_
 
 Web版へ直接進む場合は、
-[地震だ！頭を守ろう](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/web-4.0/)を開きます。
+[地震だ！頭を守ろう](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.74-966ef65/web-4.0/)を開きます。
 
 ## 2. 紙芝居を開始する
 
-Web版を開くと、最初に黒い読み込み画面が表示され、その後にバージョンとライセンスの画面が
-表示されます。これは公開サンプル自身の版表示です。`Version 4.0.0-rc.58`を確認し、右上の「閉じる」を押すと
-作品が始まります。
+読み込みが終わると、起動画面が表示されます。アプリ名のすぐ下にあるバージョンと、画面下部のライセンス案内を確認し、「紙芝居を始める」を押します。
 
 <!-- screenshot:P-02 -->
 
 ![Version 4.0.0-rc.3とライセンスを表示したWeb版の初期画面](../images/tutorials/dsl4/play/tutorial-play-02-title.png)
 
-_この画像は旧rc.3画面の固定証跡です。公開Web版では、タイトルに表示された対応版と利用条件を確認し、右上の「閉じる」を押します。_
+_画像は旧 rc.3 の起動画面です。現在の Web 版では「紙芝居を始める」を押します。_
 
 黒い画面と進捗バーが表示されている間は、画面を閉じずに待ちます。読み込みが長く続く場合は、
 ネットワーク接続を確認してページを再読み込みします。

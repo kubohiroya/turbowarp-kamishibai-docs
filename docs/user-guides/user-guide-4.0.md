@@ -2,7 +2,7 @@
 
 Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)で提供します。
 
-現在の公開App・Schemaの参照版は**4.0.1**です。[対応Release](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.1)のSB3を使い、CLIも同じ版に揃えてください。公開サンプルの対応版は[作品一覧](https://kubohiroya.github.io/turbowarp-kamishibai-samples/)で確認できます。エラー画面の案内はrc.71へ更新しています。以下の`4.0.0-rc.41`やrc.58などの操作確認・図版は作成当時の記録として保持します。新しい文書操作・CLI導入と旧SB3の移行は[名前付き文書の手順](../dsl-author-guides/dsl-4.0-block-script-conversion-guide.md#named-document-root)を参照してください。以下の旧版CLI・図版は、それぞれに明記した版の固定例です。
+現在の公開App・Schemaの参照版は**4.0.74**です。[対応Release](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.74)のSB3を使い、CLIも同じ版に揃えてください。公開サンプルの対応版は[作品一覧](https://kubohiroya.github.io/turbowarp-kamishibai-samples/)で確認できます。エラー画面の案内はrc.71へ更新しています。以下の`4.0.0-rc.41`やrc.58などの操作確認・図版は作成当時の記録として保持します。新しい文書操作・CLI導入と旧SB3の移行は[名前付き文書の手順](../dsl-author-guides/dsl-4.0-block-script-conversion-guide.md#named-document-root)を参照してください。以下の旧版CLI・図版は、それぞれに明記した版の固定例です。
 
 この説明書は、TurboWarp紙芝居4.0のサンプル作品を初めてプレイする方と、進行を手伝う方のための案内です。
 まずは「浦島太郎」を開き、作品を始める、進める、終えるという一連の操作を試します。
@@ -10,14 +10,14 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 > **現在利用できるもの**
 >
 > ここで案内する4.0のサンプル作品はブラウザーで試せます。
-> 既存の図版・操作確認は`4.0.0-rc.58`など各記録の版を対象にしています。正式版は`4.0.0`（2026年11月20日）から公開しており、現在の公開版は`4.0.1`です。3.2系列の作品は引き続き3.2の説明を参照してください。
+> 既存の図版・操作確認は`4.0.0-rc.58`など各記録の版を対象にしています。正式版は`4.0.0`（2026年11月20日）から公開しており、現在の公開版は`4.0.74`です。3.2系列の作品は引き続き3.2の説明を参照してください。
 > 画面がこの説明と異なる場合は、作品に表示された版と、画面内の案内を優先してください。
 
 ## まず遊んでみる
 
-1. [浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/web-4.0/)を開く
+1. [浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.74-2b718cd/stories/urashima/web-4.0/)を開く
 2. 読み込みが終わるまで待つ
-3. タイトル画面に4.0と表示されていることを確かめ、右上の「×」を押す
+3. 起動画面の版表示を確認し、「紙芝居を始める」を押す
 4. 最初の場面が表示されたら、画面の案内に従って進める
 5. 最後まで進んだら、音声とカメラが止まったことを確かめる
 
@@ -25,13 +25,13 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 
 ## ブロック台本SB3を再生する
 
-[浦島太郎](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/samples-d316974/stories/urashima/)と
-[チュートリアル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/samples-291cec0/)の「ブロック台本SB3」は、台本と必要な素材を同梱しています。
+[浦島太郎](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.74-2b718cd/stories/urashima/)と
+[チュートリアル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.74-966ef65/)の「ブロック台本SB3」は、台本と必要な素材を同梱しています。
 
 1. 配布SB3を<a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>で開き、[機能拡張セキュリティ](#extension-security)の情報を確認して、必要なモードを明示的に選び「OK」を押す
 2. rc.79では、独立した`embedded YAML root [4.0] [ファイル名]`が開始文書を指していることを確認する。本文は同じファイル名の通常文書の下にある。rc.71までの旧SB3は、ステージ上の`kamishibai [4.0] []`という空名ルートを使う
-3. 緑の旗で起動し、タイトルの「閉じる」を押すと、つながっている台本ブロックの物語が始まる
-4. セリフや待機時間を編集したら、文書の書類アイコンからダイアログを開いて検証・保存してから、もう一度緑の旗で開始し、タイトルを閉じて確認する
+3. 緑の旗で起動し、「紙芝居を始める」を押すと、つながっている台本ブロックの物語が始まる
+4. セリフや待機時間を編集したら、文書の書類アイコンからダイアログを開いて検証・保存してから、もう一度緑の旗で起動し、「紙芝居を始める」を押して確認する
 
 未編集で原文と等価なブロック台本は、その形式のまま再生できます。実行中の物語へ編集が自動反映されるわけではありません。素材を新しく加える場合は作者用のビルド手順が必要です。
 詳しくは[ブロック版「紙芝居を作る」](../tutorials/create-blocks.md)と、[文書の3形式編集・保存・旧SB3移行](../dsl-author-guides/dsl-4.0-block-script-conversion-guide.md#named-document-root)を参照してください。
@@ -249,10 +249,10 @@ rc.56のStandard SB3では、これらを含む拡張が「Kamishibai DSL 4.0 Ru
 
 ## 自分の台本を試す
 
-自分で台本を作っている方は、[私の浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/samples-291cec0/web-4.0/)で
+自分で台本を作っている方は、[私の浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.74-c7d7aee/web-4.0/)で
 台本ファイルを選んで試せます。
 
-ブロック台本で実習する方は、[私の浦島太郎のポーズ数選択](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/samples-291cec0/#block-workshop)から
+ブロック台本で実習する方は、[私の浦島太郎のポーズ数選択](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.74-c7d7aee/#block-workshop)から
 2・3・4ポーズのいずれかを選び、フォーム編集を始められます。操作は[ブロック版ガイド](../block-author-guides/dsl-4.0-block-author-guide.md#workshop-poses)を参照してください。
 
 YAMLは、場面や登場人物を項目ごとに記述するテキスト形式です。4.0の台本ファイルは`.k4.yml`という名前で
