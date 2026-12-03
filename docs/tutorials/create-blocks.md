@@ -135,6 +135,14 @@ npx --no-install turbowarp-kamishibai author-block-dsl \
 `author-block-dsl`だけではfile素材の実体を新しく埋め込みません。
 素材の追加・更新時に備えて、元YAMLと`tutorial-story`の画像・音・モデルも残します。
 
+### 追加実習　話者のいない一文を表示する
+
+App 4.0.76 以降の編集用 SB3 を使い、`narration [SPEC]` を冒頭のセリフの直前につなげます。
+`SPEC` のフォームで本文に「授業中、教室がゆれ始めました。」、送り条件に `advance` を入力します。
+JSONを使う場合は `{"text":"授業中、教室がゆれ始めました。","waitFor":"advance"}` です。
+
+保存して再生し、ステージ下部に本文が出て、クリックしてからセリフに進むことを確認します。
+
 ## 3. セリフを変更して保存する
 
 1. TurboWarp Editorのファイルメニューから`story-blocks.sb3`を開く
