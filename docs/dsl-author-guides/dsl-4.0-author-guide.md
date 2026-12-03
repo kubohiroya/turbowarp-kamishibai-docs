@@ -355,11 +355,11 @@ scenes:
 ### 長い文字列はblock scalarで書ける
 
 ```yaml
-- Caption.setText:
+- narration:
     text: |-
-      海へ出発！
-      1か2を押してください
-    style: title
+      朝日が昇りました。
+      港には、出発を待つ船が並んでいます。
+    waitFor: advance
 ```
 
 `|-`の次の行から字下げした範囲が文字列になります。
@@ -865,15 +865,17 @@ textStyles:
 | `size`       | 0より大きい数値           |
 | `align`      | `left`、`center`、`right` |
 
-アクター自身へテキストを表示するときは`setText`を使います。
+`textStyles` は Bubble の本文、選択肢ラベル、SVG Text のアクターで共有できます。舞台上の看板など、
+アクター自身の文字を書き換える場合は `Actor.setText` を使います。
 
 ```yaml
-- Caption.setText:
-    text: おしまい
+- Sign.setText:
+    text: 港の案内所
     style: title
 ```
 
-行形式のText Asset commandは4.0 core schemaにありません。`textStyles`と`Actor.setText`を使用してください。
+地の文やト書きは [`narration`](#ナレーションを表示する)、選択肢の文言は
+[`choice` の `label`](#選択肢の文言を表示する) に書きます。
 
 ## ナレーションを表示する
 
@@ -1450,6 +1452,28 @@ receiver threadがすべて終了してから次actionへ進みます。終了�
 
 左側には登録済みアクター、右側には登録済みシーンを指定します。
 
+### 選択肢の文言を表示する
+
+`choice` の各選択肢に `label` を書くと、文言を表示してから入力を待ちます。`style` には `textStyles` の名前を指定します。
+`label.actor` には文字を描くアクターを指定します。省略すると `touch` のアクターに描きます。
+
+```yaml
+- choice:
+    options:
+      sea:
+        scene: seaRoute
+        key: Digit1
+        touch: SeaButton
+        label: {text: 海へ行く, style: ChoiceLabel, actor: SeaLabel}
+      end:
+        scene: ending
+        key: Digit2
+        touch: EndButton
+        label: {text: ここで終わる, style: ChoiceLabel, actor: EndLabel}
+```
+
+翻訳する文言には `text` の代わりに `labelId` を指定し、言語稿の `labels` に訳を書きます。
+
 ### 次に実行するシーンの決まり方
 
 シーンの中ではアクションを上から順に実行します。移動するアクションを実行するとその移動先へ、移動しないまま
@@ -1633,28 +1657,21 @@ inline形式も使用できます。
 先頭skinを直ちに適用し、各秒数後に次のskinへ進むbackground loopです。少なくとも一つの`seconds`は
 0より大きくします。同じactorの`setSkin`、runtime停止、environment破棄でloopを終了します。
 
-### SVG Textを更新する
+### SVG Text のアクターを更新する
+
+舞台上の看板などを `Actor.setText` で更新するときは、`text` に文字列と `ruby` を並べてルビを付けられます。
 
 ```yaml
-- Caption.setText:
-    text: おしまい
-    style: title
-```
-
-ルビを付ける場合は、`text`を文字列と`ruby`の並びにします。
-
-```yaml
-- Caption.setText:
+- Sign.setText:
     text:
-      - むかしむかし、
-      - ruby: {base: 竹取, reading: たけとり}
-      - の翁がいました。
+      - ruby: {base: 浦島, reading: うらしま}
+      - 港
     style: title
 ```
 
 並びは書いた順のまま表示し、隣り合う文字列をつなげたり前後の空白を削ったりしません。`base`と`reading`は
-空にできません。backlogや読上げへ渡す文字列には`base`だけが残ります。`Actor.say`と`Actor.think`の`text`は
-文字列だけで、rubyはまだ使えません。
+空にできません。backlogや読上げへ渡す文字列には`base`だけが残ります。`narration`、`Actor.say`、`Actor.think` の
+本文にも同じ書き方でルビを付けられます。
 
 ### ポーズを認識する
 
@@ -1753,7 +1770,7 @@ production用にbuildした自己完結SB3には、ディレクトリハンド�
 
 ## 総合サンプル
 
-次の例は、アセット、表紙、SVG Text、bubble style、変数、keymap、分岐、入力、ポーズ認識を一つの台本へ
+次の例は、アセット、表紙、セリフ、bubble style、変数、keymap、分岐、入力、ポーズ認識を一つの台本へ
 まとめたものです。利用するreleaseでDSL 4.0と必要な機能フラグを有効にして実行します。
 
 ```yaml
@@ -1768,7 +1785,6 @@ assets:
   HeroIdle: costume:Hero
   HeroHappy: costume:Hero
   HeroHelp: costume:Hero
-  CaptionIdle: costume:Caption
   OpeningSound: sound
   ClockTicking: sound
   Success: sound
@@ -1794,7 +1810,6 @@ assets:
 
 actors:
   Hero: HeroIdle
-  Caption: CaptionIdle
 
 cover:
   backdrop: Beach
@@ -1878,12 +1893,6 @@ scenes:
   opening:
     - stage: Beach
     - bgm: OpeningSound
-    - Caption.setText:
-        stableId: openingTitle
-        text: |-
-          海へ出発！
-          1か2を押してください
-        style: title
     - Hero.show:
         skin: HeroHappy
         x: 0
@@ -1894,7 +1903,7 @@ scenes:
         to: 0
         seconds: 0.5
     - Hero.say:
-        text: 助けに行こう
+        text: 助けに行こう。救助に向かうなら1、ここで終わるなら2を押してね。
         closePolicy: advance-or-timeout
         styles:
           - Hero style
@@ -1937,9 +1946,6 @@ scenes:
 
   ending:
     - stage: Beach
-    - Caption.setText:
-        text: おしまい
-        style: title
 ```
 
 ## 診断と安全停止
