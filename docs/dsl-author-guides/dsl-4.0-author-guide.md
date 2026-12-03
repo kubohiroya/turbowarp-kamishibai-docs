@@ -879,7 +879,7 @@ textStyles:
 
 ## ナレーションを表示する
 
-ナレーション対応版のAppでは、地の文やト書きに `narration` を使います。台本の冒頭は
+App 4.0.76 以降では、地の文やト書きに `narration` を使います。台本の冒頭は
 `kamishibai: '4.0'` のままです。話者を指定するときはセリフのアクションを使い、話者のいない本文は
 `narration` に書きます。本文は既定でステージ下部の Bubble に表示されます。
 
@@ -1770,7 +1770,7 @@ production用にbuildした自己完結SB3には、ディレクトリハンド�
 
 ## 総合サンプル
 
-次の例は、アセット、表紙、セリフ、bubble style、変数、keymap、分岐、入力、ポーズ認識を一つの台本へ
+次の例は、アセット、表紙、ナレーション、セリフ、bubble style、変数、keymap、分岐、入力、ポーズ認識を一つの台本へ
 まとめたものです。利用するreleaseでDSL 4.0と必要な機能フラグを有効にして実行します。
 
 ```yaml
@@ -1893,6 +1893,9 @@ scenes:
   opening:
     - stage: Beach
     - bgm: OpeningSound
+    - narration:
+        text: 朝日が昇り、港では船が出発を待っていました。
+        waitFor: advance
     - Hero.show:
         skin: HeroHappy
         x: 0

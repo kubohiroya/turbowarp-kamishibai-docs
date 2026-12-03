@@ -137,7 +137,7 @@ npx --no-install turbowarp-kamishibai author-block-dsl \
 
 ### 追加実習　話者のいない一文を表示する
 
-ナレーション対応版の編集用SB3では、`narration [SPEC]` を 冒頭のセリフの直前につなげられます。
+App 4.0.76 以降の編集用 SB3 を使い、`narration [SPEC]` を冒頭のセリフの直前につなげます。
 `SPEC` のフォームで本文に「授業中、教室がゆれ始めました。」、送り条件に `advance` を入力します。
 JSONを使う場合は `{"text":"授業中、教室がゆれ始めました。","waitFor":"advance"}` です。
 

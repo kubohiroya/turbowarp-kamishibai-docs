@@ -863,6 +863,17 @@
           "example": "branch: result"
         },
         {
+          "pointer": "#/$defs/narrationAction",
+          "order": 95,
+          "title": "`narration`",
+          "summary": "話者のいない地の文やト書きをステージの Bubble に表示します。配置はステージ下部が既定です。",
+          "example": "narration:\n  text: 朝日が昇り、港では船が出発を待っていました。\n  waitFor: advance",
+          "notes": [
+            "`waitFor: advance`、`seconds`、名前付きの `closePolicy` で表示を閉じる条件を指定できます。",
+            "`styles` に `bubbleStyles` の名前を指定して、配置や文字送りを調整できます。App 4.0.76 以降で使えます。"
+          ]
+        },
+        {
           "pointer": "#/$defs/keyInputAction",
           "order": 100,
           "title": "`keyInputToChangeScene`",
@@ -888,12 +899,13 @@
           "order": 125,
           "title": "`choice`",
           "summary": "キー・タッチ・ポーズを一つのactionで同時に待ち、最初に届いた入力のoptionの`scene`へ移動します。各optionは`scene`と、`key`または`touch`の少なくとも一方を持ちます。",
-          "example": "choice:\n  options:\n    stairs:\n      scene: upstairs\n      key: KeyA\n      touch: StairsButton\n      pose: raiseRight\n      variables:\n        - changeVariable: {name: courage, by: 1}\n    door: {scene: outside, key: KeyB, touch: DoorButton}",
+          "example": "choice:\n  options:\n    stairs:\n      scene: upstairs\n      key: KeyA\n      touch: StairsButton\n      pose: raiseRight\n      label: {text: 石段をのぼる, style: ChoiceLabel}\n      variables:\n        - changeVariable: {name: courage, by: 1}\n    door: {scene: outside, key: KeyB, touch: DoorButton}",
           "notes": [
             "`pose`だけのoptionは拒否します。カメラが使えない環境でもキーかタッチで選べるようにするためです。`pose`を使うsceneには`recognitionModel`が必要です。",
             "二つのoptionが同じキー・actor・pose labelを使うと`K4-CHOICE-001`で拒否します。",
             "optionの`variables`（最大16件）は、選ばれたoptionの分だけ`choice`の完了と同時に確定します。取り消し・中断・失敗では何も変わりません。",
-            "選択肢の文言は`choice`自体ではなく`Actor.setText`で表示します。timeoutはありません。",
+            "選択肢の文言はoptionの`label`に書きます。翻訳する場合は`text`の代わりに`labelId`を指定します。描画先は`label.actor`で指定でき、省略時は`touch`のアクターを使います。",
+            "`timeout`には秒数（`seconds`）と時間切れで選ぶoption（`option`）を指定できます。",
             "公開版では4.0.45以降で使えます。optionの`variables`は4.0.51以降です。"
           ]
         },

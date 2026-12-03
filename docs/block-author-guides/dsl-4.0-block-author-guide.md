@@ -114,7 +114,7 @@ SB3のStageに背景Beachがあり、Heroスプライトの最初の衣装がHer
 
 startSceneIndexは作品変数の既定値です。値を変えるだけで開始シーンが切り替わる指定ではありません。control、独自変数、必要なtextStyle・loading・recognitionまで自動で定義されるわけではありません。
 
-ナレーション対応版の `narration [SPEC]` は、話者のない本文をステージに表示します。
+App 4.0.76 以降の `narration [SPEC]` は、話者のない本文をステージに表示します。
 `SPEC` のフォームで本文、`seconds` または `waitFor: advance`、必要な Bubble スタイル名を入力します。
 たとえば `{"text":"教室がゆれ始めました。","seconds":2}` です。配置と文字送りは
 [ナレーションを表示する](../dsl-author-guides/dsl-4.0-author-guide.md#ナレーションを表示する)を参照してください。
