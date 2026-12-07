@@ -1,11 +1,11 @@
 {
   "repository": "kubohiroya/turbowarp-kamishibai-app",
   "sourceKind": "commit",
-  "commit": "224f5b504836d410831924781546bfc1a9fd1c74",
-  "commitDate": "2026-12-03T00:02:31Z",
+  "commit": "dba05e3c5b3fd7159193f30a7e39c850f1b87a30",
+  "commitDate": "2026-12-04T10:12:05Z",
   "schemaPath": "schema/dsl-4.schema.json",
   "schemaSha256": "9b37eefe353108ea3e022caa47acaeeb73b8f56823ce18773fd7db93422e85c4",
-  "schemaUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/224f5b504836d410831924781546bfc1a9fd1c74/schema/dsl-4.schema.json",
-  "surfaceSpecificationUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/224f5b504836d410831924781546bfc1a9fd1c74/docs/design/dsl-4-surface.md",
+  "schemaUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/dba05e3c5b3fd7159193f30a7e39c850f1b87a30/schema/dsl-4.schema.json",
+  "surfaceSpecificationUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/dba05e3c5b3fd7159193f30a7e39c850f1b87a30/docs/design/dsl-4-surface.md",
   "snapshotLicense": "MPL-2.0"
 }

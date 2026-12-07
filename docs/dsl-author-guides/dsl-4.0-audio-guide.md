@@ -91,6 +91,6 @@ scenes:
 
 ## 対応サンプル
 
-[音声再生サンプル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-audio-playback/editions/app-4.0.74-008d987/stories/audio-playback/)に、合成音と背景を含む自己完結の台本を用意しています。再生時の3項目、停止時フェード、終了待ち、バックグラウンド、ループ、一時停止・再開、シーク、音量・ミュート・速度を確認できます。
+[音声再生サンプル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-audio-playback/editions/app-4.0.74-cbbecda/stories/audio-playback/)に、合成音と背景を含む自己完結の台本を用意しています。再生時の3項目、停止時フェード、終了待ち、バックグラウンド、ループ、一時停止・再開、シーク、音量・ミュート・速度を確認できます。
 
 CLIを使う場合も `@kubohiroya/turbowarp-kamishibai-app@4.0.0-rc.39` を固定します。サンプルのSchema・Standard SB3・ブロック版・Web版は同じrc.39の公開commitを参照します。旧BGM/SEは互換入口として維持されるため、既存作品を一律に書き換える必要はありません。
