@@ -2,7 +2,7 @@
 
 Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)で提供します。
 
-現在の公開App・Schemaの参照版は**4.0.74**です。[対応Release](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.74)のSB3を使い、CLIも同じ版に揃えてください。公開サンプルの対応版は[作品一覧](https://kubohiroya.github.io/turbowarp-kamishibai-samples/)で確認できます。エラー画面の案内はrc.71へ更新しています。以下の`4.0.0-rc.41`やrc.58などの操作確認・図版は作成当時の記録として保持します。新しい文書操作・CLI導入と旧SB3の移行は[名前付き文書の手順](../dsl-author-guides/dsl-4.0-block-script-conversion-guide.md#named-document-root)を参照してください。以下の旧版CLI・図版は、それぞれに明記した版の固定例です。
+現在の公開App・Schemaの参照版は**4.0.78**です。[対応Release](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.78)のSB3を使い、CLIも同じ版に揃えてください。公開サンプルの対応版は[作品一覧](https://kubohiroya.github.io/turbowarp-kamishibai-samples/)で確認できます。エラー画面の案内はrc.71へ更新しています。以下の`4.0.0-rc.41`やrc.58などの操作確認・図版は作成当時の記録として保持します。新しい文書操作・CLI導入と旧SB3の移行は[名前付き文書の手順](../dsl-author-guides/dsl-4.0-block-script-conversion-guide.md#named-document-root)を参照してください。以下の旧版CLI・図版は、それぞれに明記した版の固定例です。
 
 この説明書は、TurboWarp紙芝居4.0のサンプル作品を初めてプレイする方と、進行を手伝う方のための案内です。
 まずは「浦島太郎」を開き、作品を始める、進める、終えるという一連の操作を試します。
@@ -10,12 +10,12 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 > **現在利用できるもの**
 >
 > ここで案内する4.0のサンプル作品はブラウザーで試せます。
-> 既存の図版・操作確認は`4.0.0-rc.58`など各記録の版を対象にしています。正式版は`4.0.0`（2026年11月20日）から公開しており、現在の公開版は`4.0.74`です。3.2系列の作品は引き続き3.2の説明を参照してください。
+> 既存の図版・操作確認は`4.0.0-rc.58`など各記録の版を対象にしています。正式版は`4.0.0`（2026年11月20日）から公開しており、現在の公開版は`4.0.78`です。3.2系列の作品は引き続き3.2の説明を参照してください。
 > 画面がこの説明と異なる場合は、作品に表示された版と、画面内の案内を優先してください。
 
 ## まず遊んでみる
 
-1. [浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.74-2b718cd/stories/urashima/web-4.0/)を開く
+1. [浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/web-4.0/)を開く
 2. 読み込みが終わるまで待つ
 3. 起動画面の版表示を確認し、「紙芝居を始める」を押す
 4. 最初の場面が表示されたら、画面の案内に従って進める
@@ -25,8 +25,8 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 
 ## ブロック台本SB3を再生する
 
-[浦島太郎](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.74-2b718cd/stories/urashima/)と
-[チュートリアル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.74-966ef65/)の「ブロック台本SB3」は、台本と必要な素材を同梱しています。
+[浦島太郎](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/)と
+[チュートリアル](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.76-fe086d9/)の「ブロック台本SB3」は、台本と必要な素材を同梱しています。
 
 1. 配布SB3を<a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>で開き、[機能拡張セキュリティ](#extension-security)の情報を確認して、必要なモードを明示的に選び「OK」を押す
 2. rc.79では、独立した`embedded YAML root [4.0] [ファイル名]`が開始文書を指していることを確認する。本文は同じファイル名の通常文書の下にある。rc.71までの旧SB3は、ステージ上の`kamishibai [4.0] []`という空名ルートを使う
@@ -133,17 +133,32 @@ rc.56のStandard SB3では、これらを含む拡張が「Kamishibai DSL 4.0 Ru
 
 作品によって、キー、画面のタッチ、ポーズのいずれかを使います。まずは画面内の案内に従ってください。
 
-進行役が先へ進めたいときは、次のキーを1回ずつ押します。
+進行役が先へ進めたり戻したりしたいときは、次のキーを1回ずつ押します。タッチ画面では、舞台の端をダブルタップしても同じ操作になります。
 
-| キー         | 何が起きるか                     |
-| ------------ | -------------------------------- |
-| `Space`      | ポーズ待ちを終えて先へ進む       |
-| `ArrowRight` | 読み上げや動きの途中から先へ進む |
-| `ArrowDown`  | 今の場面を終えて次の場面へ進む   |
+| キー         | 舞台の端のダブルタップ | 何が起きるか                                     |
+| ------------ | ---------------------- | ------------------------------------------------ |
+| `Space`      | なし                   | ポーズ待ちを終えて先へ進む                       |
+| `ArrowRight` | 右端                   | 次のセリフや字幕まで進む                         |
+| `ArrowLeft`  | 左端                   | 前のセリフや字幕へ戻り、一時停止する             |
+| `ArrowDown`  | 下端                   | 今の場面を終えて次の場面へ進む                   |
+| `ArrowUp`    | 上端                   | 今の場面の冒頭へ戻る。続けて押すと前の場面へ戻る |
 
 長押しすると複数の場面を飛ばすことがあります。画面が変わるまで、次のキーは押さないでください。
 
-ここに挙げたキーは一例です。作品によって割り当てが違い、一つ前のアクションやシーンへ戻るキーを用意した作品もあります。4.0.40以降の作品では、再生中に`Esc`で開く[再生設定画面](#playback-settings)の「キー操作」で、その作品のキーを確かめたり、押しやすいキーに割り当て直したりできます。戻るキーの動きは[セーブと続きからの再生](save-and-resume-4.0.md)で説明します。
+### セリフや字幕の単位で移動する {#text-navigation}
+
+4.0.77以降の作品では、`ArrowRight`と`ArrowLeft`（舞台の右端・左端のダブルタップ）で、前後のセリフや字幕へ移動します。間にある画像の切り替えや移動などは、最後の状態まで済ませてから止まります。移動すると、移動先の場面とセリフや字幕の冒頭が画面下に短く表示されます。
+
+前のセリフや字幕へ戻ったときは、その場面で一時停止します。4.0.78以降では、舞台の中央に大きな半透明の一時停止アイコンが出ます。続きを再生するには、次のどれかを行います。
+
+- 舞台をクリックまたはタップする
+- `ArrowRight`を押す、または舞台の右端をダブルタップする。次のセリフや字幕へ進んでから再生を再開する
+
+一時停止中に上端・下端・左端をダブルタップすると、それぞれの移動を行い、一時停止は続きます。移動でBGMが変わるときは、前の曲が止まってから次の曲が流れます。
+
+4.0.76以前のAppで作ったSB3やWeb版では、`ArrowRight`は今のアクションを終えて次のアクションへ進むだけです。新しい動作を使うには、作品を4.0.78以降のAppで作り直します。
+
+ここに挙げたキーは、作品が別のキーを割り当てていない場合の標準です（4.0.58以降）。作品によって割り当てが違い、選択肢の入力などに矢印キーを使う作品では、その入力が優先されます。4.0.40以降の作品では、再生中に`Esc`で開く[再生設定画面](#playback-settings)の「キー操作」で、その作品のキーを確かめたり、押しやすいキーに割り当て直したりできます。戻るキーの動きは[セーブと続きからの再生](save-and-resume-4.0.md)で説明します。
 
 ## 再生設定画面 {#playback-settings}
 
@@ -249,10 +264,10 @@ rc.56のStandard SB3では、これらを含む拡張が「Kamishibai DSL 4.0 Ru
 
 ## 自分の台本を試す
 
-自分で台本を作っている方は、[私の浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.74-c7d7aee/web-4.0/)で
+自分で台本を作っている方は、[私の浦島太郎 Web版](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.76-af3e5b3/web-4.0/)で
 台本ファイルを選んで試せます。
 
-ブロック台本で実習する方は、[私の浦島太郎のポーズ数選択](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.74-c7d7aee/#block-workshop)から
+ブロック台本で実習する方は、[私の浦島太郎のポーズ数選択](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.76-af3e5b3/#block-workshop)から
 2・3・4ポーズのいずれかを選び、フォーム編集を始められます。操作は[ブロック版ガイド](../block-author-guides/dsl-4.0-block-author-guide.md#workshop-poses)を参照してください。
 
 YAMLは、場面や登場人物を項目ごとに記述するテキスト形式です。4.0の台本ファイルは`.k4.yml`という名前で

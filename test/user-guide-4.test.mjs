@@ -105,7 +105,7 @@ test('keeps live-surface evidence in the machine-readable manifest', () => {
 
   assert.ok(
     guide.includes(
-      'https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.74-2b718cd/stories/urashima/web-4.0/',
+      'https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/web-4.0/',
     ),
   );
   assert.match(
