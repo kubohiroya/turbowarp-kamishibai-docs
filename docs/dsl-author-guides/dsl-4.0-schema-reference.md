@@ -11,7 +11,7 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 増やすときに[紙芝居DSL 4.0 台本作成ガイド](dsl-4.0-author-guide.md)の必要な節をお読みください。
 
 文書状態: **固定実装基準を説明するSchemaリファレンス（正式リリースの操作資料ではない）**\
-Schema固定commit: [`dba05e3`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/dba05e3c5b3fd7159193f30a7e39c850f1b87a30)\
+Schema固定commit: [`2b801a7`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/2b801a7837d831985ef8ac4522ecda02ab21487d)\
 Schema SHA-256: `9b37eefe353108ea3e022caa47acaeeb73b8f56823ce18773fd7db93422e85c4`
 
 > **権威関係と配布状態:** このSchemaの出典は上記の固定commitです。
@@ -22,7 +22,7 @@ Schema SHA-256: `9b37eefe353108ea3e022caa47acaeeb73b8f56823ce18773fd7db93422e85c
 
 ## このリファレンスについて
 
-この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/dba05e3c5b3fd7159193f30a7e39c850f1b87a30/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
+この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/2b801a7837d831985ef8ac4522ecda02ab21487d/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
 決定的に生成しています。型、必須性、既定値、数値範囲、列挙値、patternはSchemaから取得し、説明、掲載順、
 注意事項、例はAnnotationで管理します。Schemaで定義される項目についてSchemaと生成物が異なる場合はSchemaを
 優先します。include文はSchema検証前に処理されるためJSON Schema外であり、固定した表層仕様と実装に基づいて掲載します。
@@ -34,7 +34,7 @@ Schema SHA-256: `9b37eefe353108ea3e022caa47acaeeb73b8f56823ce18773fd7db93422e85c
 
 - 上流repository: [`kubohiroya/turbowarp-kamishibai-app`](https://github.com/kubohiroya/turbowarp-kamishibai-app)
 - Schema path: `schema/dsl-4.schema.json`
-- 上流commit日時: `2026-12-04T10:12:05Z`
+- 上流commit日時: `2026-12-07T23:09:19Z`
 - 掲載範囲: トップレベル19 field、action 38種類、Annotation 123項目
 - 更新方法: `pnpm docs:dsl4:sync -- --repository ../turbowarp-kamishibai-app --commit <commit>`
 - 差分確認: `pnpm docs:dsl4:check`
