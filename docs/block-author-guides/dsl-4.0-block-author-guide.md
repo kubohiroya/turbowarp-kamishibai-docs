@@ -118,6 +118,9 @@ App 4.0.76 以降の `narration [SPEC]` は、話者のない本文をステー�
 `SPEC` のフォームで本文、`seconds` または `waitFor: advance`、必要な Bubble スタイル名を入力します。
 たとえば `{"text":"教室がゆれ始めました。","seconds":2}` です。配置と文字送りは
 [ナレーションを表示する](../dsl-author-guides/dsl-4.0-author-guide.md#ナレーションを表示する)を参照してください。
+公開版の App 4.0.78 以前では、台本に `narration` を含むと、命令の編集ダイアログの再生ボタンで
+「Narration requires the dsl4Narration feature flag」と表示され、プレビューが始まりませんでした。
+App 4.0.81 以降の編集用 SB3 では、そのままプレビューできます。作品の再生と書き出しの動作は変わりません。
 
 セリフは`actor [Hero] say text [こんにちは！] seconds [2]`、心の声は`actor [Hero] think text [どうしよう] seconds [1]`で指定します。TEXTは普通の文字列、SECONDSは0以上の秒数で、引用符やJSONは不要です。textとsecondsだけの命令は生成時も簡易ブロックになります。入力待ち・装飾・効果音・stableIdなどを含む命令には既存のSPEC版を使います。
 
