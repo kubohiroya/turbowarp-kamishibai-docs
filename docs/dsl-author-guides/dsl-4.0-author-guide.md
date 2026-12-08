@@ -902,31 +902,6 @@ scenes:
 `waitFor: advance` はクリック・タップやキー入力、`seconds` は指定秒数で本文を閉じます。両方を
 書くと先に成立した条件で閉じます。名前付きの `closePolicy` も使えます。
 
-## ナレーションを表示する
-
-ナレーション対応版のAppでは、地の文やト書きに `narration` を使います。台本の冒頭は
-`kamishibai: '4.0'` のままです。話者を指定するときはセリフのアクションを使い、話者のいない本文は
-`narration` に書きます。本文は既定でステージ下部の Bubble に表示されます。
-
-```yaml
-kamishibai: '4.0'
-bubbleStyles:
-  StoryOpening:
-    placement: CENTER
-    characterIntervalSeconds: 0.06
-scenes:
-  opening:
-    - narration:
-        text: 夜が更け、森の奥から物音がしました。
-        styles: [StoryOpening]
-        waitFor: advance
-```
-
-`styles` を省略するとステージ下部に表示します。名前付きの Bubble スタイルを使えば、配置をステージ上部
-（`HEADER_LIKE`）、中央（`CENTER`）、下部（`FOOTER_LIKE`）から選び、文字送りや見た目も調整できます。
-`waitFor: advance` はクリック・タップやキー入力、`seconds` は指定秒数で本文を閉じます。両方を
-書くと先に成立した条件で閉じます。名前付きの `closePolicy` も使えます。
-
 ## セリフの見た目（bubble style）を設定する
 
 `Actor.say`と`Actor.think`で同じ吹き出し表現を再利用するときは、トップレベルの`bubbleStyles`へ
