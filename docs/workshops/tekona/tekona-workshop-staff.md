@@ -441,7 +441,7 @@ tekona/
 5. **対応版の固定**
 
    ベースSB3・CLI・埋め込みランタイムは、**同じ公開版**へそろえてください
-   （Samples側の`app-release.json`が正本です）。未公開の版を固定先に選ばないでください。
+   （作品リポジトリ`turbowarp-kamishibai-samples-tekona`の`app-release.json`が正本です）。未公開の版を固定先に選ばないでください。
 
 ## 10.4 公開導線の整備
 

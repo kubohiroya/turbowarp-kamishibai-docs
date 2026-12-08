@@ -114,10 +114,13 @@ SB3のStageに背景Beachがあり、Heroスプライトの最初の衣装がHer
 
 startSceneIndexは作品変数の既定値です。値を変えるだけで開始シーンが切り替わる指定ではありません。control、独自変数、必要なtextStyle・loading・recognitionまで自動で定義されるわけではありません。
 
-ナレーション対応版の `narration [SPEC]` は、話者のない本文をステージに表示します。
+App 4.0.76 以降の `narration [SPEC]` は、話者のない本文をステージに表示します。
 `SPEC` のフォームで本文、`seconds` または `waitFor: advance`、必要な Bubble スタイル名を入力します。
 たとえば `{"text":"教室がゆれ始めました。","seconds":2}` です。配置と文字送りは
 [ナレーションを表示する](../dsl-author-guides/dsl-4.0-author-guide.md#ナレーションを表示する)を参照してください。
+公開版の App 4.0.78 以前では、台本に `narration` を含むと、命令の編集ダイアログの再生ボタンで
+「Narration requires the dsl4Narration feature flag」と表示され、プレビューが始まりませんでした。
+App 4.0.81 以降の編集用 SB3 では、そのままプレビューできます。作品の再生と書き出しの動作は変わりません。
 
 セリフは`actor [Hero] say text [こんにちは！] seconds [2]`、心の声は`actor [Hero] think text [どうしよう] seconds [1]`で指定します。TEXTは普通の文字列、SECONDSは0以上の秒数で、引用符やJSONは不要です。textとsecondsだけの命令は生成時も簡易ブロックになります。入力待ち・装飾・効果音・stableIdなどを含む命令には既存のSPEC版を使います。
 
@@ -144,7 +147,7 @@ startSceneIndexは作品変数の既定値です。値を変えるだけで開�
 
 ## ワークショップでポーズ数を選ぶ {#workshop-poses}
 
-[私の浦島太郎の詳細ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.74-c7d7aee/#block-workshop)の
+[私の浦島太郎の詳細ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.76-af3e5b3/#block-workshop)の
 「台本ブロックでワークショップを行う場合」から、2・3・4ポーズを選びます。
 選んだ数のasset定義と`Princess.pose`の手順を設定したSB3が、日本語のTurboWarp-Plus-Editorで開きます。
 台本の行頭の`#`を外して候補を選ぶ二つの操作は不要です。ポーズ列は2回繰り返します。
@@ -1350,8 +1353,8 @@ YAMLの直接編集へ移る場合は、編集用SB3を退避してから復元�
 
 ## 総合サンプル
 
-[チュートリアル完成版のブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.74-966ef65/tutorial-blocks-4.0.sb3)と
-[浦島太郎のブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.74-2b718cd/stories/urashima/urashima-blocks-4.0.sb3)には素材bundleが同梱されています。
+[チュートリアル完成版のブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.76-fe086d9/tutorial-blocks-4.0.sb3)と
+[浦島太郎のブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/urashima-blocks-4.0.sb3)には素材bundleが同梱されています。
 Editorで開き、緑の旗で起動してタイトルを閉じると、組み込まれた物語を再生できます。
 
 次の例は、アセット、表紙、SVG Text、bubble style、変数、keymap、分岐、入力、ポーズ認識を一つの台本へ
@@ -1485,4 +1488,4 @@ Standardは起動時固定で物語制御を有効にします。低水準APIの
 通常の対応CLIで変換・検証・build・previewでき、追加の実験flagは不要です。旧runnerとの混在は拒否します。現在の公開版は4.0.1です。CLIとベースSB3を同じ4.0.1へ揃えます。CLIは[公開版を固定する手順](../dsl-author-guides/dsl-4.0-block-script-conversion-guide.md#migrate-embedded-yaml)で準備できます。同版のnpm公開状態は[4.0の入口](https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/)で確認し、公開済みnpmを使う場合もSB3と版を揃えてください。
 標準Scratch制御ブロックは引き続き非対応です。
 
-[三人の訪問](https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/app-4.0.74-279d2c1/stories/three-visits/)で、TurboWarp-Plus-Editorの一覧フォーム・保存／キャンセル・再生を試せます。非対応ブロックの診断には日本語名・ステージ／スプライト名を表示し、該当箇所へ移動・強調できます。
+[三人の訪問](https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/app-4.0.74-afe1562/stories/three-visits/)で、TurboWarp-Plus-Editorの一覧フォーム・保存／キャンセル・再生を試せます。非対応ブロックの診断には日本語名・ステージ／スプライト名を表示し、該当箇所へ移動・強調できます。

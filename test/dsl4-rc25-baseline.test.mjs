@@ -61,13 +61,13 @@ test('pins the public rc.25 runtime and schema independently of the stable publi
   assert.equal(dsl4PublicationStatus.officialDsl4Release, appRelease.officialDsl4Release);
 });
 
-test('covers current recognition, transitions, variable actions and ruby with validated annotations', () => {
+test('covers current recognition, transitions, variable actions, narration and ruby with validated annotations', () => {
   const counts = validateReferenceInputs({
     schema,
     annotations: json('sources/dsl4/annotations.ja.json'),
   });
   assert.equal(counts.topLevelFieldCount, 19);
-  assert.equal(counts.actionCount, 37);
+  assert.equal(counts.actionCount, 38);
   const AjvConstructor = /** @type {any} */ (Ajv2020);
   const ajv = new AjvConstructor({strict: true, allErrors: true});
   const validate = ajv.compile(schema);
@@ -80,6 +80,7 @@ test('covers current recognition, transitions, variable actions and ruby with va
     variables: {score: 0, ready: false},
     scenes: {
       Start: [
+        {narration: {text: '夜が更けました。', waitFor: 'advance'}},
         {setVariable: {name: 'score', value: 1}},
         {changeVariable: {name: 'score', by: 2}},
         {toggleVariable: 'ready'},
@@ -98,6 +99,7 @@ test('covers current recognition, transitions, variable actions and ruby with va
     'toggleVariable',
     'setBgmVolume',
     'stopBgm',
+    'narration',
     'ruby',
     'presentation',
     'audio',

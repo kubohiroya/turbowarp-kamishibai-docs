@@ -629,8 +629,8 @@ SB3を保持してブロック側で編集するか、YAML直接編集へ移る�
 
 ## 関連資料
 
-- [公開チュートリアルの素材入りブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.74-966ef65/tutorial-blocks-4.0.sb3)
-- [公開浦島太郎の素材入りブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.74-2b718cd/stories/urashima/urashima-blocks-4.0.sb3)
+- [公開チュートリアルの素材入りブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.76-fe086d9/tutorial-blocks-4.0.sb3)
+- [公開浦島太郎の素材入りブロック台本SB3](https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/urashima-blocks-4.0.sb3)
 
 - [DSL 4.0 台本作成ガイド](dsl-4.0-author-guide.md)
 - [DSL 4.0ランタイム ブロックリファレンス](../turbowarp-programmer-guides/dsl-4.0-runtime-block-reference.md)
@@ -651,4 +651,4 @@ Standardは起動時固定で物語制御を有効にします。低水準APIの
 通常の対応CLIで変換・検証・build・previewでき、追加の実験flagは不要です。旧runnerとの混在は拒否します。現在の公開版は4.0.1です。CLIとベースSB3を同じ4.0.1へ揃えます。CLIは[公開版を固定する手順](dsl-4.0-block-script-conversion-guide.md#migrate-embedded-yaml)で準備できます。同版のnpm公開状態は[4.0の入口](https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/)で確認し、公開済みnpmを使う場合もSB3と版を揃えてください。
 標準Scratch制御ブロックは引き続き非対応です。
 
-[三人の訪問](https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/app-4.0.74-279d2c1/stories/three-visits/)で、TurboWarp-Plus-Editorの一覧フォーム・保存／キャンセル・再生を試せます。非対応ブロックの診断には日本語名・ステージ／スプライト名を表示し、該当箇所へ移動・強調できます。
+[三人の訪問](https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/app-4.0.74-afe1562/stories/three-visits/)で、TurboWarp-Plus-Editorの一覧フォーム・保存／キャンセル・再生を試せます。非対応ブロックの診断には日本語名・ステージ／スプライト名を表示し、該当箇所へ移動・強調できます。
