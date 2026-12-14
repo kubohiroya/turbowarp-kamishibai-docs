@@ -127,6 +127,12 @@ test('gives each current 4.0 guide its reviewed release scope', () => {
       assert.ok(source.includes(currentSurfaces.samples.runtime.version), document.sourceFilename);
       continue;
     }
+    if (document.sourceFilename === 'dsl-4.0-build-guide.md') {
+      // Executed against the published npm package and its GitHub Release SB3.
+      assert.match(source, /確認日: 2026年12月14日/u);
+      assert.match(source, /`4\.0\.93`と`4\.0\.83`/u);
+      continue;
+    }
     if (document.sourceFilename === 'save-and-resume-4.0.md') {
       assert.match(source, /4\.0\.40/u);
       continue;

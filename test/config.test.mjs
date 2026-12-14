@@ -33,6 +33,7 @@ const expectedCollections = {
     'dsl-4.0-video-guide.md',
     'dsl-4.0-block-script-conversion-guide.md',
     'dsl-4.0-asset-conversion-guide.md',
+    'dsl-4.0-build-guide.md',
     'dsl-4.0-runtime-variable-guide.md',
     'dsl-4.0-schema-reference.md',
     'dsl-4.0-history.md',
