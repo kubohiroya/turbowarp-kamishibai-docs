@@ -8,6 +8,7 @@
   "properties": {
     "kamishibai": {"const": "4.0"},
     "titleScreen": {"$ref": "#/$defs/titleScreen"},
+    "ending": {"$ref": "#/$defs/ending"},
     "viewport": {"$ref": "#/$defs/viewport"},
     "assets": {"$ref": "#/$defs/assets"},
     "actors": {"$ref": "#/$defs/actors"},
@@ -33,9 +34,54 @@
       "properties": {
         "title": {"type": "string"},
         "subtitle": {"type": "string"},
-        "author": {"type": "string"}
+        "author": {"type": "string"},
+        "scriptLicense": {"type": "string", "minLength": 1, "maxLength": 80},
+        "credits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/storyCredit"}
+        }
       }
     },
+    "storyCredit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "author"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 200},
+        "author": {"type": "string", "minLength": 1, "maxLength": 200},
+        "source": {"$ref": "#/$defs/storyCreditLink"},
+        "license": {"type": "string", "minLength": 1, "maxLength": 200},
+        "licenseUrl": {"$ref": "#/$defs/storyCreditLink"}
+      },
+      "dependentRequired": {"licenseUrl": ["license"]}
+    },
+    "storyCreditLink": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 2048
+    },
+    "ending": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "card": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {"type": "string", "minLength": 1, "maxLength": 200},
+            "message": {"type": "string", "maxLength": 2000},
+            "seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+            "backgroundColor": {"$ref": "#/$defs/endingColor"},
+            "textColor": {"$ref": "#/$defs/endingColor"},
+            "showCredits": {"type": "boolean"}
+          }
+        },
+        "returnToTitle": {"type": "boolean"}
+      }
+    },
+    "endingColor": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
     "viewport": {
       "type": "object",
       "additionalProperties": false,
@@ -254,6 +300,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "captions": {"$ref": "#/$defs/captionPresentation"},
         "transitions": {
           "type": "object",
           "additionalProperties": false,
@@ -262,6 +309,24 @@
             "backdrop": {"$ref": "#/$defs/visualTransition"},
             "actorSkin": {"$ref": "#/$defs/visualTransition"},
             "actorVisibility": {"$ref": "#/$defs/visualTransition"}
+          }
+        }
+      }
+    },
+    "captionMode": {"type": "string", "enum": ["bubble", "bottom", "left", "intertitle", "hidden"]},
+    "captionPresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modes"],
+      "properties": {
+        "modes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/captionMode"}},
+        "default": {"$ref": "#/$defs/captionMode"},
+        "textStyles": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "bottom": {"$ref": "#/$defs/styleId"},
+            "left": {"$ref": "#/$defs/styleId"},
+            "intertitle": {"$ref": "#/$defs/styleId"}
           }
         }
       }
@@ -1616,7 +1681,7 @@
     "bubbleContinueIndicator": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["frames", "frameIntervalSeconds"],
+      "required": ["frames"],
       "properties": {
         "frames": {
           "type": "array",
@@ -1624,6 +1689,17 @@
           "items": {
             "$ref": "#/$defs/assetId"
           }
+        },
+        "periodSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 2,
+          "description": "全フレームを一巡する秒数。frameIntervalSecondsより優先する。"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["crossfade", "blink"],
+          "default": "crossfade"
         },
         "frameIntervalSeconds": {
           "type": "number",
@@ -2068,9 +2144,60 @@
         "mode": {
           "type": "string",
           "enum": ["scratchMirror", "scratchBinding", "presenter"]
+        },
+        "style": {"type": "string", "enum": ["stage-overlay"], "title": "ポーズ案内パネル"},
+        "theme": {"$ref": "#/$defs/stagePoseTheme"},
+        "classes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["pose", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "pose": {"type": "string", "minLength": 1},
+              "label": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "guides": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "title": {"type": "string"}, "hint": {"type": "string"},
+              "image": {"type": "string", "minLength": 1}, "imageAlt": {"type": "string"}
+            }
+          }
         }
+      },
+      "dependencies": {
+        "style": {"properties": {"mode": {"const": "presenter"}}},
+        "classes": ["style"],
+        "guides": ["style"],
+        "theme": ["style"]
       }
     },
+    "stagePoseTheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {"$ref": "#/$defs/stagePoseColor"},
+        "text": {"$ref": "#/$defs/stagePoseColor"},
+        "secondaryText": {"$ref": "#/$defs/stagePoseColor"},
+        "border": {"$ref": "#/$defs/stagePoseColor"},
+        "waiting": {"$ref": "#/$defs/stagePoseColor"},
+        "matching": {"$ref": "#/$defs/stagePoseColor"},
+        "inactive": {"$ref": "#/$defs/stagePoseColor"},
+        "button": {"$ref": "#/$defs/stagePoseColor"},
+        "cornerRadius": {"type": "number", "minimum": 0, "maximum": 40},
+        "density": {"type": "string", "enum": ["compact", "comfortable"]}
+      }
+    },
+    "stagePoseColor": {"type": "string", "pattern": "^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"},
     "poseNavigation": {
       "type": "object",
       "additionalProperties": false,
@@ -2096,6 +2223,8 @@
           "exclusiveMinimum": 0,
           "default": 1
         },
+        "requireTopMatch": {"type": "boolean", "default": false},
+        "timeoutSeconds": {"type": "number", "exclusiveMinimum": 0},
         "idleChargePerSecond": {
           "type": "number",
           "minimum": 0,
@@ -2148,7 +2277,7 @@
         "$ref": "#/$defs/keyCode"
       },
       "patternProperties": {
-        "^Arrow(?:Up|Down|Left|Right)$": {
+        "^(?:Space|Arrow(?:Up|Down|Left|Right))$": {
           "anyOf": [{"$ref": "#/$defs/navigationCommand"}, {"type": "null"}]
         }
       },
@@ -2261,6 +2390,10 @@
             "sound": {"$ref": "#/$defs/assetId"},
             "transition": {"$ref": "#/$defs/audioTransition"},
             "restart": {"type": "boolean"},
+            "loop": {
+              "type": "boolean",
+              "description": "Repeat this BGM across scenes until it is stopped, replaced, or the story ends."
+            },
             "volume": {"$ref": "#/$defs/bgmVolume"}
           }
         }
@@ -2316,7 +2449,17 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["effect", "seconds"],
+      "dependencies": {"holdSeconds": ["layer"]},
       "properties": {
+        "layer": {
+          "const": "overlay",
+          "description": "Cover the stage with a black or white layer. Omitting this property uses Stage brightness."
+        },
+        "holdSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional time to wait at the overlay opacity endpoint before the next action."
+        },
         "stableId": {
           "$ref": "#/$defs/stableId"
         },
@@ -2484,6 +2627,41 @@
         }
       }
     },
+    "choiceButton": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Stage button text, or a labelId from the story's language tracks.",
+      "oneOf": [
+        {"required": ["text"], "properties": {"text": {}}},
+        {"required": ["labelId"], "properties": {"labelId": {}}}
+      ],
+      "properties": {
+        "text": {"$ref": "#/$defs/bodyText"},
+        "labelId": {"$ref": "#/$defs/localizedLineId"}
+      }
+    },
+    "choiceButtonColor": {"type": "string", "pattern": "^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"},
+    "choicePresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "layout": {"type": "string", "enum": ["row", "column"], "default": "column"},
+        "position": {"type": "string", "enum": ["top", "center", "bottom"], "default": "bottom"},
+        "theme": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "panel": {"$ref": "#/$defs/choiceButtonColor"},
+            "button": {"$ref": "#/$defs/choiceButtonColor"},
+            "text": {"$ref": "#/$defs/choiceButtonColor"},
+            "hover": {"$ref": "#/$defs/choiceButtonColor"},
+            "focus": {"$ref": "#/$defs/choiceButtonColor"},
+            "cornerRadius": {"type": "number", "minimum": 0, "maximum": 40}
+          }
+        }
+      }
+    },
     "choiceOption": {
       "type": "object",
       "additionalProperties": false,
@@ -2500,7 +2678,8 @@
             "touch": true
           },
           "required": ["touch"]
-        }
+        },
+        {"properties": {"button": true}, "required": ["button"]}
       ],
       "properties": {
         "scene": {
@@ -2516,8 +2695,9 @@
         },
         "pose": {
           "$ref": "#/$defs/id",
-          "description": "Recognition label that selects this option. Every option also needs a key or touch, so the choice completes without a camera."
+          "description": "Recognition label that selects this option. Every option also needs a key, touch actor or stage button, so the choice completes without a camera."
         },
+        "button": {"$ref": "#/$defs/choiceButton"},
         "label": {
           "$ref": "#/$defs/choiceLabel"
         },
@@ -2555,6 +2735,7 @@
             "$ref": "#/$defs/choiceOption"
           }
         },
+        "presentation": {"$ref": "#/$defs/choicePresentation"},
         "timeout": {
           "type": "object",
           "additionalProperties": false,
@@ -3217,13 +3398,33 @@
     "poseArgs": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["steps"],
+      "oneOf": [
+        {"required": ["steps"], "properties": {"steps": true}},
+        {"required": ["cycle"], "properties": {"cycle": true}}
+      ],
       "properties": {
         "stableId": {"$ref": "#/$defs/stableId"},
         "steps": {
           "type": "array",
           "minItems": 1,
           "items": {"$ref": "#/$defs/poseStep"}
+        },
+        "cycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["poses", "count", "maxGapSeconds"],
+          "properties": {
+            "poses": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/id"}
+            },
+            "count": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+            "maxGapSeconds": {"type": "number", "exclusiveMinimum": 0},
+            "holdSeconds": {"type": "number", "exclusiveMinimum": 0}
+          }
         }
       }
     },

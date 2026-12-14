@@ -11,8 +11,8 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 増やすときに[紙芝居DSL 4.0 台本作成ガイド](dsl-4.0-author-guide.md)の必要な節をお読みください。
 
 文書状態: **固定実装基準を説明するSchemaリファレンス（正式リリースの操作資料ではない）**\
-Schema固定commit: [`2b801a7`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/2b801a7837d831985ef8ac4522ecda02ab21487d)\
-Schema SHA-256: `9b37eefe353108ea3e022caa47acaeeb73b8f56823ce18773fd7db93422e85c4`
+Schema固定commit: [`874a7e8`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/874a7e805d46cefdd0b7fbec3f97c0c427e65e03)\
+Schema SHA-256: `b1ad4052e83b05c67cff660fdc87e065520cb0022ad83eda15d857d5f8468770`
 
 > **権威関係と配布状態:** このSchemaの出典は上記の固定commitです。
 > 現在の公開版と配布状況は[4.0の入口](https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/)で確認してください。
@@ -22,7 +22,7 @@ Schema SHA-256: `9b37eefe353108ea3e022caa47acaeeb73b8f56823ce18773fd7db93422e85c
 
 ## このリファレンスについて
 
-この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/2b801a7837d831985ef8ac4522ecda02ab21487d/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
+この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/874a7e805d46cefdd0b7fbec3f97c0c427e65e03/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
 決定的に生成しています。型、必須性、既定値、数値範囲、列挙値、patternはSchemaから取得し、説明、掲載順、
 注意事項、例はAnnotationで管理します。Schemaで定義される項目についてSchemaと生成物が異なる場合はSchemaを
 優先します。include文はSchema検証前に処理されるためJSON Schema外であり、固定した表層仕様と実装に基づいて掲載します。
@@ -34,8 +34,8 @@ Schema SHA-256: `9b37eefe353108ea3e022caa47acaeeb73b8f56823ce18773fd7db93422e85c
 
 - 上流repository: [`kubohiroya/turbowarp-kamishibai-app`](https://github.com/kubohiroya/turbowarp-kamishibai-app)
 - Schema path: `schema/dsl-4.schema.json`
-- 上流commit日時: `2026-12-07T23:09:19Z`
-- 掲載範囲: トップレベル19 field、action 38種類、Annotation 123項目
+- 上流commit日時: `2026-12-13T23:28:22Z`
+- 掲載範囲: トップレベル20 field、action 38種類、Annotation 124項目
 - 更新方法: `pnpm docs:dsl4:sync -- --repository ../turbowarp-kamishibai-app --commit <commit>`
 - 差分確認: `pnpm docs:dsl4:check`
 
@@ -146,7 +146,7 @@ bgm: Theme
 
 ### `titleScreen` — 起動画面の作品情報
 
-起動画面に表示する作品名、副題、作者名を指定します。各項目は任意です。
+起動画面に表示する作品名、副題、作者名、台本のライセンス（`scriptLicense`）、素材クレジット（`credits`）を指定します。各項目は任意です。素材クレジットはタイトルの「クレジットを表示」と終演カードで共用します。
 
 Schema位置: `#/properties/titleScreen`
 
@@ -155,6 +155,8 @@ Schema位置: `#/properties/titleScreen`
 | `title` | 任意 | 文字列 | — |
 | `subtitle` | 任意 | 文字列 | — |
 | `author` | 任意 | 文字列 | — |
+| `scriptLicense` | 任意 | 文字列 | 1文字以上 |
+| `credits` | 任意 | object（`storyCredit`）の配列 | 1項目以上 |
 
 `titleScreen` fieldの値:
 
@@ -162,6 +164,36 @@ Schema位置: `#/properties/titleScreen`
 title: 河辺の紙芝居
 subtitle: 小さな船の旅
 author: 川辺文庫
+scriptLicense: CC BY 4.0
+credits:
+  - title: 川の音
+    author: 川辺文庫
+    license: CC BY 4.0
+    licenseUrl: https://creativecommons.org/licenses/by/4.0/
+```
+
+### `ending` — 自然終演のカードとタイトル復帰
+
+最終場面を自然に終えたときに表示するカードと、その後にタイトル画面へ戻るかを指定します。`card: {}`では5秒間「おしまい」を表示し、`showCredits: false`でカードの素材クレジットを省略します。途中停止、場面スキップによる終了、エラーではカードを表示しません。
+
+Schema位置: `#/properties/ending`
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `card` | 任意 | object | 未知field不可 |
+| `returnToTitle` | 任意 | 真偽値 | — |
+
+`ending` fieldの値:
+
+```yaml
+card:
+  title: おしまい
+  message: ご覧いただきありがとうございました。
+  seconds: 5
+  backgroundColor: '#172323'
+  textColor: '#ffffff'
+  showCredits: true
+returnToTitle: true
 ```
 
 ### `textStyles` — SVG Text style
@@ -398,7 +430,16 @@ Schema位置: `#/properties/presentation`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
+| `captions` | 任意 | object（`captionPresentation`） | 未知field不可 |
 | `transitions` | 任意 | object | 未知field不可 |
+
+引数の詳細:
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `modes` | 必須 | `bubble` / `bottom` / `left` / `intertitle` / `hidden`（`captionMode`）の配列 | 1項目以上 |
+| `default` | 任意 | `bubble` / `bottom` / `left` / `intertitle` / `hidden`（`captionMode`） | — |
+| `textStyles` | 任意 | object | 未知field不可 |
 
 - 省略した項目の組み込み既定値は`cut`（0秒）です。
 - crossfadeは`dsl4CrossfadeTransitions`が有効なruntimeだけで実行できます。明示的にOFFにしたruntimeは`K4-TRANSITION-FLAG-001`で実行前に拒否します。
@@ -826,7 +867,9 @@ Schema位置: `#/$defs/bubbleContinueIndicator`
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
 | `frames` | 必須 | 文字列（`literalId`）（`assetId`）の配列 | 2項目以上 |
-| `frameIntervalSeconds` | 必須 | 数値 | 0より大きい |
+| `periodSeconds` | 任意 | 数値 | 既定値 `2`、0より大きい |
+| `mode` | 任意 | `crossfade` / `blink` | 既定値 `crossfade` |
+| `frameIntervalSeconds` | 任意 | 数値 | 0より大きい |
 
 Schemaで検証できる値の例:
 
@@ -1066,6 +1109,8 @@ Schema位置: `#/$defs/poseSequenceRecognition`
 | --- | --- | --- | --- |
 | `confidenceThreshold` | 任意 | 数値 | 既定値 `0.5`、0以上、1以下 |
 | `fullConfidenceHoldSeconds` | 任意 | 数値 | 既定値 `1`、0より大きい |
+| `requireTopMatch` | 任意 | 真偽値 | 既定値 `false` |
+| `timeoutSeconds` | 任意 | 数値 | 0より大きい |
 | `idleChargePerSecond` | 任意 | 数値 | 既定値 `0`、0以上 |
 
 Schemaで検証できる値の例:
@@ -1105,6 +1150,25 @@ Schema位置: `#/$defs/poseFeedback`
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
 | `mode` | 必須 | `scratchMirror` / `scratchBinding` / `presenter` | — |
+| `style` | 任意 | `stage-overlay` | — |
+| `theme` | 任意 | object（`stagePoseTheme`） | 未知field不可 |
+| `classes` | 任意 | objectの配列 | 1項目以上 |
+| `guides` | 任意 | mapping | — |
+
+引数の詳細:
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `background` | 任意 | 文字列（`stagePoseColor`） | pattern `^#(?:[0-9A-Fa-f]{6}\|[0-9A-Fa-f]{8})$` |
+| `text` | 任意 | 文字列（`stagePoseColor`） | pattern `^#(?:[0-9A-Fa-f]{6}\|[0-9A-Fa-f]{8})$` |
+| `secondaryText` | 任意 | 文字列（`stagePoseColor`） | pattern `^#(?:[0-9A-Fa-f]{6}\|[0-9A-Fa-f]{8})$` |
+| `border` | 任意 | 文字列（`stagePoseColor`） | pattern `^#(?:[0-9A-Fa-f]{6}\|[0-9A-Fa-f]{8})$` |
+| `waiting` | 任意 | 文字列（`stagePoseColor`） | pattern `^#(?:[0-9A-Fa-f]{6}\|[0-9A-Fa-f]{8})$` |
+| `matching` | 任意 | 文字列（`stagePoseColor`） | pattern `^#(?:[0-9A-Fa-f]{6}\|[0-9A-Fa-f]{8})$` |
+| `inactive` | 任意 | 文字列（`stagePoseColor`） | pattern `^#(?:[0-9A-Fa-f]{6}\|[0-9A-Fa-f]{8})$` |
+| `button` | 任意 | 文字列（`stagePoseColor`） | pattern `^#(?:[0-9A-Fa-f]{6}\|[0-9A-Fa-f]{8})$` |
+| `cornerRadius` | 任意 | 数値 | 0以上、40以下 |
+| `density` | 任意 | `compact` / `comfortable` | — |
 
 Schemaで検証できる値の例:
 
@@ -1444,7 +1508,16 @@ Schema位置: `#/$defs/presentation`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
+| `captions` | 任意 | object（`captionPresentation`） | 未知field不可 |
 | `transitions` | 任意 | object | 未知field不可 |
+
+引数の詳細:
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `modes` | 必須 | `bubble` / `bottom` / `left` / `intertitle` / `hidden`（`captionMode`）の配列 | 1項目以上 |
+| `default` | 任意 | `bubble` / `bottom` / `left` / `intertitle` / `hidden`（`captionMode`） | — |
+| `textStyles` | 任意 | object | 未知field不可 |
 
 Schemaで検証できる値の例:
 
@@ -2072,6 +2145,8 @@ Schema位置: `#/$defs/transitionAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
+| `layer` | 任意 | 固定値 `overlay` | — |
+| `holdSeconds` | 任意 | 数値 | 0以上 |
 | `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
 | `effect` | 必須 | 文字列（`id`） | pattern `^[\p{L}_][\p{L}\p{N}_-]*$` |
 | `seconds` | 必須 | 数値 | 0以上 |
@@ -2276,6 +2351,7 @@ Schema位置: `#/$defs/choiceAction`
 | --- | --- | --- | --- |
 | `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
 | `options` | 必須 | mapping | 1 field以上、16 field以下 |
+| `presentation` | 任意 | object（`choicePresentation`） | 未知field不可 |
 | `timeout` | 任意 | object | 未知field不可 |
 
 - `pose`だけのoptionは拒否します。カメラが使えない環境でもキーかタッチで選べるようにするためです。`pose`を使うsceneには`recognitionModel`が必要です。
@@ -2860,14 +2936,15 @@ Schema位置: `#/$defs/poseAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| key pattern `^[\p{L}_][\p{L}\p{N}_-]*\.pose$` | 1件以上 | object（`poseArgs`） | 未知field不可 |
+| key pattern `^[\p{L}_][\p{L}\p{N}_-]*\.pose$` | 1件以上 | object または object（`poseArgs`） | 未知field不可 |
 
 引数の詳細:
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
 | `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
-| `steps` | 必須 | object（`poseStep`）の配列 | 1項目以上 |
+| `steps` | 任意 | object（`poseStep`）の配列 | 1項目以上 |
+| `cycle` | 任意 | object | 未知field不可 |
 
 Schemaで検証できる値の例:
 

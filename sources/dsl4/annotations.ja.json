@@ -59,9 +59,17 @@
           "pointer": "#/properties/titleScreen",
           "order": 45,
           "title": "`titleScreen` — 起動画面の作品情報",
-          "summary": "起動画面に表示する作品名、副題、作者名を指定します。各項目は任意です。",
-          "example": "title: 河辺の紙芝居\nsubtitle: 小さな船の旅\nauthor: 川辺文庫",
+          "summary": "起動画面に表示する作品名、副題、作者名、台本のライセンス（`scriptLicense`）、素材クレジット（`credits`）を指定します。各項目は任意です。素材クレジットはタイトルの「クレジットを表示」と終演カードで共用します。",
+          "example": "title: 河辺の紙芝居\nsubtitle: 小さな船の旅\nauthor: 川辺文庫\nscriptLicense: CC BY 4.0\ncredits:\n  - title: 川の音\n    author: 川辺文庫\n    license: CC BY 4.0\n    licenseUrl: https://creativecommons.org/licenses/by/4.0/",
           "exampleContext": "`titleScreen` fieldの値:"
+        },
+        {
+          "pointer": "#/properties/ending",
+          "order": 47,
+          "title": "`ending` — 自然終演のカードとタイトル復帰",
+          "summary": "最終場面を自然に終えたときに表示するカードと、その後にタイトル画面へ戻るかを指定します。`card: {}`では5秒間「おしまい」を表示し、`showCredits: false`でカードの素材クレジットを省略します。途中停止、場面スキップによる終了、エラーではカードを表示しません。",
+          "example": "card:\n  title: おしまい\n  message: ご覧いただきありがとうございました。\n  seconds: 5\n  backgroundColor: '#172323'\n  textColor: '#ffffff'\n  showCredits: true\nreturnToTitle: true",
+          "exampleContext": "`ending` fieldの値:"
         },
         {
           "pointer": "#/properties/textStyles",
