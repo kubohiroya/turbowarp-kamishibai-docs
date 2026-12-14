@@ -49,7 +49,7 @@ test('links the resolved public app without relabeling historical samples', () =
   assert.match(dsl4Index, /公開サンプルや本文・図版の対象版/u);
   assert.doesNotMatch(dsl4Index, /サンプル作品とチュートリアル成果物も、現在/u);
 
-  assert.equal(dsl4Documents.length, 29);
+  assert.equal(dsl4Documents.length, 30);
   for (const {sourceFilename, source} of dsl4Documents) {
     if (sourceFilename === 'turbowarp-ecosystem.md') continue;
     if (
@@ -66,6 +66,8 @@ test('links the resolved public app without relabeling historical samples', () =
       assert.ok(source.includes(reviewedSampleVersion), sourceFilename);
     } else if (sourceFilename === 'save-and-resume-4.0.md') {
       assert.match(source, /4\.0\.40/u, sourceFilename);
+    } else if (sourceFilename === 'dsl-4.0-build-guide.md') {
+      assert.match(source, /`4\.0\.93`と`4\.0\.83`/u, sourceFilename);
     } else if (sourceFilename === 'dsl-4.0-audio-guide.md') {
       assert.match(source, /4\.0\.0-rc\.39/u);
       assert.match(source, /rc\.38以前は未対応/u);

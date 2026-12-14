@@ -66,7 +66,7 @@ test('covers current recognition, transitions, variable actions, narration and r
     schema,
     annotations: json('sources/dsl4/annotations.ja.json'),
   });
-  assert.equal(counts.topLevelFieldCount, 19);
+  assert.equal(counts.topLevelFieldCount, 20);
   assert.equal(counts.actionCount, 38);
   const AjvConstructor = /** @type {any} */ (Ajv2020);
   const ajv = new AjvConstructor({strict: true, allErrors: true});
@@ -125,6 +125,12 @@ test('gives each current 4.0 guide its reviewed release scope', () => {
       ].includes(document.sourceFilename)
     ) {
       assert.ok(source.includes(currentSurfaces.samples.runtime.version), document.sourceFilename);
+      continue;
+    }
+    if (document.sourceFilename === 'dsl-4.0-build-guide.md') {
+      // Executed against the published npm package and its GitHub Release SB3.
+      assert.match(source, /確認日: 2026年12月14日/u);
+      assert.match(source, /`4\.0\.93`と`4\.0\.83`/u);
       continue;
     }
     if (document.sourceFilename === 'save-and-resume-4.0.md') {

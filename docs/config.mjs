@@ -25,6 +25,7 @@ export const documentUpdatedAt = Object.freeze({
   'dsl-4.0-author-guide.md': '2026-10-24',
   'dsl-4.0-block-script-conversion-guide.md': '2026-10-24',
   'dsl-4.0-asset-conversion-guide.md': '2026-10-24',
+  'dsl-4.0-build-guide.md': '2026-12-14',
   'dsl-4.0-schema-reference.md': '2026-10-21',
   'dsl-4.0-history.md': '2026-10-19',
   'dsl-3.2-to-4.0-conversion-guide.md': '2026-10-19',
@@ -220,6 +221,15 @@ export const documentCollections = [
         audience: '組み込み・ローカル・リモートの素材を移し替える台本作者',
         description:
           '組み込み素材とローカル素材の相互変換、リモート素材の取り込み、出力の再利用、配布プロファイルとの使い分けを説明します。',
+      },
+      {
+        sourceFilename: 'dsl-4.0-build-guide.md',
+        sourceDirectory: 'dsl-author-guides',
+        outputDirectory: 'dsl-author-guides',
+        title: 'DSL 4.0 配布用SB3のビルドガイド（build-dsl4）',
+        audience: 'YAML台本からCLIで配布用SB3を作る台本作者',
+        description:
+          'build-dsl4の準備、必須オプション、通し稽古版・compiled配布・命令マクロの作り方、エラーの対処を、公開版で実行確認した手順で説明します。',
       },
       {
         sourceFilename: 'dsl-4.0-runtime-variable-guide.md',
