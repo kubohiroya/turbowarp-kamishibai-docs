@@ -290,6 +290,12 @@ full rebuildとしてcommandを再起動します。
 
 ## 自己完結SB3をビルドする
 
+> ここでは調査基準のrc.25で、再生用コードを含むSB3を作ります。後から追加された
+> [再生時にランタイムを選ぶ方式](../dsl-author-guides/dsl-4.0-build-guide.md#runtime-binding)では、
+> Standardの保存先は`bundled`のまま、ホストが実行契約を解決してからVMに渡します。
+> Packagerで単体HTMLを作る場合は、[Runtime Adapter](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/main/docs/dsl4-runtime-binding.ja.md)の
+> `session.projectBytes()`が返すコピーを渡します。そのHTMLは変換時に選んだ版で再生します。
+
 配布candidateは`build-dsl4`で一つの`.sb3`へ出力します。次の例はgraph上限を明示する場合の完全なCLI契約です。
 graph上限は任意で、省略時は64ファイル、4 MiB、深さ32を使います。
 

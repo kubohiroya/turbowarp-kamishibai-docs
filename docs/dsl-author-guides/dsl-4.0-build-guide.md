@@ -4,9 +4,12 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 
 対象: YAML台本と素材から、配布・再生に使うSB3をCLI（コマンドラインインターフェース）で作る台本作者。\
 確認日: 2026年12月14日。npmで公開されている`@kubohiroya/turbowarp-kamishibai-app`の`4.0.93`と`4.0.83`、
-同じ版のGitHub Releaseに添付されたSB3を使い、この文書のコマンドを実際に実行して確認しました。
+同じ版のGitHub Releaseに添付されたSB3を使い、ランタイムを埋め込む手順を確認しました。
 
-`build-dsl4`は、YAML台本を検証し、素材と再生用のランタイムをベースSB3へ格納して、自己完結したSB3を一つ出力します。
+`build-dsl4`は、YAML台本を検証し、台本とローカル素材を一つのSB3にまとめます。
+通常は再生用のプログラム（ランタイム）も作品に入ります。TurboWarpで直接開いてもらう場合は、この既定の方式を使います。
+再生用のWebアプリを自分で管理できる場合は、[再生時にランタイムを選ぶ方法](#runtime-binding)もあります。
+
 ブラウザーだけで作品を作る場合はこのコマンドは不要です。CIでの自動ビルド、同じ結果を繰り返し作るビルド、
 大きな作品、配布形式の切り替えが必要なときに使います。
 
@@ -31,7 +34,7 @@ pnpmを使う場合は`pnpm add --save-exact`で入れ、以下の`npx --no-inst
 [GitHub Release](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases)に添付された
 `kamishibai-<版>.sb3`（例: `kamishibai-4.0.93.sb3`）を使います。
 
-このSB3にはランタイムがすでに入っています。そのため、ビルドでは常に`--replace-existing`を付けて、
+このSB3にはランタイムがすでに入っています。`--base`で指定するときは`--replace-existing`を付けて、
 入っているランタイムを台本に合わせて置き換えます。付けないと次のエラーで止まります。
 
 ```text
@@ -117,19 +120,21 @@ npx --no-install turbowarp-kamishibai build-dsl4 \
 
 ### 必須のオプション
 
-| オプション                     | 意味                                                                                          |
-| ------------------------------ | --------------------------------------------------------------------------------------------- |
-| `--base FILE`                  | ベースSB3                                                                                     |
-| `--project-root DIR`           | 作品フォルダー。台本・素材・include文の位置の基準                                             |
-| `--output FILE`                | 出力するSB3                                                                                   |
-| `--control-profile NAME`       | 使うキー割り当て。台本の`controls.keymaps`に書いた名前を指定する                              |
-| `--channel bundled\|unbundled` | ランタイムをSB3のどこに格納するか。GitHub ReleaseのSB3をベースにする場合は`bundled`を指定する |
+次の表は例で使う4.0.93に対応します。4.0.97以降で同梱のベースSB3を使う場合は、`--base`と`--replace-existing`を省略できます。
+
+| オプション                     | 意味                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| `--base FILE`                  | ベースSB3                                                                 |
+| `--project-root DIR`           | 作品フォルダー。台本・素材・include文の位置の基準                         |
+| `--output FILE`                | 出力するSB3                                                               |
+| `--control-profile NAME`       | 使うキー割り当て。台本の`controls.keymaps`に書いた名前を指定する          |
+| `--channel bundled\|unbundled` | 作品データの保存先。GitHub ReleaseのStandardベースには`bundled`を指定する |
 
 `--control-profile`で、台本にない名前を指定すると`Control profile <名前> is not defined`で止まります。
 本番用には`production`、通し稽古用には`rehearsal`のように、用途ごとのキー割り当てを台本に書いておき、
 ビルドのときに選びます。
 
-GitHub ReleaseのSB3はランタイムを`bundled`側に格納しています。このSB3に`--channel unbundled`を指定すると、
+GitHub ReleaseのStandardベースは作品データを`bundled`側に格納しています。このSB3に`--channel unbundled`を指定すると、
 `DSL 4.0 runtime component already exists in the opposite storage channel`で止まります。
 
 ### 入口の台本の選ばれ方
@@ -183,6 +188,34 @@ npx --no-install turbowarp-kamishibai build-dsl4 \
   --distribution-profile compiled
 ```
 
+### 再生時にランタイムを選ぶ {#runtime-binding}
+
+同じSB3を配布したまま、互換性のある修正版を次の再生から使いたい場合は、`remote-cacheable`を選べます。
+**このSB3は通常のTurboWarpで直接再生できません。** 再生前にランタイムを選んで検証する処理（Runtime Adapter）を
+組み込んだWebアプリなどが必要です。初回から通信できない会場では、ランタイムと必要な素材を埋め込んでください。
+
+この節は[Appの変更 #1406](https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/1406)に対応するCLI向けです。
+前の例の4.0.93や4.0.98のCLIでは使えません。`npx --no-install turbowarp-kamishibai --help`に
+`--runtime-binding`があることを確認してから、同梱のStandardベースで別のファイルに出力します。
+
+```sh
+npx --no-install turbowarp-kamishibai build-dsl4 \
+  --project-root my-story --source story.k4.yml \
+  --output dist/my-story-remote.sb3 \
+  --control-profile production --channel bundled \
+  --runtime-binding remote-cacheable
+```
+
+- 版を省略すると、`--runtime-version latest-compatible`と同じです。再生開始時に、作品に必要な機能を持つ4.0系の公開安定版を新しい順に探します。再生中に版は変わりません。
+- 事前に確認した版に固定するときは、たとえば`--runtime-version 4.0.98`を追加します。これは再生する版の指定です。その版が使えない場合は再生を中止します。
+- 台本を保存する形式は独立して選べます。`source`と`compiled`のどちらでも`--channel bundled`を使います。
+
+通信できないときは、同じブラウザーの同じ配信元に保存したランタイムを再検証します。
+使える版が保存されていないと再生できません。外部の音声や画像、認識モデルは別途用意します。
+配布前に[ホストへの組み込みとオフライン再生の条件](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/main/docs/dsl4-runtime-binding.ja.md)を確認し、本番の環境で試してください。
+
+通常の配布に戻すには、元の台本とStandardベースから、`--runtime-binding`と`--runtime-version`を外してビルドし直します。
+
 ### 命令マクロを使う
 
 `macros`と`include: {macro: …}`を使う台本は、`--action-macros`と`--distribution-profile compiled`を
@@ -211,6 +244,7 @@ npx --no-install turbowarp-kamishibai build-dsl4 \
 
 `build-dsl4`の出力を次のビルドのベースにする場合も、`--replace-existing`が必要です。
 TurboWarpで編集・保存したSB3に台本を入れ直すときにこの使い方をします。
+`remote-cacheable`で出力したSB3は実行契約をすでに含むため、同じ方式で作り直すときは元のStandardベースを使います。
 
 ### その他のオプション
 
@@ -269,15 +303,20 @@ include文を使う入口の台本を`validate-dsl4`に渡すと、`include`が�
 ## 確認した内容
 
 2026年12月14日に、npm公開版の`4.0.93`と`4.0.83`、それぞれ同じ版のGitHub Releaseに添付されたSB3で、
-この文書のすべてのコマンド例を書かれたとおりに実行し、表のすべてのエラーを実際に起こして確認しました。
+埋め込み方式のコマンド例を実行し、表のすべてのエラーを実際に起こして確認しました。
 二つの版で、結果とエラーの表示は同じでした。
 
 出力したSB3は、TurboWarp Packagerで単体のプレイヤーにしてChromeで開き、台本が最後まで再生されて
 診断が出ないことを確かめました。`4.0.93`では本番用、通し稽古用、`compiled`、`--seal-asset-sources`、
 命令マクロ、`project.source.json`の6種類、`4.0.83`では本番用、`compiled`、命令マクロの3種類です。
 
-確認していないもの: Web上の素材と素材の配布設定、`--localized-story`、ポーズ認識、
-Edge・Firefox・Safariでの再生。
+2026年12月15日に、[Appのコミット `db050e01`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/db050e010d157c8a990939b05659e485fcb428b6)から
+開発用のベースSB3とCLIを作り、このガイドの台本で出力を確認しました。
+既定のSB3には再生用コードが入り、`remote-cacheable`ではそのコードが外れ、
+`project.json`の`kamishibaiRuntime.version`に`latest-compatible`または指定した`4.0.98`が記録されました。
+この確認はビルドとファイルの検査までです。
+
+Web上の素材と素材の配布設定、`--localized-story`、ポーズ認識、Edge・Firefox・Safariでの再生は未確認です。
 
 ## 関連文書
 
