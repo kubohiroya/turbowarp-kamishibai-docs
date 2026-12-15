@@ -229,7 +229,7 @@ export const documentCollections = [
         title: 'DSL 4.0 配布用SB3のビルドガイド（build-dsl4）',
         audience: 'YAML台本からCLIで配布用SB3を作る台本作者',
         description:
-          'build-dsl4の準備、必須オプション、通し稽古版・compiled配布・命令マクロの作り方、エラーの対処を、公開版で実行確認した手順で説明します。',
+          'build-dsl4の準備、通し稽古版・compiled配布・命令マクロの使い方と、ランタイムを埋め込む方法や対応環境で再生時に選ぶ方法を説明します。',
       },
       {
         sourceFilename: 'dsl-4.0-runtime-variable-guide.md',

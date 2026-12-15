@@ -8,7 +8,7 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 
 `build-dsl4`は、YAML台本を検証し、台本とローカル素材を一つのSB3にまとめます。
 通常は再生用のプログラム（ランタイム）も作品に入ります。TurboWarpで直接開いてもらう場合は、この既定の方式を使います。
-再生用のWebアプリを自分で管理できる場合は、[上演時にランタイムを選ぶ方法](#runtime-binding)もあります。
+再生用のWebアプリを自分で管理できる場合は、[再生時にランタイムを選ぶ方法](#runtime-binding)もあります。
 
 ブラウザーだけで作品を作る場合はこのコマンドは不要です。CIでの自動ビルド、同じ結果を繰り返し作るビルド、
 大きな作品、配布形式の切り替えが必要なときに使います。
@@ -188,9 +188,9 @@ npx --no-install turbowarp-kamishibai build-dsl4 \
   --distribution-profile compiled
 ```
 
-### 上演時にランタイムを選ぶ {#runtime-binding}
+### 再生時にランタイムを選ぶ {#runtime-binding}
 
-同じSB3を配布したまま、互換性のある修正版を次の上演から使いたい場合は、`remote-cacheable`を選べます。
+同じSB3を配布したまま、互換性のある修正版を次の再生から使いたい場合は、`remote-cacheable`を選べます。
 **このSB3は通常のTurboWarpで直接再生できません。** 再生前にランタイムを選んで検証する処理（Runtime Adapter）を
 組み込んだWebアプリなどが必要です。初回から通信できない会場では、ランタイムと必要な素材を埋め込んでください。
 
@@ -206,8 +206,8 @@ npx --no-install turbowarp-kamishibai build-dsl4 \
   --runtime-binding remote-cacheable
 ```
 
-- 版を省略すると、`--runtime-version latest-compatible`と同じです。上演開始時に、作品に必要な機能を持つ4.0系の公開安定版を新しい順に探します。上演中に版は変わりません。
-- 上演前に確認した版に固定するときは、たとえば`--runtime-version 4.0.98`を追加します。これは再生する版の指定です。その版が使えない場合は再生を中止します。
+- 版を省略すると、`--runtime-version latest-compatible`と同じです。再生開始時に、作品に必要な機能を持つ4.0系の公開安定版を新しい順に探します。再生中に版は変わりません。
+- 事前に確認した版に固定するときは、たとえば`--runtime-version 4.0.98`を追加します。これは再生する版の指定です。その版が使えない場合は再生を中止します。
 - 台本を保存する形式は独立して選べます。`source`と`compiled`のどちらでも`--channel bundled`を使います。
 
 通信できないときは、同じブラウザーの同じ配信元に保存したランタイムを再検証します。
