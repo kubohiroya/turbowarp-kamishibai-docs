@@ -447,8 +447,17 @@ async function verifyIndex() {
   assert(workshopIndex.includes('DSL 4.0系'), 'The DSL 4.0 workshop group is missing.');
   assert(
     workshopIndex.includes('id="workshop-tekona"') &&
-      /\[準備中\]\s+手児奈にプロポーズ！\s+AIと演じる参加型紙芝居/u.test(workshopIndex),
-    'The upcoming DSL 4.0 workshop card is missing.',
+      /手児奈にプロポーズ！\s+AIと演じる参加型紙芝居/u.test(workshopIndex),
+    'The DSL 4.0 workshop card is missing.',
+  );
+  assert(
+    workshopIndex.includes(
+      'https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/ws40/',
+    ) &&
+      !/準備中|今後のワークショップ|旧教材|turbowarp-kamishibai-samples-tekona\/#work-guide/u.test(
+        workshopIndex,
+      ),
+    'The Tekona workshop must link to the current teaching materials only.',
   );
   assert(workshopIndex.includes('DSL 3.2系'), 'The DSL 3.2 workshop group is missing.');
   assert(workshopIndex.includes('datetime="2026-08-01"'), 'The workshop date is missing.');

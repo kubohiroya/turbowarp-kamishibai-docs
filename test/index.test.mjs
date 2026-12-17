@@ -315,18 +315,15 @@ test('lists workshop material chronologically with explicit DSL families', () =>
   assert.match(workshopIndex, /<h2 id="workshops-40">DSL 4\.0系<\/h2>/u);
   assert.doesNotMatch(workshopIndex, /現在公開中の資料はありません|workshop-release--empty/u);
   const dsl40Section = workshopIndex.slice(dsl40Position, dsl32Position);
-  assert.match(dsl40Section, /\[準備中\]\s+手児奈にプロポーズ！\s+AIと演じる参加型紙芝居/u);
-  assert.match(dsl40Section, /開催日・対象年齢・会場: 未定/u);
+  assert.match(dsl40Section, /手児奈にプロポーズ！\s+AIと演じる参加型紙芝居/u);
+  assert.doesNotMatch(workshopIndex, /準備中|今後のワークショップ|開催日・対象年齢・会場: 未定/u);
   assert.doesNotMatch(dsl40Section, /資料は準備が整い次第、このページで公開します。/u);
   assert.match(dsl40Section, /ポーズ撮影を省いても、作った絵を使ってクリックで進められます/u);
   const tekona = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/';
   const links = [...dsl40Section.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a\s*>/gu)];
   assert.deepEqual(
     links.map(([, href, label]) => [href, label.trim()]),
-    [
-      [tekona + 'ws40/', '40分版　8人から選んで決めポーズを描きかえる'],
-      [tekona + '#work-guide', '旧教材（新しい求婚者を追加する授業）'],
-    ],
+    [[tekona + 'ws40/', '40分版　8人から選んで決めポーズを描きかえる']],
   );
   assert.match(workshopIndex, /<h2 id="workshops-32">DSL 3\.2系<\/h2>/u);
   assert.match(workshopIndex, /<time datetime="2026-08-01">2026年8月1日<\/time>/u);
