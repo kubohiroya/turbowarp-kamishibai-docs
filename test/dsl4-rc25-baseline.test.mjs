@@ -66,7 +66,7 @@ test('covers current recognition, transitions, variable actions, narration and r
     schema,
     annotations: json('sources/dsl4/annotations.ja.json'),
   });
-  assert.equal(counts.topLevelFieldCount, 20);
+  assert.equal(counts.topLevelFieldCount, 22);
   assert.equal(counts.actionCount, 38);
   const AjvConstructor = /** @type {any} */ (Ajv2020);
   const ajv = new AjvConstructor({strict: true, allErrors: true});

@@ -1141,7 +1141,7 @@
           "opcode": "actionOptions",
           "text": "action options JSON [PROPERTIES]",
           "inputs": {
-            "PROPERTIES": "{\"arguments\":{\"stableId\":\"endingEffects\"},\"textFormat\":\"plain\"}"
+            "PROPERTIES": "{\"arguments\":{\"anchor\":\"endingEffects\"},\"textFormat\":\"plain\"}"
           },
           "children": [
             {
@@ -1222,7 +1222,7 @@
           "opcode": "actionOptions",
           "text": "action options JSON [PROPERTIES]",
           "inputs": {
-            "PROPERTIES": "{\"arguments\":{\"stableId\":\"routeSelection\"},\"textFormat\":\"plain\"}"
+            "PROPERTIES": "{\"arguments\":{\"anchor\":\"routeSelection\"},\"textFormat\":\"plain\"}"
           },
           "children": [
             {
@@ -1314,7 +1314,7 @@
           "text": "set actor [TARGET] transparency spec [SPEC]",
           "inputs": {
             "TARGET": "Hero",
-            "SPEC": "{\"stableId\":\"heroHalfTransparent\",\"transparency\":50}"
+            "SPEC": "{\"anchor\":\"heroHalfTransparent\",\"transparency\":50}"
           },
           "kind": "stack",
           "color": "action"
@@ -1423,7 +1423,7 @@
           "opcode": "actionOptions",
           "text": "action options JSON [PROPERTIES]",
           "inputs": {
-            "PROPERTIES": "{\"arguments\":{\"stableId\":\"heroRescueSkin\"},\"textFormat\":\"plain\"}"
+            "PROPERTIES": "{\"arguments\":{\"anchor\":\"heroRescueSkin\"},\"textFormat\":\"plain\"}"
           },
           "children": [
             {
@@ -1548,13 +1548,13 @@
     },
     {
       "id": "guide-65",
-      "title": "再読み込みに備えてstableIdを付ける",
+      "title": "直リンクと再読み込みに備えてanchorを付ける",
       "nodes": [
         {
           "opcode": "actionOptions",
           "text": "action options JSON [PROPERTIES]",
           "inputs": {
-            "PROPERTIES": "{\"arguments\":{\"stableId\":\"waitBeforeEnding\"},\"textFormat\":\"plain\"}"
+            "PROPERTIES": "{\"arguments\":{\"anchor\":\"waitBeforeEnding\"},\"textFormat\":\"plain\"}"
           },
           "children": [
             {
@@ -1968,7 +1968,7 @@
               "opcode": "actionOptions",
               "text": "action options JSON [PROPERTIES]",
               "inputs": {
-                "PROPERTIES": "{\"arguments\":{\"stableId\":\"openingTitle\"},\"textFormat\":\"plain\"}"
+                "PROPERTIES": "{\"arguments\":{\"anchor\":\"openingTitle\"},\"textFormat\":\"plain\"}"
               },
               "children": [
                 {

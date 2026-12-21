@@ -122,7 +122,7 @@ App 4.0.76 以降の `narration [SPEC]` は、話者のない本文をステー�
 「Narration requires the dsl4Narration feature flag」と表示され、プレビューが始まりませんでした。
 App 4.0.81 以降の編集用 SB3 では、そのままプレビューできます。作品の再生と書き出しの動作は変わりません。
 
-セリフは`actor [Hero] say text [こんにちは！] seconds [2]`、心の声は`actor [Hero] think text [どうしよう] seconds [1]`で指定します。TEXTは普通の文字列、SECONDSは0以上の秒数で、引用符やJSONは不要です。textとsecondsだけの命令は生成時も簡易ブロックになります。入力待ち・装飾・効果音・stableIdなどを含む命令には既存のSPEC版を使います。
+セリフは`actor [Hero] say text [こんにちは！] seconds [2]`、心の声は`actor [Hero] think text [どうしよう] seconds [1]`で指定します。TEXTは普通の文字列、SECONDSは0以上の秒数で、引用符やJSONは不要です。textとsecondsだけの命令は生成時も簡易ブロックになります。入力待ち・装飾・効果音・anchorなどを含む命令には既存のSPEC版を使います。
 
 旧ランタイムを含むベースからの生成では、簡易say/thinkに対応しない場合にSPEC版を維持します。宣言省略は対応ランタイムで再生します。coverの既定値は、対応ランタイムが既存のsource作品・compiled作品を読む場合にも適用されるため、従来coverなしだった作品では表紙や音が増えることがあります。意図が異なる場合はcoverを明示します。元のSB3とYAMLを残し、切戻しは元の対応CLI・ランタイム・台本をセットで戻してください。
 
@@ -1104,7 +1104,7 @@ receiver threadがすべて終了してから次actionへ進みます。終了�
 
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-47.svg" alt="キー入力による移動の台本ブロック"></figure>
 
-`stableId`を付ける場合は、命令を`action options`で囲み、`PROPERTIES`の`arguments.stableId`へ指定します。経路は命令側の`ROUTES`へ残します。
+`anchor`を付ける場合は、命令を`action options`で囲み、`PROPERTIES`の`arguments.anchor`へ指定します。経路は命令側の`ROUTES`へ残します。
 
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-48.svg" alt="キー入力による移動の台本ブロック"></figure>
 
@@ -1171,7 +1171,7 @@ visible stateをfalseにします。透明度effectとは別で、次の`Actor.s
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-52.svg" alt="透明度を変えるの台本ブロック"></figure>
 
 `0`は完全不透明、`50`はScratch／TurboWarpの「幽霊の効果を50にする」、`100`は完全透明です。
-値の反転や換算は行いません。`stableId`を付ける場合は名前付きの`transparency`形式を使います。
+値の反転や換算は行いません。`anchor`を付ける場合は名前付きの`transparency`形式を使います。
 
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-53.svg" alt="透明度を変えるの台本ブロック"></figure>
 
@@ -1218,7 +1218,7 @@ inline形式も使用できます。
 
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-58.svg" alt="コスチュームを変えるの台本ブロック"></figure>
 
-`stableId`を付ける場合は名前付き形式を使用します。
+`anchor`を付ける場合は名前付き形式を使用します。
 
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-59.svg" alt="コスチュームを変えるの台本ブロック"></figure>
 
@@ -1259,14 +1259,18 @@ inline形式も使用できます。
 `steps`は一つ以上必要です。各項目は、順に認識する`pose`、認識後に表示する`skin`、再生する`sound`を
 一組として持ちます。シーンの`PROPERTIES`で`recognitionModel`も指定してください。
 
-## 再読み込みに備えて`stableId`を付ける
+## 直リンクと再読み込みに備えて`anchor`を付ける
 
-`stableId`は、台本のlive reloadで変更前後の同じアクションを特定するための任意IDです。通常の台本で
+`anchor`は、アクションに付ける任意の名前です。`?label=`の直リンクで作品の途中から再生を始めるときの
+行き先になり、台本のlive reloadでは変更前後の同じアクションを特定します。通常の台本で
 すべてのアクションへ付ける必要はありません。付ける場合は文書全体で一意にします。
 
-<figure class="block-script-diagram"><img src="../images/block-authoring/guide-65.svg" alt="再読み込みに備えてstableIdを付けるの台本ブロック"></figure>
+4.0.114までの名前`stableId`も非推奨の別名として`anchor`と同じに読み込みますが、警告
+`K4-ANCHOR-003`を出します。1つのアクションに両方を書くと`K4-ANCHOR-002`のエラーです。
 
-`action options`の`PROPERTIES`に`{"arguments":{"stableId":"waitBeforeEnding"},"textFormat":"plain"}`を入れ、内側へ待機ブロックを一つ接続します。
+<figure class="block-script-diagram"><img src="../images/block-authoring/guide-65.svg" alt="直リンクと再読み込みに備えてanchorを付けるの台本ブロック"></figure>
+
+`action options`の`PROPERTIES`に`{"arguments":{"anchor":"waitBeforeEnding"},"textFormat":"plain"}`を入れ、内側へ待機ブロックを一つ接続します。
 
 <a id="source-sections"></a>
 <a id="use-section"></a>
@@ -1404,7 +1408,7 @@ Editorで開き、緑の旗で起動してタイトルを閉じると、組み�
 | `K4-VERSION-001`                    | 版の設定値が数値でなく文字列の`"4.0"`か                                 |
 | `K4-SCHEMA-*`                       | 項目、値の型、必須入力、範囲                                            |
 | `K4-REF-*`                          | 素材、シーン、アクターなどの参照先                                      |
-| `K4-STABLE-ID-001`                  | 安定IDが重複していないか                                                |
+| `K4-ANCHOR-001`                     | `anchor`が重複していないか                                              |
 | `K4-BRANCH-001`                     | 分岐の最後に一つだけ`else`があるか                                      |
 
 ### 元ブロックの場所を確認する {#runtime-error-location}

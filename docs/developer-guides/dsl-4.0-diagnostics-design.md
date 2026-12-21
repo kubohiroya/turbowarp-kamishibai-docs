@@ -169,12 +169,12 @@ Schema errorでは`schemaErrorSegments()`がAJVのJSON Pointerをnode探索用se
 `validateDsl4Semantics()`のJSONPath風`issue.path`を`jsonPathSegments()`でsource nodeへ戻します。
 この違いをUIやeditor統合で一つのpath dialectへ無断変換しません。
 
-### stableId、scene、action、causeの境界
+### anchor、scene、action、causeの境界
 
-`stableId`、`sceneId`、`actionIndex`、`actionPath`、`cause`はcanonical diagnosticのfieldではありません。
+`anchor`、`sceneId`、`actionIndex`、`actionPath`、`cause`はcanonical diagnosticのfieldではありません。
 
-- actionの`stableId`は`StoryDocument.scenes[].actions[]`に保持され、reload plannerが移動後のactionを照合するために
-  `storyPath`より先に使用します。診断位置は現在の`storyPath`とsource originで表し、`stableId`を追加fieldにしません。
+- actionの`anchor`は直リンクの行き先として`StoryDocument.scenes[].actions[]`に保持され、reload plannerが
+  移動後のactionを照合するために`storyPath`より先に使用します。診断位置は現在の`storyPath`とsource originで表し、`anchor`を追加fieldにしません。
 - scene／action contextは`storyPath`から解決します。runtime snapshotは別契約として`sceneId`、`actionIndex`、
   `actionPath`を持ちます。
 - `Error.cause`と`AggregateError.errors`は内部調査・cleanup集約用です。canonical envelopeへcause chain、stack、
@@ -196,6 +196,9 @@ Schema errorでは`schemaErrorSegments()`がAJVのJSON Pointerをnode探索用se
 | alias等の制限        | `K4-YAML-003`〜`K4-YAML-006`                                                     | alias／anchor、merge key、custom tag、危険なmapping keyを拒否     |
 | YAML resource上限    | `K4-YAML-LIMIT-NODES-001`、`K4-YAML-LIMIT-DEPTH-001`、`K4-YAML-LIMIT-SCALAR-001` | attacker-controlled treeを反復走査し、node、depth、scalar長を制限 |
 
+source byte、YAML node、total actionの使用量が上限の90%以上になると、errorではなくwarningの`K4-SOURCE-LIMIT-BYTES-002`、
+`K4-YAML-LIMIT-NODES-002`、`K4-ACTION-LIMIT-TOTAL-002`を返し、parseは成功します。
+
 `parseRestrictedYaml()`はsource objectやScratch状態を変更しません。YAML errorがあればSchemaへ進まず、
 失敗結果に`storyDocument`を載せません。
 
@@ -206,7 +209,7 @@ Schema errorでは`schemaErrorSegments()`がAJVのJSON Pointerをnode探索用se
 | version・構造・型     | `K4-VERSION-001`、`K4-SCHEMA-001`、`K4-SCHEMA-UNKNOWN-KEY`、`K4-ID-INVALID`、`K4-KEY-UNSUPPORTED`    | AJV 2020で規範Schemaを検証                                                                 |
 | 参照・asset kind      | `K4-REF-001`、`K4-REF-002`、`K4-REF-003`、`K4-ASSET-001`                                             | `validateDsl4Semantics()`                                                                  |
 | branch・pose・command | `K4-BRANCH-001`、`K4-POSE-MODEL-001`、`K4-COMMAND-UNSUPPORTED`                                       | Schemaで表せない作品全体の関係                                                             |
-| stable ID重複         | `K4-STABLE-ID-001`                                                                                   | 全sceneのactionを横断して一意性を検証                                                      |
+| anchor重複・旧名併記  | `K4-ANCHOR-001`、`K4-ANCHOR-002`                                                                     | 全sceneのactionを横断して一意性を検証。1つのactionに`anchor`と旧名`stableId`の併記を拒否   |
 | 式構文・内部解放      | `K4-EXPRESSION-SYNTAX-001`、`K4-EXPRESSION-INTERNAL-001`                                             | `validateConditionSyntax()`を使い、`finally`で`releaseAll()`                               |
 | runtime式variable     | `K4-EXPRESSION-VARIABLE-UNKNOWN`、`K4-EXPRESSION-VARIABLE-001`                                       | `mapDsl4RuntimeExpressionError()`がdependencyの値・変数名・生messageを落として一度だけ変換 |
 | 作品数上限            | `K4-SCENE-LIMIT-001`、`K4-ACTION-LIMIT-SCENE-001`、`K4-ACTION-LIMIT-TOTAL-001`、`K4-ASSET-LIMIT-001` | `StoryDocument`生成前                                                                      |

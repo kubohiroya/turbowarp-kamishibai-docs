@@ -35,11 +35,11 @@ scenes:
     - goto: ending
 ```
 
-`stableId`も付ける場合はobject形式を使います。
+`anchor`も付ける場合はobject形式を使います。
 
 ```yaml
 - broadcastMessageAndWait:
-    stableId: play-mini-game
+    anchor: play-mini-game
     message: playMiniGame
 ```
 

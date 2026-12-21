@@ -41,8 +41,8 @@ test('pins the upstream DSL 4.0 Schema with its source and SHA-256', () => {
 test('covers every top-level field and every Schema action with validated annotations', () => {
   assert.deepEqual(validateReferenceInputs({schema, annotations}), {
     actionCount: 38,
-    annotationCount: 124,
-    topLevelFieldCount: 20,
+    annotationCount: 126,
+    topLevelFieldCount: 22,
   });
 });
 
@@ -53,10 +53,10 @@ test('validates every documented Actor.setTransparency form', () => {
   const validate = ajv.compile({$ref: `${schema.$id}#/$defs/setTransparencyAction`});
   const examples = [
     {'Hero.setTransparency': 50},
-    {'Hero.setTransparency': {stableId: 'hero-half', transparency: 50}},
+    {'Hero.setTransparency': {anchor: 'hero-half', transparency: 50}},
     {
       'Hero.setTransparency': {
-        stableId: 'hero-fade-in',
+        anchor: 'hero-fade-in',
         from: 100,
         to: 0,
         seconds: 0.5,

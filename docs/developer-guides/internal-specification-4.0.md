@@ -173,8 +173,8 @@ source frontendの既定上限は`dsl4SourceFrontendDefaultLimits`に固定さ�
 
 | field                     | 既定最大値 |
 | ------------------------- | ---------: |
-| `maxCanonicalSourceBytes` |    256 KiB |
-| `maxYamlNodes`            |     20,000 |
+| `maxCanonicalSourceBytes` |      1 MiB |
+| `maxYamlNodes`            |     65,536 |
 | `maxYamlDepth`            |         64 |
 | `maxScalarScalars`        |     16,384 |
 | `maxScenes`               |        512 |
@@ -185,6 +185,11 @@ source frontendの既定上限は`dsl4SourceFrontendDefaultLimits`に固定さ�
 | `maxRelatedLocations`     |          8 |
 
 callerはこの値以下へだけ狭めます。未知のlimit名、上限より大きい値、非整数は起動時に拒否します。
+
+source byte、YAML node、total actionの使用量が採用した上限の90%以上になると、parseは成功のまま
+`severity: "warning"`の診断（`K4-SOURCE-LIMIT-BYTES-002`、`K4-YAML-LIMIT-NODES-002`、
+`K4-ACTION-LIMIT-TOTAL-002`）を返します。YAML node上限の警告と超過（`K4-YAML-LIMIT-NODES-001`）の
+messageには、実際のnode数とnodeの多い上位3 sceneを含めます。
 
 ### Source Graph
 
@@ -292,7 +297,7 @@ YAML nodeのpair順から正規化する実装へ置換します。
 }
 ```
 
-custom actionだけ`handler: 'custom'`を持ち、明示された場合は`stableId`も持ちます。`id`は
+custom actionだけ`handler: 'custom'`を持ち、明示された場合は`anchor`も持ちます。`id`は
 StoryDocument内のstory pathであり、Scratch block IDではありません。
 
 ### source位置

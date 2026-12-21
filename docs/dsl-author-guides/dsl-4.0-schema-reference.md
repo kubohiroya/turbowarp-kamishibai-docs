@@ -11,8 +11,8 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 増やすときに[紙芝居DSL 4.0 台本作成ガイド](dsl-4.0-author-guide.md)の必要な節をお読みください。
 
 文書状態: **固定実装基準を説明するSchemaリファレンス（正式リリースの操作資料ではない）**\
-Schema固定commit: [`874a7e8`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/874a7e805d46cefdd0b7fbec3f97c0c427e65e03)\
-Schema SHA-256: `b1ad4052e83b05c67cff660fdc87e065520cb0022ad83eda15d857d5f8468770`
+Schema固定commit: [`764d451`](https://github.com/kubohiroya/turbowarp-kamishibai-app/commit/764d451cb67affab84d6eefe1eba621107834124)\
+Schema SHA-256: `d171726fdc6873c2a854d837af46c64d8f48d106d46e05acc1a8bb1ea2a00813`
 
 > **権威関係と配布状態:** このSchemaの出典は上記の固定commitです。
 > 現在の公開版と配布状況は[4.0の入口](https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/)で確認してください。
@@ -22,7 +22,7 @@ Schema SHA-256: `b1ad4052e83b05c67cff660fdc87e065520cb0022ad83eda15d857d5f846877
 
 ## このリファレンスについて
 
-この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/874a7e805d46cefdd0b7fbec3f97c0c427e65e03/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
+この文書は、固定snapshotの[DSL 4.0 JSON Schema](https://github.com/kubohiroya/turbowarp-kamishibai-app/blob/764d451cb67affab84d6eefe1eba621107834124/schema/dsl-4.schema.json)とCC BY-SA 4.0の日本語Annotationから
 決定的に生成しています。型、必須性、既定値、数値範囲、列挙値、patternはSchemaから取得し、説明、掲載順、
 注意事項、例はAnnotationで管理します。Schemaで定義される項目についてSchemaと生成物が異なる場合はSchemaを
 優先します。include文はSchema検証前に処理されるためJSON Schema外であり、固定した表層仕様と実装に基づいて掲載します。
@@ -34,15 +34,16 @@ Schema SHA-256: `b1ad4052e83b05c67cff660fdc87e065520cb0022ad83eda15d857d5f846877
 
 - 上流repository: [`kubohiroya/turbowarp-kamishibai-app`](https://github.com/kubohiroya/turbowarp-kamishibai-app)
 - Schema path: `schema/dsl-4.schema.json`
-- 上流commit日時: `2026-12-13T23:28:22Z`
-- 掲載範囲: トップレベル20 field、action 38種類、Annotation 124項目
+- 上流commit日時: `2026-12-21T08:46:03Z`
+- 掲載範囲: トップレベル22 field、action 38種類、Annotation 126項目
 - 更新方法: `pnpm docs:dsl4:sync -- --repository ../turbowarp-kamishibai-app --commit <commit>`
 - 差分確認: `pnpm docs:dsl4:check`
 
-表中の「必須」は、そのobjectまたは形式を選んだ場合の必須性です。`stableId`などの任意fieldは、
-再読み込みや診断位置の安定化に必要かを作品ごとに判断してください。Schema項目の例は各Schema断片を機械検証し、
-include文の例はYAMLとして構文検証しています。アセットやシーン間の参照整合性は、source frontendまたは
-preview／buildでも別途確認する必要があります。
+表中の「必須」は、そのobjectまたは形式を選んだ場合の必須性です。`anchor`などの任意fieldは、
+直リンク、再読み込み、診断位置の安定化に必要かを作品ごとに判断してください。
+「非推奨」と示した`stableId`は`anchor`の旧名で、読み込むと警告`K4-ANCHOR-003`が出ます。
+Schema項目の例は各Schema断片を機械検証し、include文の例はYAMLとして構文検証しています。
+アセットやシーン間の参照整合性は、source frontendまたはpreview／buildでも別途確認する必要があります。
 
 ## 前処理
 
@@ -172,9 +173,9 @@ credits:
     licenseUrl: https://creativecommons.org/licenses/by/4.0/
 ```
 
-### `ending` — 自然終演のカードとタイトル復帰
+### `ending` — 自然終演のカードと次の作品
 
-最終場面を自然に終えたときに表示するカードと、その後にタイトル画面へ戻るかを指定します。`card: {}`では5秒間「おしまい」を表示し、`showCredits: false`でカードの素材クレジットを省略します。途中停止、場面スキップによる終了、エラーではカードを表示しません。
+最終場面を自然に終えたときに表示するカードと、続けて起動する次の作品を指定します。`card: {}`では5秒間「おしまい」を表示し、`showCredits: false`でカードの素材クレジットを省略します。カードを閉じるとタイトル画面に戻ります。途中停止、場面スキップによる終了、エラーではカードを表示しません。
 
 Schema位置: `#/properties/ending`
 
@@ -182,18 +183,23 @@ Schema位置: `#/properties/ending`
 | --- | --- | --- | --- |
 | `card` | 任意 | object | 未知field不可 |
 | `returnToTitle` | 任意 | 真偽値 | — |
+| `next` | 任意 | 文字列 | 5文字以上、pattern `^(?:https://[^\s#?]+\|[A-Za-z0-9._~%!$&'()*+,;=@-][A-Za-z0-9._~%!$&'()*+,;=@/-]*)\.sb3$` |
+
+- 4.0.115以降、`next`に次の作品を書けます。この作品のURLからの相対パス（`chapter-02.sb3`、`../part-2/start.sb3`）か、HTTPSのURLで、`.sb3`で終わる値だけを受け付けます。
+- 自然終演でカードを閉じると、対応ホスト（Plus Editor）が次の作品の起動を確かめてから今の作品を閉じます。起動できないときや、受け付けるホストがない環境（単体のHTMLなど）では、タイトル画面に戻ります。場面スキップや「終了」では次の作品へ進みません。
+- 旧台本の`returnToTitle`は互換性のため読み込みますが、非推奨です。`false`でもタイトルに戻ります。
 
 `ending` fieldの値:
 
 ```yaml
 card:
-  title: おしまい
+  title: 第1部　おしまい
   message: ご覧いただきありがとうございました。
   seconds: 5
   backgroundColor: '#172323'
   textColor: '#ffffff'
   showCredits: true
-returnToTitle: true
+next: chapter-02.sb3
 ```
 
 ### `textStyles` — SVG Text style
@@ -213,6 +219,29 @@ caption:
   color: '#ffffff'
   size: 28
   align: center
+```
+
+### `inlineStyles` — 本文中の文字強調style
+
+本文の一部を強調する名前付きstyleを登録します。色は`#RRGGBB`、太さは`normal`または`bold`で、各styleには少なくとも一つを指定します。本文では`span: {text, style}`のcontent runから名前だけを参照します。
+
+Schema位置: `#/properties/inlineStyles`
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| 任意のID key | 任意 | object | 1 field以上、未知field不可 |
+
+- 同じstyleを通常の吹き出しと会話ビュー（`presentation.layout: chat`）で共用します。文字送りでは、強調した文字が現れた時点で色と太さを適用します。
+- `textStyles`（`Actor.setText`の書式）とは別の設定です。
+
+`inlineStyles` fieldの値:
+
+```yaml
+keyword:
+  color: '#1d4ed8'
+  fontWeight: bold
+important:
+  fontWeight: bold
 ```
 
 ### `bubbleStyles` — 吹き出しstyle
@@ -422,14 +451,18 @@ opening:
   - wait: 1
 ```
 
-### `presentation` — 表示遷移の既定値
+### `presentation` — 表示遷移の既定値と会話ビュー
 
-scene遷移、背景、actorのcostume切替、actorの表示・非表示に使うcrossfadeの作品既定値を指定します。actionの`transition`が既定値を上書きします。
+scene遷移、背景、actorのcostume切替、actorの表示・非表示に使うcrossfadeの作品既定値を指定します。actionの`transition`が既定値を上書きします。`layout: chat`を指定すると、対応版のPlus Editorで会話を左右の吹き出しとして表示します。
 
 Schema位置: `#/properties/presentation`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
+| `layout` | 任意 | `chat` / `stage` | — |
+| `history` | 任意 | 真偽値 | — |
+| `chatTitle` | 任意 | 文字列 | 1文字以上 |
+| `speakers` | 任意 | mapping | 1 field以上 |
 | `captions` | 任意 | object（`captionPresentation`） | 未知field不可 |
 | `transitions` | 任意 | object | 未知field不可 |
 
@@ -443,6 +476,7 @@ Schema位置: `#/properties/presentation`
 
 - 省略した項目の組み込み既定値は`cut`（0秒）です。
 - crossfadeは`dsl4CrossfadeTransitions`が有効なruntimeだけで実行できます。明示的にOFFにしたruntimeは`K4-TRANSITION-FLAG-001`で実行前に拒否します。
+- `layout`は`stage`（通常の紙芝居）または`chat`（会話ビュー）です。`history: false`で現在の発言だけを表示します。`speakers`のkeyには登場人物のIDを書き、`name`と`side`（`left`／`right`）を指定できます。省略すると全登場人物を宣言順に左右交互で並べます。`chatTitle`を省略すると表示名を並べます。
 
 `presentation` fieldの値:
 
@@ -523,6 +557,35 @@ width: 360
 height: 640
 orientation: portrait
 fit: contain
+```
+
+### `stage` — Plus Editorのステージ寸法と拡縮
+
+対応版のPlus Editorで実行したときのステージの基準寸法と、実行領域への合わせ方を指定します。生成時にSB3のステージのコメント（`_twconfig_`）へ保存します。場面に書く`- stage: <背景ID>`の背景切替とは別のfieldです。
+
+Schema位置: `#/properties/stage`
+
+| field／形式 | 必須性 | 型 | 既定値・制約 |
+| --- | --- | --- | --- |
+| `width` | 任意 | 整数 | 1以上、4096以下 |
+| `height` | 任意 | 整数 | 1以上、4096以下 |
+| `mode` | 任意 | `fixed` / `short` / `width` / `height` / `expand` | — |
+| `fit` | 任意 | `contain` / `cover` / `stretch` | — |
+| `backdrop` | 任意 | `original` / `contain` / `cover` / `repeat` | — |
+
+- `width`と`height`は1〜4096の整数で、省略すると480×360です。
+- `mode`は`fixed`（既定）、`short`（短辺固定）、`width`（幅固定）、`height`（高さ固定）、`expand`（基準範囲を含むように拡張）から選びます。`short`では表示領域が16:9なら640×360、9:16なら360×640になります。
+- `fit`は`contain`（既定）・`cover`・`stretch`、背景の`backdrop`は`original`（既定）・`contain`・`cover`・`repeat`から選びます。
+- Plus Editorで変更して保存したステージ設定は、そのSB3を開いたときに使われます。台本から再生成すると台本の指定が優先されます。
+
+`stage` fieldの値:
+
+```yaml
+width: 480
+height: 360
+mode: short
+fit: contain
+backdrop: original
 ```
 
 ## asset種別
@@ -658,6 +721,7 @@ Schema位置: `#/$defs/namedRecognitionModel`
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
 | `kind` | 必須 | 固定値 `recognitionModel` | — |
+| `classOrder` | 任意 | 文字列の配列 | 1項目以上 |
 | `file` | 任意 | 文字列（`filePath`） | 1文字以上、pattern `^(?!/)(?![A-Za-z]:[\\/])(?![A-Za-z][A-Za-z0-9+.-]*:)[^\\\u0000]+$` |
 | `source` | 任意 | object（`remotePoseModelSource`） | 未知field不可 |
 | `delivery` | 任意 | `embedded` / `remote`（`deliveryPolicy`） | 既定値 `embedded` |
@@ -666,6 +730,7 @@ Schema位置: `#/$defs/namedRecognitionModel`
 
 - 旧名の`kind: poseModel`は受理しません。
 - ポーズ認識と画像認識のどちらに使うかは、assetではなくsceneの`recognitionMode`で指定します。
+- 4.0.100以降、`classOrder`にクラスの作成順で台本内の名前を並べると、Teachable Machineのクラス名を変えずに対応付けられます。省略するとモデルのクラス名を使います。
 
 Schemaで検証できる値の例:
 
@@ -807,6 +872,8 @@ Schema位置: `#/$defs/bubbleStyle`
 | `distance` | 任意 | 数値 | 0以上 |
 | `tailLength` | 任意 | 数値 | 0より大きい |
 | `offset` | 任意 | [数値, 数値] または [数値, 数値, 数値] | — |
+| `fillColor` | 任意 | 文字列 | pattern `^(?:#[0-9A-Fa-f]{3,8}\|[A-Za-z]+\|(?:rgb\|rgba\|hsl\|hsla)\([0-9.,%\s]+\))$` |
+| `borderColor` | 任意 | 文字列 | pattern `^(?:#[0-9A-Fa-f]{3,8}\|[A-Za-z]+\|(?:rgb\|rgba\|hsl\|hsla)\([0-9.,%\s]+\))$` |
 | `visualStyle` | 任意 | `NORMAL` / `THINKING` / `DREAMING` / `YELLING` / `OFF_PANEL` / `WAVY` / `WHISPERING` / `ANNOUNCEMENT` / `NARRATION` / `NO_BUBBLE` | — |
 | `portrait` | 任意 | object（`bubblePortrait`） | 未知field不可 |
 | `characterIntervalSeconds` | 任意 | 数値 | 0より大きい |
@@ -822,6 +889,7 @@ Schema位置: `#/$defs/bubbleStyle`
 | `visibleAnimations` | 任意 | object（`bubbleMotion`）の配列 | 1項目以上 |
 
 - 各styleは部分設定として記述できます。参照先を順に合成したeffective styleに対する依存関係は意味検証で確認します。
+- 4.0.102以降、吹き出し本体の塗り色`fillColor`と枠色`borderColor`を指定できます。値はCSSの色（`#rrggbb`、色名、`rgb()`・`hsl()`）です。話者ごとに色の違うstyleを用意すると、誰のセリフかが分かりやすくなります。
 
 Schemaで検証できる値の例:
 
@@ -1502,12 +1570,16 @@ Schemaで検証できる値の例:
 
 ### 表示遷移の既定値
 
-`transitions`の下に、`scene`、`backdrop`、`actorSkin`、`actorVisibility`ごとのvisual transitionを指定します。
+`transitions`の下に、`scene`、`backdrop`、`actorSkin`、`actorVisibility`ごとのvisual transitionを指定します。会話ビューは`layout`、`history`、`chatTitle`、`speakers`で指定します。
 
 Schema位置: `#/$defs/presentation`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
+| `layout` | 任意 | `chat` / `stage` | — |
+| `history` | 任意 | 真偽値 | — |
+| `chatTitle` | 任意 | 文字列 | 1文字以上 |
+| `speakers` | 任意 | mapping | 1 field以上 |
 | `captions` | 任意 | object（`captionPresentation`） | 未知field不可 |
 | `transitions` | 任意 | object | 未知field不可 |
 
@@ -1800,19 +1872,19 @@ curve: equalPower
 
 ### SVG Textの本文
 
-一つの文字列、またはcontent runの並びです。content runは文字列か`{ruby: {base, reading}}`です。
+一つの文字列、またはcontent runの並びです。content runは文字列、`{ruby: {base, reading}}`、または`{span: {text, style}}`です。
 
 Schema位置: `#/$defs/bodyText`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
 | 形式1 | いずれか一つ | 文字列 | — |
-| 形式2 | いずれか一つ | 文字列 または object（`rubyContentRun`）（`contentRun`）の配列（`contentRuns`） | 1項目以上 |
+| 形式2 | いずれか一つ | 文字列 または object（`rubyContentRun`） または object（`spanContentRun`）（`contentRun`）の配列（`contentRuns`） | 1項目以上 |
 | 形式3 | いずれか一つ | object（`textInterpolation`） | 未知field不可 |
 
 - 並びは記述順のまま扱い、隣接する文字列の連結や前後の空白の除去を行いません。
 - backlog、読上げ、accessibilityへ渡す文字列には`base`だけを残し、`reading`を含めません。
-- 吹き出し（`Actor.say`／`Actor.think`）の`text`は文字列だけで、content runを受け取りません。
+- 吹き出し（`Actor.say`／`Actor.think`）とナレーションの`text`も、文字列またはcontent runの並びを受け取ります。
 
 Schemaで検証できる値の例:
 
@@ -1824,13 +1896,13 @@ Schemaで検証できる値の例:
 
 ### `contentRuns` — 本文の並び
 
-文字列とルビを記述順に並べます。
+文字列、ルビ、強調styleを記述順に並べます。
 
 Schema位置: `#/$defs/contentRuns`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| 各項目 | 1件以上 | 文字列 または object（`rubyContentRun`）（`contentRun`） | — |
+| 各項目 | 1件以上 | 文字列 または object（`rubyContentRun`） または object（`spanContentRun`）（`contentRun`） | — |
 
 Schemaで検証できる値の例:
 
@@ -1841,7 +1913,7 @@ Schemaで検証できる値の例:
 
 ### `contentRun` — 本文の一要素
 
-一つの文字列、またはruby objectを指定します。
+一つの文字列、ruby object、または`inlineStyles`の名前を参照するspan objectを指定します。
 
 Schema位置: `#/$defs/contentRun`
 
@@ -1849,6 +1921,7 @@ Schema位置: `#/$defs/contentRun`
 | --- | --- | --- | --- |
 | 形式1 | いずれか一つ | 文字列 | — |
 | 形式2 | いずれか一つ | object（`rubyContentRun`） | 未知field不可 |
+| 形式3 | いずれか一つ | object（`spanContentRun`） | 未知field不可 |
 
 Schemaで検証できる値の例:
 
@@ -1986,7 +2059,7 @@ actor名を付けずにstage、音、時間、scene遷移、入力待ちを制�
 
 ### `stage`
 
-背景assetへ切り替えます。短縮値、またはstableIdと`transition`を持つobjectを使用できます。
+背景assetへ切り替えます。短縮値、または`anchor`と`transition`を持つobjectを使用できます。
 
 Schema位置: `#/$defs/stageAction`
 
@@ -2060,7 +2133,7 @@ Schemaで検証できる値の例:
 
 ```yaml
 sound:
-  stableId: opening-chime
+  anchor: opening-chime
   sound: Chime
 ```
 
@@ -2127,7 +2200,7 @@ Schemaで検証できる値の例:
 
 ```yaml
 broadcastMessageAndWait:
-  stableId: play-mini-game
+  anchor: play-mini-game
   message: playMiniGame
 ```
 
@@ -2147,7 +2220,8 @@ Schema位置: `#/$defs/transitionAction`
 | --- | --- | --- | --- |
 | `layer` | 任意 | 固定値 `overlay` | — |
 | `holdSeconds` | 任意 | 数値 | 0以上 |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `effect` | 必須 | 文字列（`id`） | pattern `^[\p{L}_][\p{L}\p{N}_-]*$` |
 | `seconds` | 必須 | 数値 | 0以上 |
 
@@ -2247,7 +2321,7 @@ Schema位置: `#/$defs/narrationAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `narration` | 必須 | object（`speechArgs`）（`narrationArgs`） | — |
+| `narration` | 必須 | Schemaで定義された値（`narrationArgs`） | — |
 
 - `waitFor: advance`、`seconds`、名前付きの `closePolicy` で表示を閉じる条件を指定できます。
 - `styles` に `bubbleStyles` の名前を指定して、配置や文字送りを調整できます。App 4.0.76 以降で使えます。
@@ -2349,7 +2423,8 @@ Schema位置: `#/$defs/choiceAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `options` | 必須 | mapping | 1 field以上、16 field以下 |
 | `presentation` | 任意 | object（`choicePresentation`） | 未知field不可 |
 | `timeout` | 任意 | object | 未知field不可 |
@@ -2652,7 +2727,8 @@ Schema位置: `#/$defs/showAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `skin` | 必須 | 文字列（`literalId`）（`assetId`） | — |
 | `x` | 必須 | 数値 | — |
 | `y` | 必須 | 数値 | — |
@@ -2716,7 +2792,8 @@ Schema位置: `#/$defs/moveToAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `x` | 必須 | 数値 | — |
 | `y` | 必須 | 数値 | — |
 | `seconds` | 必須 | 数値 | 0以上 |
@@ -2745,6 +2822,9 @@ Schema位置: `#/$defs/sayAction`
 - `closePolicy`とaction内の`seconds`／`waitFor`は併用できません。
 - `closePolicy`はトップレベルの`bubbleClosePolicies`に存在する名前を参照します。
 - 多言語作品では`text`の代わりに`lineId`を書き、言語稿の`lines`にある字幕と録音を参照します。`lineId`を使う場合も`closePolicy`・`seconds`・`waitFor`のいずれかが必要です。
+- 本文の一部は`span: {text, style}`で強調できます。`style`はトップレベルの`inlineStyles`にある名前を参照します。
+- 4.0.114以降、`figure: {asset, alt, caption?}`で発話にSVG図版のサムネイルを添えられます。`asset`は台本と一緒に埋め込む静的SVGの`kind: image` assetで、クリック・タップで拡大表示します。図版を読む時間を確保するには`waitFor: advance`を指定してください。
+- 4.0.111以降、`point`に対応版Plus Editorの操作場所（`project.search`のような登録名、または`{block, input?}`）を書くと、その発話の間だけガイドを表示します。表示だけで、実際の操作を完了しません。`point`と`figure`は`Actor.say`／`Actor.think`だけで使え、ナレーションでは使えません。
 
 Schemaで検証できる値の例:
 
@@ -2766,24 +2846,7 @@ Schema位置: `#/$defs/thinkAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| key pattern `^[\p{L}_][\p{L}\p{N}_-]*\.think$` | 1件以上 | object（`speechArgs`） | 未知field不可 |
-
-引数の詳細:
-
-| field／形式 | 必須性 | 型 | 既定値・制約 |
-| --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
-| `text` | 必須 | 文字列 または 文字列 または object（`rubyContentRun`）（`contentRun`）の配列（`contentRuns`） または object（`textInterpolation`）（`bodyText`） | — |
-| `closePolicy` | 任意 | 文字列（`bubbleStyleName`）（`bubbleClosePolicyName`） | — |
-| `seconds` | 任意 | 数値 | 0以上 |
-| `waitFor` | 任意 | 固定値 `advance` | — |
-| `styles` | 任意 | 文字列（`bubbleStyleName`）の配列 | 1項目以上 |
-| `characterIntervalSeconds` | 任意 | 数値 | 0より大きい |
-| `startSound` | 任意 | 文字列（`literalId`）（`assetId`） | — |
-| `characterSound` | 任意 | 文字列（`literalId`）（`assetId`） | — |
-| `noSoundCharacters` | 任意 | 文字列 | 1文字以上 |
-| `restCharacters` | 任意 | 文字列 | 1文字以上 |
-| `restCharacterIntervalSeconds` | 任意 | 数値 | 0より大きい |
+| key pattern `^[\p{L}_][\p{L}\p{N}_-]*\.think$` | 1件以上 | Schemaで定義された値（`narrationArgs`） | — |
 
 Schemaで検証できる値の例:
 
@@ -2796,7 +2859,7 @@ Hero.think:
 
 ### `Actor.setSkin`
 
-actorのcostumeを切り替えます。短縮値、またはscale、`transition`、stableIdを持つobjectを使用できます。
+actorのcostumeを切り替えます。短縮値、またはscale、`transition`、`anchor`を持つobjectを使用できます。
 
 Schema位置: `#/$defs/setSkinAction`
 
@@ -2834,7 +2897,8 @@ Schema位置: `#/$defs/hideAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `transition` | 任意 | 数値 または object または object（`visualTransition`） | — |
 
 Schemaで検証できる値の例:
@@ -2882,7 +2946,8 @@ Schema位置: `#/$defs/loopAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `steps` | 必須 | object（`loopStep`）の配列 | 1項目以上 |
 
 Schemaで検証できる値の例:
@@ -2911,8 +2976,9 @@ Schema位置: `#/$defs/setTextAction`
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
 | `labelId` | 任意 | 文字列（`id`）（`localizedLineId`） | — |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
-| `text` | 任意 | 文字列 または 文字列 または object（`rubyContentRun`）（`contentRun`）の配列（`contentRuns`） または object（`textInterpolation`）（`bodyText`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
+| `text` | 任意 | 文字列 または 文字列 または object（`rubyContentRun`） または object（`spanContentRun`）（`contentRun`）の配列（`contentRuns`） または object（`textInterpolation`）（`bodyText`） | — |
 | `style` | 必須 | 文字列（`id`）（`styleId`） | — |
 
 - 多言語作品では`text`の代わりに`labelId`を書き、言語稿の`labels`にある表示文を使います。`text`と`labelId`はどちらか一方だけを書きます。
@@ -2942,7 +3008,8 @@ Schema位置: `#/$defs/poseAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `steps` | 任意 | object（`poseStep`）の配列 | 1項目以上 |
 | `cycle` | 任意 | object | 未知field不可 |
 
@@ -2970,7 +3037,8 @@ Schema位置: `#/$defs/animateAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `to` | 必須 | object | 1 field以上、未知field不可 |
 | `seconds` | 必須 | 数値 | 0以上、60以下 |
 | `easing` | 任意 | `linear` / `easeIn` / `easeOut` / `easeInOut` | — |
@@ -3011,7 +3079,8 @@ Schema位置: `#/$defs/customActorAction`
 
 | field／形式 | 必須性 | 型 | 既定値・制約 |
 | --- | --- | --- | --- |
-| `stableId` | 任意 | 文字列（`id`）（`stableId`） | — |
+| `anchor` | 任意 | 文字列（`id`）（`anchor`） | — |
+| `stableId` | 任意 | 文字列（`id`）（`anchor`） | 非推奨 |
 | `arguments` | 任意 | mapping（`customArguments`） | — |
 
 - Schemaを通ることは、そのcustom actionを実行環境が提供することを意味しません。
@@ -3021,7 +3090,7 @@ Schemaで検証できる値の例:
 
 ```yaml
 Hero.wave:
-  stableId: hero-wave
+  anchor: hero-wave
   arguments:
     speed: 1
     reverse: false
