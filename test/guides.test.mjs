@@ -128,7 +128,7 @@ test('keeps the completed DSL 4.0 guide separate from the production 3.2 manual'
   assert.ok(dsl4SchemaReference.includes(`Schema固定commit: [\`${release.commit.slice(0, 7)}\`]`));
   assert.match(dsl4SchemaReference, /関節とボーンのoverlay/u);
   assert.match(dsl4SchemaReference, /`visible` \| 任意 \| 真偽値 \| 既定値 `true`/u);
-  assert.match(dsl4SchemaReference, /トップレベル20 field、action 38種類、Annotation 124項目/u);
+  assert.match(dsl4SchemaReference, /トップレベル22 field、action 38種類、Annotation 126項目/u);
   assert.doesNotMatch(dslManual, /kamishibai: '4\.0'/u);
   assert.doesNotMatch(dsl4AuthorGuide, /DSL 3\.[12]|kamishibai=3\.[12]/u);
   assert.doesNotMatch(dsl4SchemaReference, /DSL 3\.[12]|kamishibai=3\.[12]/u);
@@ -280,7 +280,7 @@ test('reviews DSL 4.0 diagnostics and safe stopping from the completed implement
   assert.match(diagnosticsDesign4, /AJVの`instancePath`[\s\S]*JSON Pointer/u);
   assert.match(
     diagnosticsDesign4,
-    /`stableId`、`sceneId`、`actionIndex`[\s\S]*canonical diagnosticのfieldではありません/u,
+    /`anchor`、`sceneId`、`actionIndex`[\s\S]*canonical diagnosticのfieldではありません/u,
   );
   assert.match(diagnosticsDesign4, /`Error\.cause`と`AggregateError\.errors`は内部調査/u);
   assert.match(diagnosticsDesign4, /invalid candidateを捨て、current sessionを継続/u);

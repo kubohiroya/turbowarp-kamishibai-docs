@@ -187,7 +187,9 @@ function schemaRows(schemaNode, schema) {
       name: code(name),
       required: required.has(name) ? '必須' : '任意',
       type: schemaType(property, schema),
-      constraints: schemaConstraints(dereference(property, schema)),
+      constraints: property?.deprecated
+        ? `非推奨、${schemaConstraints(dereference(property, schema))}`.replace(/、—$/u, '')
+        : schemaConstraints(dereference(property, schema)),
     }));
     for (const [pattern, property] of Object.entries(resolved.patternProperties ?? {})) {
       rows.push({
@@ -513,10 +515,11 @@ ${candidateSnapshot ? `> **候補snapshot:** このSchemaには、上流\`${sour
 - 更新方法: \`${updateCommand}\`
 - 差分確認: \`pnpm docs:dsl4:check\`
 
-表中の「必須」は、そのobjectまたは形式を選んだ場合の必須性です。\`stableId\`などの任意fieldは、
-再読み込みや診断位置の安定化に必要かを作品ごとに判断してください。Schema項目の例は各Schema断片を機械検証し、
-include文の例はYAMLとして構文検証しています。アセットやシーン間の参照整合性は、source frontendまたは
-preview／buildでも別途確認する必要があります。
+表中の「必須」は、そのobjectまたは形式を選んだ場合の必須性です。\`anchor\`などの任意fieldは、
+直リンク、再読み込み、診断位置の安定化に必要かを作品ごとに判断してください。
+「非推奨」と示した\`stableId\`は\`anchor\`の旧名で、読み込むと警告\`K4-ANCHOR-003\`が出ます。
+Schema項目の例は各Schema断片を機械検証し、include文の例はYAMLとして構文検証しています。
+アセットやシーン間の参照整合性は、source frontendまたはpreview／buildでも別途確認する必要があります。
 
 ## 前処理
 

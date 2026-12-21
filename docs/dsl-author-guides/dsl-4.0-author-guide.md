@@ -370,7 +370,7 @@ scenes:
 DSL 4.0では、安全で決定的に解析するため、次の機能を禁止します。
 
 - duplicate key
-- anchorとalias
+- YAMLのanchor（`&name`）とalias（`*name`）。アクションの`anchor` fieldとは別のものです
 - merge key
 - custom tag
 - 一つのファイル内の複数YAML文書
@@ -380,7 +380,7 @@ DSL 4.0では、安全で決定的に解析するため、次の機能を禁止�
 
 ## 名前の規則
 
-アクター、テキストスタイル、変数、分岐、`stableId`などの構文識別子には、Unicodeの文字、数字、
+アクター、テキストスタイル、変数、分岐、`anchor`などの構文識別子には、Unicodeの文字、数字、
 `_`、`-`を使用できます。先頭は文字または`_`にします。
 
 ```yaml
@@ -1394,7 +1394,7 @@ BGMが鳴っていないときの`stopBgm`と`setBgmVolume`は何もしません
 - debugger:
 - broadcastMessageAndWait: playMiniGame
 - broadcastMessageAndWait:
-    stableId: endingEffects
+    anchor: endingEffects
     message: showEndingEffects
 ```
 
@@ -1433,11 +1433,11 @@ receiver threadがすべて終了してから次actionへ進みます。終了�
     Digit2: ending
 ```
 
-`stableId`を付ける場合は、経路を`routes`の下へ移します。
+`anchor`を付ける場合は、経路を`routes`の下へ移します。
 
 ```yaml
 - keyInputToChangeScene:
-    stableId: routeSelection
+    anchor: routeSelection
     routes:
       Digit1: rescue
       Digit2: ending
@@ -1542,11 +1542,11 @@ visible stateをfalseにします。透明度effectとは別で、次の`Actor.s
 ```
 
 `0`は完全不透明、`50`はScratch／TurboWarpの「幽霊の効果を50にする」、`100`は完全透明です。
-値の反転や換算は行いません。`stableId`を付ける場合は名前付きの`transparency`形式を使います。
+値の反転や換算は行いません。`anchor`を付ける場合は名前付きの`transparency`形式を使います。
 
 ```yaml
 - Hero.setTransparency:
-    stableId: heroHalfTransparent
+    anchor: heroHalfTransparent
     transparency: 50
 ```
 
@@ -1624,11 +1624,11 @@ inline形式も使用できます。
 - Hero.setSkin: HeroHelp
 ```
 
-`stableId`を付ける場合は名前付き形式を使用します。
+`anchor`を付ける場合は名前付き形式を使用します。
 
 ```yaml
 - Hero.setSkin:
-    stableId: heroRescueSkin
+    anchor: heroRescueSkin
     skin: HeroHelp
     scale: 100
 ```
@@ -1690,18 +1690,24 @@ inline形式も使用できます。
 `steps`は一つ以上必要です。各項目は、順に認識する`pose`、認識後に表示する`skin`、再生する`sound`を
 一組として持ちます。シーン側の長形式で`recognitionModel`も指定してください。
 
-## 再読み込みに備えて`stableId`を付ける
+## 直リンクと再読み込みに備えて`anchor`を付ける
 
-`stableId`は、台本のlive reloadで変更前後の同じアクションを特定するための任意IDです。通常の台本で
+`anchor`は、アクションに付ける任意の名前です。`?label=`の直リンクで作品の途中から再生を始めるときの
+行き先になり、台本のlive reloadでは変更前後の同じアクションを特定します。通常の台本で
 すべてのアクションへ付ける必要はありません。付ける場合は文書全体で一意にします。
+
+4.0.114までの名前`stableId`も非推奨の別名として`anchor`と同じに読み込みますが、警告
+`K4-ANCHOR-003`を出します。1つのアクションに`anchor`と`stableId`の両方を書くと`K4-ANCHOR-002`の
+エラーです。マクロ本体・`repeat`・`forEach`の中の`stableId`は展開ごとに複製されるため`anchor`にできず、
+読み飛ばして警告`K4-ANCHOR-004`を出します。今後の版に備えて`anchor`へ書き換えてください。
 
 ```yaml
 - wait:
-    stableId: waitBeforeEnding
+    anchor: waitBeforeEnding
     seconds: 1
 ```
 
-`stableId`は名前付きmappingにだけ指定できます。`wait: 1`のようなscalar短形式へ追加することは
+`anchor`は名前付きmappingにだけ指定できます。`wait: 1`のようなscalar短形式へ追加することは
 できません。
 
 ## 保存した変更をブラウザーの確認画面へ反映する
@@ -1720,7 +1726,7 @@ Web Previewは一定間隔で変更を検出し、書込み途中ではない安
 2. 現在のsceneから
 3. 現在のactionから
 
-現在のactionから再開できるかは、actionが一意でreplay-safeかなどの条件で決まります。`stableId`は
+現在のactionから再開できるかは、actionが一意でreplay-safeかなどの条件で決まります。`anchor`は
 変更前後の同じactionを特定しやすくしますが、すべてのactionへ付ける必要はありません。YAMLが不正、
 missing、unstableの場合は現在実行中のimmutable snapshotを置き換えず、診断を表示して次の保存を待ちます。
 pageがbackgroundの場合はブラウザーのタイマー制限により検出が遅れることがあります。
@@ -1957,25 +1963,26 @@ scenes:
 DSL 4.0のソースフロントエンドは、YAMLを読み込んだあと、構造と参照関係の検証が成功するまでアセット準備や
 アクション実行を始めません。診断にはcode、severity、ソースID、行・列、Story Pathが含まれます。
 
-| code                          | 主な意味                                            |
-| ----------------------------- | --------------------------------------------------- |
-| `K4-YAML-*`                   | YAML構文または禁止機能の使用                        |
-| `K4-VERSION-001`              | `kamishibai`が文字列`'4.0'`ではない                 |
-| `K4-SCHEMA-001`               | 型、必須field、構造がschemaと一致しない             |
-| `K4-SCHEMA-UNKNOWN-KEY`       | schemaにないキーを使用した                          |
-| `K4-ID-INVALID` / `K4-ID-001` | 識別子の文字規則またはUnicode NFC違反               |
-| `K4-REF-001`                  | 参照先が未定義                                      |
-| `K4-REF-002`                  | 参照先アセットの`kind`が用途と一致しない            |
-| `K4-REF-003`                  | コスチュームの`target`がアクターと一致しない        |
-| `K4-ASSET-001`                | `file`が安全なローカル相対パスではない              |
-| `K4-BRANCH-001`               | 分岐の末尾が`else`ではない                          |
-| `K4-STABLE-ID-001`            | `stableId`が文書内で重複している                    |
-| `K4-KEY-UNSUPPORTED`          | 対応外のキーやmodifierを指定した                    |
-| `K4-KEY-001`                  | navigation keymapと作品内キー入力が衝突した         |
-| `K4-INCLUDE-CYCLE`            | include文による読み込み関係に循環がある             |
-| `K4-INCLUDE-LIMIT-001`        | ソース件数、合計バイト数、include深度の上限超過     |
-| `K4-SOURCE-SIZE-001`          | ソース一件のバイト数が上限を超えた                  |
-| `K4-DECLARATION-DUPLICATE`    | include文で読み込んだファイル内で同じ宣言が重複した |
+| code                          | 主な意味                                              |
+| ----------------------------- | ----------------------------------------------------- |
+| `K4-YAML-*`                   | YAML構文または禁止機能の使用                          |
+| `K4-VERSION-001`              | `kamishibai`が文字列`'4.0'`ではない                   |
+| `K4-SCHEMA-001`               | 型、必須field、構造がschemaと一致しない               |
+| `K4-SCHEMA-UNKNOWN-KEY`       | schemaにないキーを使用した                            |
+| `K4-ID-INVALID` / `K4-ID-001` | 識別子の文字規則またはUnicode NFC違反                 |
+| `K4-REF-001`                  | 参照先が未定義                                        |
+| `K4-REF-002`                  | 参照先アセットの`kind`が用途と一致しない              |
+| `K4-REF-003`                  | コスチュームの`target`がアクターと一致しない          |
+| `K4-ASSET-001`                | `file`が安全なローカル相対パスではない                |
+| `K4-BRANCH-001`               | 分岐の末尾が`else`ではない                            |
+| `K4-ANCHOR-001`               | `anchor`が文書内で重複している                        |
+| `K4-ANCHOR-002`               | 1つのアクションに`anchor`と旧名`stableId`の両方がある |
+| `K4-KEY-UNSUPPORTED`          | 対応外のキーやmodifierを指定した                      |
+| `K4-KEY-001`                  | navigation keymapと作品内キー入力が衝突した           |
+| `K4-INCLUDE-CYCLE`            | include文による読み込み関係に循環がある               |
+| `K4-INCLUDE-LIMIT-001`        | ソース件数、合計バイト数、include深度の上限超過       |
+| `K4-SOURCE-SIZE-001`          | ソース一件のバイト数が上限を超えた                    |
+| `K4-DECLARATION-DUPLICATE`    | include文で読み込んだファイル内で同じ宣言が重複した   |
 
 runtime接続後は、action、scene、branch、port、戻り値などの実行時エラーにも`K4-RUNTIME-*`診断を
 使用します。入力バイト数、YAML node数、nesting深度、scalar長、シーン数、アクション数、アセット数、
@@ -1996,7 +2003,7 @@ runtime接続後は、action、scene、branch、port、戻り値などの実行�
 - [ ] `include`にcycle、プロジェクトルート外のパス、同じnamespaceの重複宣言がない
 - [ ] すべてのシーン、分岐、スタイル、アセット参照が定義済みである
 - [ ] 各分岐の最後に一つだけ`else`がある
-- [ ] `stableId`が文書全体で重複していない
+- [ ] `anchor`が文書全体で重複していない
 - [ ] navigation用キーと作品内の遷移キーが衝突していない
 - [ ] YAML以外の行形式commandを混在させていない
 - [ ] 利用するreleaseでDSL 4.0と必要な機能フラグが有効であることを確認した
