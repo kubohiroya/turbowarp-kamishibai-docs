@@ -214,6 +214,11 @@ async function verifySiteAppBars() {
       `${path.relative(distRoot, htmlFile)} must contain one AppBar.`,
     );
     assert(
+      html.match(/class="twp-header__menu"/gu)?.length === 1,
+      `Missing family menu: ${htmlFile}`,
+    );
+    assert(html.match(/class="site-nav"/gu)?.length === 1, `Missing Kamishibai menu: ${htmlFile}`);
+    assert(
       html.includes(`data-navigation-contract-version="${NAVIGATION_CONTRACT.contractVersion}"`),
       `${path.relative(distRoot, htmlFile)} must use the active navigation contract.`,
     );

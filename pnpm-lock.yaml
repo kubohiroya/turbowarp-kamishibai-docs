@@ -10,6 +10,9 @@ importers:
       '@kubohiroya/rubygana':
         specifier: 0.9.0
         version: 0.9.0
+      '@kubohiroya/turbowarp-plus-site-header':
+        specifier: 0.2.0
+        version: 0.2.0
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -306,6 +309,13 @@ packages:
       }
     engines: {node: '>=22'}
     hasBin: true
+
+  '@kubohiroya/turbowarp-plus-site-header@0.2.0':
+    resolution:
+      {
+        integrity: sha512-eRoqiYTkP67UI+RMzmBb6vNvKjFm3CMjGP8qkXgJevvL9n6f6VxLNSu7guxhUjRl6RBpujgL2NeGGeBGfDl3gg==,
+      }
+    engines: {node: '>=22.18.0'}
 
   '@napi-rs/canvas-android-arm64@0.1.69':
     resolution:
@@ -5492,6 +5502,8 @@ snapshots:
       cheerio: 1.2.0
       kuromoji: 0.1.2
       marked: 15.0.12
+
+  '@kubohiroya/turbowarp-plus-site-header@0.2.0': {}
 
   '@napi-rs/canvas-android-arm64@0.1.69':
     optional: true

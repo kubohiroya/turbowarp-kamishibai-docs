@@ -6,8 +6,8 @@
   "type": "module",
   "exports": {
     "./site-navigation": "./scripts/site-navigation.mjs",
-    "./navigation-contract.json": "./docs/tutorials/navigation-contract.json",
-    "./site-shell.css": "./site/site-shell.css"
+    "./navigation-contract.json": "./dist/navigation-contract.json",
+    "./site-shell.css": "./dist/site-shell.css"
   },
   "author": {
     "name": "Hiroya Kubo",
@@ -41,6 +41,7 @@
   },
   "devDependencies": {
     "@kubohiroya/rubygana": "0.9.0",
+    "@kubohiroya/turbowarp-plus-site-header": "0.2.0",
     "@types/node": "26.6.11",
     "@vivliostyle/cli": "11.6.0",
     "ajv": "8.20.0",

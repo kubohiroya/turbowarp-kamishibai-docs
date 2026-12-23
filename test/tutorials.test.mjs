@@ -8,13 +8,11 @@ import {fileURLToPath} from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import {parse} from 'yaml';
 
+import {NAVIGATION_CONTRACT as navigationContract} from '@kubohiroya/turbowarp-plus-site-header/kamishibai';
 import {documentationConfig} from '../docs/config.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const tutorialRoot = path.join(projectRoot, 'docs/tutorials');
-const navigationContract = JSON.parse(
-  readFileSync(path.join(tutorialRoot, 'navigation-contract.json'), 'utf8'),
-);
 const screenshotManifest = JSON.parse(
   readFileSync(path.join(tutorialRoot, 'screenshots.json'), 'utf8'),
 );
