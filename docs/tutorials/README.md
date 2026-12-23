@@ -179,26 +179,10 @@ docs/images/tutorials/dsl4/create/
 
 ## 公開導線とAppBar
 
-[navigation-contract.json](navigation-contract.json)を5項目AppBarの正本とします。契約とレンダラーは
-`@kubohiroya/turbowarp-kamishibai-docs`のバージョン付きビルド依存として提供し、他の2リポジトリは
-同じ契約スナップショットをビルド時に検証します。
-
-```text
-トップ → ドキュメント → ワークショップ → 作品 → ダウンロード
-```
-
-`/workshops/`と配下では「ワークショップ」、それ以外のドキュメントサイトでは「ドキュメント」だけを
-現在地にします。各サイトは実行時に外部HTMLやJavaScriptを取得せず、静的生成物へナビゲーションを
-埋め込みます。チュートリアル公開時もこの5項目と3リポジトリの契約は変更しません。
-
-レンダラー`scripts/site-navigation.mjs`は生成物です。正本は
-`turbowarp-kamishibai-samples`の`scripts/site-navigation.ts`で、同リポジトリの
-`pnpm build:site-navigation`が`.mjs`を書き出します。生成にはNode自身の型剥がしを使い、
-仕上げに本リポジトリの`.prettierrc.json`と同じ設定でPrettierを通すため、生成物は3リポジトリの
-`scripts/site-navigation.mjs`とバイト単位で一致します。**このファイルを直接編集しないでください。**
-描画を変えるときは`.ts`を編集して再生成し、生成された`.mjs`を3リポジトリへ配布します。
-手編集は`turbowarp-kamishibai-samples`の`pnpm check:site-navigation`が検出します。Prettierの設定を
-変更する場合は、生成器側の設定も合わせる必要があります。
+3サイトは `@kubohiroya/turbowarp-plus-site-header/kamishibai` の契約とレンダラーを利用します。
+ビルド時に全体メニューと紙芝居内メニューを一つのヘッダーに生成します。
+紙芝居内では「トップ・ドキュメント・ワークショップ・作品・ダウンロード」を表示し、
+`/workshops/` 配下の現在地は「ワークショップ」です。契約JSONは公開先の `/navigation-contract.json` にコピーします。
 
 ## Capture gate完了記録
 

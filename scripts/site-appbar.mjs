@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import appRelease from '../sources/dsl4/app-release.json' with {type: 'json'};
 import {injectAppReleaseNotice} from './app-release.mjs';
-import {renderSiteHeader, replaceSiteNavigation} from './site-navigation.mjs';
+import {renderSiteHeader, replaceSiteHeader} from './site-navigation.mjs';
 
 const siteRoot = 'https://kubohiroya.github.io/turbowarp-kamishibai-app/';
 const rightsUrl = 'https://kubohiroya.github.io/turbowarp-kamishibai-docs/licenses/';
@@ -56,18 +56,9 @@ export function injectSiteAppBar(
 ) {
   const hasAppBar = /<header\b[^>]*\bclass=(["'])[^"']*\bsite-header\b[^"']*\1/iu.test(source);
   const hasFooter = /<footer\b[^>]*\bclass=(["'])[^"']*\bsite-footer\b[^"']*\1/iu.test(source);
-  if (hasAppBar && hasFooter) {
-    return injectAppReleaseNotice(
-      replaceSiteNavigation(source, {
-        site: 'turbowarp-kamishibai-docs',
-        pathname,
-      }),
-      pathname,
-      appRelease,
-    );
-  }
-
-  let updated = source;
+  let updated = hasAppBar
+    ? replaceSiteHeader(source, {site: 'turbowarp-kamishibai-docs', pathname, assetBase})
+    : source;
   if (!hasAppBar) {
     const assets = [
       `<link rel="icon" type="image/png" sizes="256x256" href="${assetBase}favicon.png">`,

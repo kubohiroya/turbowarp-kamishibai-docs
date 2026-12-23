@@ -19,7 +19,7 @@ const documentIndexCss = readFileSync(
   'utf8',
 );
 
-test('keeps only the native Kamishibai header on static and generated documentation pages', () => {
+test('keeps a single static header without client-side injection', () => {
   const siteShell = readFileSync(new URL('../site/site-shell.js', import.meta.url), 'utf8');
   assert.doesNotMatch(siteShell, /turbowarp-plus-site-header|turbowarp-plus-header/u);
   for (const html of [
@@ -37,6 +37,17 @@ test('keeps only the native Kamishibai header on static and generated documentat
     assert.match(html, /src="(?:\.\.\/)*site-shell\.js"/u);
     assert.doesNotMatch(html, /turbowarp-plus-site-header|<turbowarp-plus-header\b/u);
   }
+});
+
+test('renders both levels once when rebuilding an existing workshop page', () => {
+  const options = {pathname: '/turbowarp-kamishibai-docs/workshops/'};
+  const html = injectSiteAppBar(workshopIndex, '../', options);
+  assert.equal(injectSiteAppBar(html, '../', options), html);
+  assert.equal(html.match(/class="twp-header__menu"/gu)?.length, 1);
+  assert.equal(html.match(/class="site-nav"/gu)?.length, 1);
+  assert.match(html, /aria-current="true">紙芝居</u);
+  assert.match(html, /aria-current="page">ワークショップ</u);
+  assert.match(html, /class="site-brand__symbol" src="\.\.\/favicon\.png"/u);
 });
 
 test('preserves native header scrolling, focus visibility and document fragment behavior', () => {

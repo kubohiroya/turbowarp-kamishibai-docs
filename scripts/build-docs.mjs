@@ -25,6 +25,11 @@ import {writeLegacyVersionNotices} from './legacy-version-notices.mjs';
 import {organizePublicationAssets} from './publication-assets.mjs';
 import {injectSiteAppBar, installSiteAppBars} from './site-appbar.mjs';
 
+import {
+  NAVIGATION_CONTRACT_JSON_URL,
+  SITE_SHELL_CSS_URL,
+} from '@kubohiroya/turbowarp-plus-site-header/kamishibai';
+
 const require = createRequire(import.meta.url);
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const docsRoot = path.join(projectRoot, 'docs');
@@ -47,6 +52,7 @@ const commonPublicationInputs = [
   path.join(projectRoot, 'scripts/inline-document-toc.mjs'),
   path.join(projectRoot, 'scripts/publication-assets.mjs'),
   path.join(projectRoot, 'scripts/site-appbar.mjs'),
+  path.join(projectRoot, 'pnpm-lock.yaml'),
   path.join(projectRoot, 'scripts/app-release.mjs'),
   path.join(projectRoot, 'sources/dsl4/app-release.json'),
   path.join(projectRoot, 'docs/config.mjs'),
@@ -594,9 +600,16 @@ export async function buildDocs({force = false} = {}) {
       path.join(projectRoot, 'site/document-index.css'),
       path.join(distRoot, 'document-index.css'),
     ),
-    copyFileIfStale(
-      path.join(projectRoot, 'site/site-shell.css'),
+    writeFileIfChanged(
       path.join(distRoot, 'site-shell.css'),
+      [
+        await readFile(SITE_SHELL_CSS_URL, 'utf8'),
+        await readFile(path.join(projectRoot, 'site/document-controls.css'), 'utf8'),
+      ].join('\n'),
+    ),
+    copyFileIfStale(
+      fileURLToPath(NAVIGATION_CONTRACT_JSON_URL),
+      path.join(distRoot, 'navigation-contract.json'),
     ),
     copyFileIfStale(
       path.join(projectRoot, 'site/site-shell.js'),
