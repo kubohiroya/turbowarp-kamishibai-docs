@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "@kubohiroya/rubygana": "0.9.0",
-    "@kubohiroya/turbowarp-plus-site-header": "0.2.1",
+    "@kubohiroya/turbowarp-plus-site-header": "0.2.2",
     "@types/node": "26.6.11",
     "@vivliostyle/cli": "11.6.0",
     "ajv": "8.20.0",
