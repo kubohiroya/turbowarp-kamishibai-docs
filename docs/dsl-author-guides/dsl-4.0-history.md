@@ -567,10 +567,10 @@ freeze PRの`pnpm verify:full`はNode系1,212件とChromium 13件を通過しま
 
 ### 公開成果物
 
-| 成果物                                                                                                     | byte      | 完全性情報                                                                 |
-| ---------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------- |
-| [Standard SB3](https://kubohiroya.github.io/turbowarp-kamishibai-app/downloads/kamishibai-4.0.0-rc.5.sb3)  | 6,664,571 | SHA-256 `2494b43f43f7b7acbd1ce9d307fcff383d239931aa46de550f76c3eb3ec40f3c` |
-| [npm tarball](https://registry.npmjs.org/@kubohiroya/tmpose-kamishibai/-/tmpose-kamishibai-4.0.0-rc.5.tgz) | 6,425,111 | SHA-256 `f7e9075a0a4445367aa38b2a9a2b71a5a22ff471e7d3795c9a9b1430685c7b23` |
+| 成果物                                                                                                                         | byte      | 完全性情報                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------ | --------- | -------------------------------------------------------------------------- |
+| [Standard SB3](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.0-rc.5/kamishibai-4.0.0-rc.5.sb3) | 6,664,571 | SHA-256 `2494b43f43f7b7acbd1ce9d307fcff383d239931aa46de550f76c3eb3ec40f3c` |
+| [npm tarball](https://registry.npmjs.org/@kubohiroya/tmpose-kamishibai/-/tmpose-kamishibai-4.0.0-rc.5.tgz)                     | 6,425,111 | SHA-256 `f7e9075a0a4445367aa38b2a9a2b71a5a22ff471e7d3795c9a9b1430685c7b23` |
 
 npm registry integrityは
 `sha512-RF4kHhE2e1EzKu5eYwMdV4//8uVj8OflafQ5R1GlRVmQz2ONcdVZfeY6fvB9EC/VO7irL7deH1h9Cqo08jWj7A==`です。
