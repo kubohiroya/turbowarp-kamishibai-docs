@@ -36,8 +36,9 @@ rc.79では、`embedded YAML root [4.0] [main.k4.yml]`を上下につながら�
 - 地震安全チュートリアルのブロック台本： <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples-earthquake%2Flatest%2Ftutorial-blocks-4.0.sb3"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>
 - 浦島太郎のブロック台本： <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples-urashima%2Flatest%2Furashima-blocks-4.0.sb3"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>
 
-拡張の読み込み確認では、名前と配布元を確認し、「必要」と表示された「サンドボックスなし」を明示的に選んで「OK」を押します。
-アイコンの意味、選べない理由、拒否・キャンセルの操作は[機能拡張セキュリティの説明](../user-guides/user-guide-4.0.md#extension-security)を参照してください。
+公式の拡張だけを使う作品は、通常、確認画面が出ずに開きます。
+「確認: この作品は機能拡張を使います」と表示された場合は、機能拡張の名前と配布元を確かめ、信頼できるときだけ「すべて有効にして実行」を押します。
+確認画面が出る理由と各ボタンの意味は[機能拡張セキュリティの説明](../user-guides/user-guide-4.0.md#extension-security)を参照してください。
 ステージのコードにある専用定義ブロックの白い書類アイコンを押すと、JSONをフォームで編集できます。
 編集後は、EditorのファイルメニューからSB3をコンピューターへ保存します。
 
@@ -146,7 +147,7 @@ JSONを使う場合は `{"text":"授業中、教室がゆれ始めました。",
 ## 3. セリフを変更して保存する
 
 1. TurboWarp Editorのファイルメニューから`story-blocks.sb3`を開く
-2. 拡張の名前と配布元を確認し、「必要」と表示された「サンドボックスなし」を選んで「OK」を押す
+2. 確認画面が出た場合は、機能拡張の名前と配布元を確かめ、信頼できるときだけ「すべて有効にして実行」を押す
 3. ステージのコードで`kamishibai [4.0] []`を探す
    版の入力は文字列`4.0`、名前欄は空欄です。Stage上の名前が空の台本がルートです。名前付きハットは
    `includeBlocks`から参照するモジュールで、1個だけでもルートにはなりません。版を別の`story property`へ入力しません。
@@ -198,7 +199,7 @@ JSONを使う場合は `{"text":"授業中、教室がゆれ始めました。",
 <figure class="block-script-form"><img src="../images/block-authoring/form-asset.png" alt="assetの実フォーム。背景のファイルパスを編集して保存する"></figure>
 
 フォームの「保存」の後、EditorのファイルメニューからSB3も保存します。
-フォームが開かない場合は、公開rc.71のCLIで編集用SB3を再生成し、編集用拡張をサンドボックスなしで読み込んだことを確認します。
+フォームが開かない場合は、公開rc.71のCLIで編集用SB3を再生成し、確認画面で編集用拡張を「動かさない」「サンドボックス内で動かす」にしていないことを確認します。
 フォームの操作と8種類の画面は[ブロック版ガイド](../block-author-guides/dsl-4.0-block-author-guide.md#フォームでjsonを編集する)を参照してください。
 
 `NAME`はそれぞれ`EarthquakeClassroom`と`ProtectHead`です。名前欄に引用符やJSONパスは入力しません。

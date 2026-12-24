@@ -31,8 +31,9 @@ Copyright © 2026 Hiroya Kubo. この文書は[CC BY-SA 4.0](https://creativecom
 - 地震安全チュートリアルのブロック台本： <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples-earthquake%2Flatest%2Ftutorial-blocks-4.0.sb3"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>
 - 浦島太郎のブロック台本： <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples-urashima%2Flatest%2Furashima-blocks-4.0.sb3"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>
 
-拡張の読み込み確認では、名前と配布元を確認し、「必要」と表示された「サンドボックスなし」を明示的に選んで「OK」を押します。
-アイコンの意味、選べない理由、拒否・キャンセルの操作は[機能拡張セキュリティの説明](../user-guides/user-guide-4.0.md#extension-security)を参照してください。
+公式の拡張だけを使う作品は、通常、確認画面が出ずに開きます。
+「確認: この作品は機能拡張を使います」と表示された場合は、機能拡張の名前と配布元を確かめ、信頼できるときだけ「すべて有効にして実行」を押します。
+確認画面が出る理由と各ボタンの意味は[機能拡張セキュリティの説明](../user-guides/user-guide-4.0.md#extension-security)を参照してください。
 ステージのコードにある専用定義ブロックの白い書類アイコンを押すと、JSONをフォームで編集できます。
 編集後は、EditorのファイルメニューからSB3をコンピューターへ保存します。
 
@@ -70,7 +71,7 @@ rc.16にはカメラleaseの不具合があるため、ポーズ作品の実行�
 ローカルプレビューはリモート素材を読み込みません。rc.25では失敗時にダイアログが表示されます。
 `K4-ASSET-REMOTE-DISABLED`ならローカル配信へ変更するか、ビルドした作品で確認してください。
 ブラウザーの取得失敗はOFFLINE／CORS／CONNECTに分かれ、CONNECTでは証明書・DNS・サーバ停止などの可能性を確認します。
-CLIはTLSエラーを`K4-ASSET-REMOTE-TLS-001`で報告します。TurboWarp-Plus-Editorでは必要な実行モードと非対応理由を表示します。
+CLIはTLSエラーを`K4-ASSET-REMOTE-TLS-001`で報告します。TurboWarp-Plus-Editorの確認画面では、必要な実行モードを表示します。
 旧Editorでサンドボックス内の実行を選び動かなかった場合は、パレットの案内に従い開き直し、信頼できる拡張の「サンドボックスなし」を選んで許可します。
 
 ## チュートリアルと本書の使い分け

@@ -29,8 +29,9 @@ rc.79では、`embedded YAML root [4.0] [main.k4.yml]`を上下につながら�
 - 地震安全チュートリアルのブロック台本： <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples-earthquake%2Flatest%2Ftutorial-blocks-4.0.sb3"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>
 - 浦島太郎のブロック台本： <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples-urashima%2Flatest%2Furashima-blocks-4.0.sb3"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>
 
-拡張の読み込み確認では、名前と配布元を確認し、「必要」と表示された「サンドボックスなし」を明示的に選んで「OK」を押します。
-アイコンの意味、選べない理由、拒否・キャンセルの操作は[機能拡張セキュリティの説明](../user-guides/user-guide-4.0.md#extension-security)を参照してください。
+公式の拡張だけを使う作品は、通常、確認画面が出ずに開きます。
+「確認: この作品は機能拡張を使います」と表示された場合は、機能拡張の名前と配布元を確かめ、信頼できるときだけ「すべて有効にして実行」を押します。
+確認画面が出る理由と各ボタンの意味は[機能拡張セキュリティの説明](../user-guides/user-guide-4.0.md#extension-security)を参照してください。
 ステージのコードにある専用定義ブロックの白い書類アイコンを押すと、JSONをフォームで編集できます。
 編集後は、EditorのファイルメニューからSB3をコンピューターへ保存します。
 
@@ -181,7 +182,7 @@ Princessスプライトの仮衣装`p1`、`p2`…を参加者のポーズ画像�
 ## フォームでJSONを編集する
 
 1. <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>を開き、公開rc.71のCLIで生成した編集用SB3を読み込む
-2. 編集用拡張をサンドボックスなしで読み込む
+2. 確認画面が出た場合は、機能拡張の名前と配布元を確かめ、信頼できるときだけ「すべて有効にして実行」を押す
 3. 配置した専用ブロックの左端にある白い書類のアイコンを押す。キーボードではアイコンへフォーカスしてEnterを押す
 4. フォームの項目を編集し、「保存」を押す。「キャンセル」では入力欄へ反映しない
 5. EditorのファイルメニューからSB3を保存し、同じ公開rc.71のCLIで書き戻し・検査する。file素材の更新がある場合はbundleを再ビルドする

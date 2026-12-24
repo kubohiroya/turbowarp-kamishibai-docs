@@ -104,8 +104,9 @@ asset・actor・cover・startSceneIndexの省略と、JSON不要のsay/thinkは�
 - 地震安全チュートリアルのブロック台本： <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples-earthquake%2Flatest%2Ftutorial-blocks-4.0.sb3"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>
 - 浦島太郎のブロック台本： <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples-urashima%2Flatest%2Furashima-blocks-4.0.sb3"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>
 
-拡張の読み込み確認では、名前と配布元を確認し、「必要」と表示された「サンドボックスなし」を明示的に選んで「OK」を押します。
-アイコンの意味、選べない理由、拒否・キャンセルの操作は[機能拡張セキュリティの説明](../user-guides/user-guide-4.0.md#extension-security)を参照してください。
+公式の拡張だけを使う作品は、通常、確認画面が出ずに開きます。
+「確認: この作品は機能拡張を使います」と表示された場合は、機能拡張の名前と配布元を確かめ、信頼できるときだけ「すべて有効にして実行」を押します。
+確認画面が出る理由と各ボタンの意味は[機能拡張セキュリティの説明](../user-guides/user-guide-4.0.md#extension-security)を参照してください。
 ステージのコードにある専用定義ブロックの白い書類アイコンを押すと、JSONをフォームで編集できます。
 編集後は、EditorのファイルメニューからSB3をコンピューターへ保存します。
 
@@ -243,7 +244,7 @@ npx --no-install turbowarp-kamishibai author-block-dsl \
 
 1. <a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a>を開き、ファイルメニューから
    `output/block-script/story-blocks.sb3`を読み込みます。既存の作品を編集している場合は先に保存してください。
-2. 拡張の名前と配布元を確認し、「必要」と表示された「サンドボックスなし」を選んで「OK」を押します。
+2. 確認画面が出た場合は、機能拡張の名前と配布元を確かめ、信頼できるときだけ「すべて有効にして実行」を押します。
 3. ステージのコードを選び、台本ハットからつながるシーンのまとまりを探します。
    ルートのハットは`kamishibai [4.0] []`で、名前欄を空にします。旧`when kamishibai DSL source`は廃止しています。
    `opening`の内側に「1秒待つ」「endingへ移動する」に相当する命令があり、`ending`にも待機命令があります。
@@ -497,7 +498,7 @@ JSONは、`{"seconds": 2}`のように名前と値を記述する形式です。
 例えば`asset`は`NAME`に`HeroIdle`、`VALUE`に`"costume:Hero"`を、`actor`は
 `NAME`に`Hero`、`VALUE`に`"HeroIdle"`を入力します。`NAME`にJSONパスや引用符は不要です。
 `control`はキーマップごとに1個、`variable`の値は数値・真偽値・文字列です。
-フォームは対応Editorの`blockEditorDialogs=1`で有効になります。編集用拡張をサンドボックスなしで読み込み、
+フォームは対応Editorの`blockEditorDialogs=1`で有効になります。編集用SB3を開き、
 配置した専用ブロックの左端の書類アイコンを押します。古い編集用SB3は、専用ブロックを持つものも含め、
 公開rc.71のCLIでYAMLへ書き戻して再生成してください。
 8種類の実フォーム画面・用途・入力例は[ブロック版ガイド](../block-author-guides/dsl-4.0-block-author-guide.md#種類別の定義ブロック)を参照してください。
