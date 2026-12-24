@@ -50,7 +50,7 @@ test('resolves local links and images in every Markdown source', () => {
       if (editor.searchParams.has('project_url')) {
         assert.match(
           editor.searchParams.get('project_url'),
-          /^https:\/\/kubohiroya\.github\.io\/turbowarp-kamishibai-samples\/stories\//u,
+          /^https:\/\/kubohiroya\.github\.io\/turbowarp-kamishibai-samples-[a-z-]+\/latest\/[^/]+\.sb3$/u,
           sourcePath,
         );
       }
