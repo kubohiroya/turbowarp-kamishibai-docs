@@ -11,8 +11,8 @@ importers:
         specifier: 0.9.0
         version: 0.9.0
       '@kubohiroya/turbowarp-plus-site-header':
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.4.0
+        version: 0.4.0
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -310,10 +310,10 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@kubohiroya/turbowarp-plus-site-header@0.3.0':
+  '@kubohiroya/turbowarp-plus-site-header@0.4.0':
     resolution:
       {
-        integrity: sha512-GA5SjhWkBRUaB5sgOdAo/lUZDMww52MCK/AyWAFzquVYQqhBdxrbOvq7/yrEtCKR2BBsVoZTS65hgnQ55NE3Kw==,
+        integrity: sha512-dyCz/EfQ+TWHjqrwNv/YtEMvNvlwBk2wYjU603AfFvbTjYMUCLOgdgNU+5raqrZMozWIzDKy+75try/70POblQ==,
       }
     engines: {node: '>=22.18.0'}
 
@@ -5503,7 +5503,7 @@ snapshots:
       kuromoji: 0.1.2
       marked: 15.0.12
 
-  '@kubohiroya/turbowarp-plus-site-header@0.3.0': {}
+  '@kubohiroya/turbowarp-plus-site-header@0.4.0': {}
 
   '@napi-rs/canvas-android-arm64@0.1.69':
     optional: true
