@@ -451,7 +451,7 @@ opening:
   - wait: 1
 ```
 
-### `presentation` — 表示遷移の既定値と会話ビュー
+### `presentation` — 表示遷移の既定値、字幕の表示形式、会話ビュー
 
 scene遷移、背景、actorのcostume切替、actorの表示・非表示に使うcrossfadeの作品既定値を指定します。actionの`transition`が既定値を上書きします。`layout: chat`を指定すると、対応版のPlus Editorで会話を左右の吹き出しとして表示します。
 
@@ -476,6 +476,7 @@ Schema位置: `#/properties/presentation`
 
 - 省略した項目の組み込み既定値は`cut`（0秒）です。
 - crossfadeは`dsl4CrossfadeTransitions`が有効なruntimeだけで実行できます。明示的にOFFにしたruntimeは`K4-TRANSITION-FLAG-001`で実行前に拒否します。
+- `captions`は、`say`と`narration`の本文を表示する形式です。`modes`に`bubble`（吹き出し）、`bottom`（下部の字幕）、`left`（左端の縦書き）、`intertitle`（幕間カード）、`hidden`（文字なし）から選べる形式を並べ、`default`で最初の形式を指定します。4.0.85以降で使えます。
 - `layout`は`stage`（通常の紙芝居）または`chat`（会話ビュー）です。`history: false`で現在の発言だけを表示します。`speakers`のkeyには登場人物のIDを書き、`name`と`side`（`left`／`right`）を指定できます。省略すると全登場人物を宣言順に左右交互で並べます。`chatTitle`を省略すると表示名を並べます。
 
 `presentation` fieldの値:
@@ -486,6 +487,9 @@ transitions:
   backdrop: 0.3
   actorSkin: 0.2
   actorVisibility: 0.15
+captions:
+  modes: [bubble, bottom, hidden]
+  default: bottom
 ```
 
 ### `audio` — BGM遷移の既定値
@@ -2084,7 +2088,7 @@ stage:
 
 ### `bgm`
 
-BGMとしてsound assetを開始します。objectでは切り替えの`transition`、同じassetを最初から鳴らし直す`restart`、0〜100の`volume`を指定できます。
+BGMとしてsound assetを開始します。objectでは切り替えの`transition`、同じassetを最初から鳴らし直す`restart`、場面をまたいで繰り返す`loop`、0〜100の`volume`を指定できます。
 
 Schema位置: `#/$defs/bgmAction`
 
@@ -2099,8 +2103,8 @@ Schema位置: `#/$defs/bgmAction`
 | 形式1 | いずれか一つ | 文字列（`literalId`）（`assetId`） | — |
 | 形式2 | いずれか一つ | object | 未知field不可 |
 
-- 同じasset IDのBGMが再生中の場合、`restart: true`がなければ何もしません。
-- BGMのloop指定は4.0では受理しません。
+- 同じasset IDのBGMが再生中の場合、`restart: true`がなく、`loop`の指定も現在の設定と同じか省略なら何もしません。
+- `loop: true`は4.0.85以降で使えます。曲の切り替え、`stopBgm`、再生の終了・中断まで繰り返します。新しい曲で省略すると一度だけ再生し、同じ曲で省略すると現在の設定を引き継ぎます。
 
 Schemaで検証できる値の例:
 
@@ -2108,7 +2112,7 @@ Schemaで検証できる値の例:
 bgm:
   sound: EndingTheme
   transition: 1.2
-  restart: true
+  loop: true
   volume: 80
 ```
 
@@ -2206,7 +2210,7 @@ broadcastMessageAndWait:
 
 ### `transition`
 
-名前付きeffectを指定秒数で実行します。利用できるeffectはruntime capabilityとも照合します。
+見た目の効果を指定秒数で実行します。`effect`には`fadeOut`、`fadeUp`、`fadeToWhite`、`fadeFromWhite`、`reset`を使えます。
 
 Schema位置: `#/$defs/transitionAction`
 
@@ -2225,12 +2229,16 @@ Schema位置: `#/$defs/transitionAction`
 | `effect` | 必須 | 文字列（`id`） | pattern `^[\p{L}_][\p{L}\p{N}_-]*$` |
 | `seconds` | 必須 | 数値 | 0以上 |
 
+- `layer: overlay`は背景と登場人物を黒または白の覆いで隠し、場面を移っても覆いを保ちます。省略時はステージの明るさを変えます。`holdSeconds`は覆い終わってから待つ秒数で、`layer: overlay`のときだけ指定できます。どちらも4.0.85以降で使えます。
+
 Schemaで検証できる値の例:
 
 ```yaml
 transition:
   effect: fadeOut
+  layer: overlay
   seconds: 0.5
+  holdSeconds: 0.4
 ```
 
 ### `presentationEffect`
@@ -2411,7 +2419,7 @@ poseInputToChangeScene:
 
 ### `choice`
 
-キー・タッチ・ポーズを一つのactionで同時に待ち、最初に届いた入力のoptionの`scene`へ移動します。各optionは`scene`と、`key`または`touch`の少なくとも一方を持ちます。
+ボタン・キー・タッチ・ポーズを一つのactionで同時に待ち、最初に届いた入力のoptionの`scene`へ移動します。各optionは`scene`と、`button`、`key`、`touch`の少なくとも一つを持ちます。
 
 Schema位置: `#/$defs/choiceAction`
 
@@ -2429,10 +2437,11 @@ Schema位置: `#/$defs/choiceAction`
 | `presentation` | 任意 | object（`choicePresentation`） | 未知field不可 |
 | `timeout` | 任意 | object | 未知field不可 |
 
-- `pose`だけのoptionは拒否します。カメラが使えない環境でもキーかタッチで選べるようにするためです。`pose`を使うsceneには`recognitionModel`が必要です。
+- `pose`だけのoptionは拒否します。カメラが使えない環境でもボタン・キー・タッチのいずれかで選べるようにするためです。`pose`を使うsceneには`recognitionModel`が必要です。
 - 二つのoptionが同じキー・actor・pose labelを使うと`K4-CHOICE-001`で拒否します。
 - optionの`variables`（最大16件）は、選ばれたoptionの分だけ`choice`の完了と同時に確定します。取り消し・中断・失敗では何も変わりません。
 - 選択肢の文言はoptionの`label`に書きます。翻訳する場合は`text`の代わりに`labelId`を指定します。描画先は`label.actor`で指定でき、省略時は`touch`のアクターを使います。
+- `button`を書くと、クリックやタップで選べるボタンをステージに表示します。`text`か`labelId`で文言を指定し、並び方・位置・配色は`choice`の`presentation`で指定します。4.0.85以降で使えます。
 - `timeout`には秒数（`seconds`）と時間切れで選ぶoption（`option`）を指定できます。
 - 公開版では4.0.45以降で使えます。optionの`variables`は4.0.51以降です。
 
@@ -2440,6 +2449,7 @@ Schemaで検証できる値の例:
 
 ```yaml
 choice:
+  presentation: {title: どちらに進みますか？, layout: row}
   options:
     stairs:
       scene: upstairs
@@ -2449,7 +2459,7 @@ choice:
       label: {text: 石段をのぼる, style: ChoiceLabel}
       variables:
         - changeVariable: {name: courage, by: 1}
-    door: {scene: outside, key: KeyB, touch: DoorButton}
+    door: {scene: outside, key: KeyB, button: {text: 扉を開ける}}
 ```
 
 ### `stopBgm`
