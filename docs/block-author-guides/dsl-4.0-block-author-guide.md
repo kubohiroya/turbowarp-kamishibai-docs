@@ -595,6 +595,30 @@ _図: eagerの素材は物語の開始前にまとめて準備します。lazy�
 
 `backdrop`は必須で、背景アセットを指定します。`bgm`は任意で、音アセットを指定します。
 
+### 終演カードと素材クレジット（4.0.85以降） {#ending-card}
+
+最後のシーンが終わったときに、締めの言葉と素材クレジットを載せたカードを表示できます。
+「作品の設定」にある「台本の終わりに到達したときの設定 = JSON [VALUE]」ブロックへ、次のように書きます。
+
+```json
+{"card": {"title": "おしまい", "message": "ご覧いただきありがとうございました。", "seconds": 5}}
+```
+
+素材クレジットは「表紙に出す題名と作者 = JSON [VALUE]」ブロックの`credits`へ書きます。
+
+```json
+{
+  "title": "ある夜の物語",
+  "credits": [{"title": "夜の曲", "author": "作曲者の名前", "license": "CC BY 4.0"}]
+}
+```
+
+- `card: {}`とだけ書くと、「おしまい」（英語の表示では「The End」）を5秒間表示します。`seconds`は0より大きく120以下です。
+- `titleScreen.credits`に書いた素材クレジットは、タイトルの「クレジットを表示」とカードの両方に出ます。カードに出さないときは`showCredits: false`を指定します。
+- 指定した秒数が過ぎるか「次へ」を押すとカードが閉じ、タイトルに戻ります。タイトルを出さずに始めた作品は、タイトルへ戻りません（4.0.126以降）。
+- 途中で停止したとき、場面のスキップで終えたとき、エラーのときは、カードを表示しません。
+- 古い台本の`returnToTitle`は読み込めますが、非推奨です。新しい台本には書きません。
+
 ### 読み込み中の表示
 
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-11.svg" alt="読み込み中の表示（1/2）の台本ブロック"></figure>
@@ -745,6 +769,33 @@ DSL 4.0の標準テキスト表現はSVG Textです。最初に`textStyles`で�
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-19.svg" alt="SVG Textを設定するの台本ブロック"></figure>
 
 行形式のText Asset commandは4.0 core schemaにありません。`textStyles`と`Actor.setText`を使用してください。
+
+## 字幕の表示形式を選べるようにする（4.0.85以降） {#caption-modes}
+
+`presentation`の`captions`を設定すると、同じ`say`と`narration`の本文を、吹き出し以外の形でも表示できます。
+表示形式ごとにセリフを書き分ける必要はありません。`presentation`には専用ブロックがないため、`story property`の
+`PATH`を`["presentation","captions"]`とし、`VALUE`へ次のように書きます。
+
+```json
+{"modes": ["bubble", "bottom", "left", "intertitle", "hidden"], "default": "bottom"}
+```
+
+`story property`は新しいパレットに出ません。台本にまだない場合は、文書をYAML表示に切り替えて、
+[YAMLでの書き方](../dsl-author-guides/dsl-4.0-author-guide.md#caption-modes)のとおりに加えます。
+
+| 値           | 表示                                                   |
+| ------------ | ------------------------------------------------------ |
+| `bubble`     | 台本で指定した通常の吹き出し                           |
+| `bottom`     | ステージ下部の字幕                                     |
+| `left`       | ステージ左端の縦書き                                   |
+| `intertitle` | ステージ全体を覆う幕間カード                           |
+| `hidden`     | 文字を表示しない。文字送り、音声、待ち時間は台本に従う |
+
+- `modes`には、作品で選べるようにする表示を1つ以上並べます。2つ以上あると、再生する人が再生設定画面の「字幕の表示形式」で選べます。
+- `default`は最初の表示です。省略すると`modes`の先頭を使います。
+- `textStyles`には、`bottom`、`left`、`intertitle`に使う文字の見た目を、登録済みの`textStyles`の名前で指定します。省略できます。
+- 切り替えは次のセリフから反映します。字幕の言語とは別に選べます。`think`の考えごとは吹き出しのまま表示します。
+- `captions`を書かない作品は、これまでどおりに表示します。
 
 ## セリフの見た目（bubble style）を設定する
 
@@ -1000,26 +1051,28 @@ sceneへ指定がなければstory既定へ戻り、前sceneの値を持ち越�
 
 Global actionはアクター名を付けずに記述します。
 
-| action                    | 短形式または主な引数           | 役割                              |
-| ------------------------- | ------------------------------ | --------------------------------- |
-| `stage`                   | 背景ID                         | 背景を変更する                    |
-| `bgm`                     | 音ID                           | BGMの再生を依頼する               |
-| `stopBgm`                 | なし、またはfade-outの秒数     | BGMを止める                       |
-| `setBgmVolume`            | 0〜100の音量                   | BGMの音量を変える                 |
-| `sound`                   | 音ID                           | 効果音の再生を依頼する            |
-| `wait`                    | 0以上の秒数                    | 指定時間待つ                      |
-| `debugger`                | `null`                         | development debugの停止境界を置く |
-| `broadcastMessageAndWait` | message名                      | message receiverの完了を待つ      |
-| `transition`              | `effect`、`seconds`            | 見た目の遷移効果を実行する        |
-| `goto`                    | シーンID                       | 指定シーンへ移動する              |
-| `branch`                  | 分岐ID                         | 条件分岐を評価して移動する        |
-| `setVariable`             | `name`、`value`                | 変数へ値を代入する                |
-| `changeVariable`          | `name`、`by`                   | 数値の変数へ値を加える            |
-| `toggleVariable`          | 変数名                         | 真偽値の変数を反転する            |
-| `keyInputToChangeScene`   | キーからシーンへのmapping      | キー入力を待って移動する          |
-| `touchInputToChangeScene` | アクターからシーンへのmapping  | タッチ入力を待って移動する        |
-| `poseInputToChangeScene`  | ポーズからシーンへのmapping    | 最初に認識したポーズで移動する    |
-| `imageInputToChangeScene` | 画像classからシーンへのmapping | 最初に認識した画像classで移動する |
+| action                    | 短形式または主な引数           | 役割                               |
+| ------------------------- | ------------------------------ | ---------------------------------- |
+| `stage`                   | 背景ID                         | 背景を変更する                     |
+| `bgm`                     | 音ID                           | BGMの再生を依頼する                |
+| `stopBgm`                 | なし、またはfade-outの秒数     | BGMを止める                        |
+| `setBgmVolume`            | 0〜100の音量                   | BGMの音量を変える                  |
+| `sound`                   | 音ID                           | 効果音の再生を依頼する             |
+| `wait`                    | 0以上の秒数                    | 指定時間待つ                       |
+| `debugger`                | `null`                         | development debugの停止境界を置く  |
+| `broadcastMessageAndWait` | message名                      | message receiverの完了を待つ       |
+| `transition`              | `effect`、`seconds`            | 見た目の遷移効果を実行する         |
+| `narration`               | `text`と終了条件               | 話者のいない本文を表示する         |
+| `goto`                    | シーンID                       | 指定シーンへ移動する               |
+| `branch`                  | 分岐ID                         | 条件分岐を評価して移動する         |
+| `setVariable`             | `name`、`value`                | 変数へ値を代入する                 |
+| `changeVariable`          | `name`、`by`                   | 数値の変数へ値を加える             |
+| `toggleVariable`          | 変数名                         | 真偽値の変数を反転する             |
+| `keyInputToChangeScene`   | キーからシーンへのmapping      | キー入力を待って移動する           |
+| `touchInputToChangeScene` | アクターからシーンへのmapping  | タッチ入力を待って移動する         |
+| `poseInputToChangeScene`  | ポーズからシーンへのmapping    | 最初に認識したポーズで移動する     |
+| `imageInputToChangeScene` | 画像classからシーンへのmapping | 最初に認識した画像classで移動する  |
+| `choice`                  | `options`                      | 選択肢を示し、選ばれた先へ移動する |
 
 ### 背景、音、待機
 
@@ -1066,7 +1119,23 @@ crossfadeを明示的にOFFにしたruntimeでは、`transition`を含む台本�
 
 BGMが鳴っていないときの`stopBgm`と`setBgmVolume`は何もしません。次に鳴るBGMの音量として覚えておくことも
 ありません。fade-inは、BGMが鳴っていない状態で`bgm`へcrossfadeの`transition`を指定すると得られます。
-同じBGMが鳴っている間の`bgm`は、`restart: true`を指定しない限り何もしません。BGMのloop指定は4.0ではできません。
+同じBGMが鳴っている間の`bgm`は、`restart: true`を指定しない限り何もしません。
+
+#### BGMを繰り返す（4.0.85以降） {#bgm-loop}
+
+`loop`を省略した`bgm`は、曲を一度だけ再生します。`loop: true`を指定すると繰り返します。
+
+`play BGM`のブロックには`loop`の入力欄がありません。ブロックを`action options`で囲み、`PROPERTIES`へ次のように書きます。
+
+```json
+{"arguments": {"loop": true, "volume": 50}}
+```
+
+場面を移っても再生位置を保ち、別の曲へ切り替えるか、`stopBgm`を実行するか、再生が終了・中断するまで続きます。
+
+- 曲を切り替えるときに`loop`を省略すると、新しい曲は一度だけ再生します。続けて繰り返すには、新しい曲にも`loop: true`を書きます。
+- 同じ曲で`loop`を省略すると、現在の設定を引き継ぎます。
+- 現在と異なる`loop`を指定すると、その曲を曲頭から再生し直します。
 
 ### 動画を表示・操作する
 
@@ -1092,8 +1161,28 @@ receiver threadがすべて終了してから次actionへ進みます。終了�
 <figure class="block-script-diagram"><img src="../images/block-authoring/guide-45.svg" alt="画面効果の台本ブロック"></figure>
 
 `transition`は見た目の効果だけを実行し、シーンを移動しません。移動が必要なら、次に`goto`または
-`branch`を書きます。`effect`は識別子であり、実際に利用できる効果名はTurboWarp接続側の実装契約で
-確定します。
+`branch`を書きます。`effect`には次の名前を使います。
+
+| `effect`        | 効果                                   |
+| --------------- | -------------------------------------- |
+| `fadeOut`       | 黒へ暗転する                           |
+| `fadeUp`        | 黒から明転する                         |
+| `fadeToWhite`   | 白へ変化する                           |
+| `fadeFromWhite` | 白から戻る                             |
+| `reset`         | かかっている効果を外し、元の表示へ戻す |
+
+#### 覆いをかけたまま場面を替える（4.0.85以降） {#overlay-transition}
+
+`transition`ブロックの`LAYER`で`overlay`を選ぶと、背景と登場人物の全体を黒または白の覆いで隠します。覆いは次のシーンへ
+移っても残るので、暗転中に背景や登場人物を入れ替え、準備ができてから明転できます。
+
+1. 移る前のシーンの最後に、`EFFECT`を`fadeOut`、`LAYER`を`overlay`にした`transition`を置き、続けて`goto`を置く
+2. 移った先のシーンで背景と登場人物を整える
+3. `EFFECT`を`fadeUp`、`LAYER`を`overlay`にした`transition`を置く
+
+`HOLD`は、覆い終わってから次の命令へ進むまで待つ秒数です。空欄にすると待ちません。`LAYER`が`overlay`のときだけ使えます。
+白い覆いは`fadeToWhite`でかけ、`fadeFromWhite`で外します。かける効果と外す効果の両方に`overlay`を指定してください。
+再生を終了・停止すると覆いは外れます。
 
 ### シーン移動
 
@@ -1115,6 +1204,29 @@ receiver threadがすべて終了してから次actionへ進みます。終了�
 
 左側には登録済みアクター、右側には登録済みシーンを指定します。
 
+### 選択肢のボタンを表示する（4.0.85以降） {#choice-buttons}
+
+`wait for choice by key, touch or pose [OPTIONS]`は、選択肢を示して入力を待ち、選ばれたシーンへ移動します。
+選択肢に`button`を書くと、クリックやタップで選べるボタンをステージに表示します。
+ボタン用の登場人物や画像を用意する必要はありません。`OPTIONS`へ次のように書きます。
+
+```json
+{
+  "presentation": {"title": "どちらに進みますか？", "layout": "row", "position": "bottom"},
+  "options": {
+    "sea": {"scene": "seaRoute", "key": "Digit1", "button": {"text": "海へ行く"}},
+    "end": {"scene": "ending", "key": "Digit2", "button": {"text": "ここで終わる"}}
+  }
+}
+```
+
+- ボタンは`options`の記述順に並びます。`layout`は`column`（縦、省略時）か`row`（横）、`position`は`bottom`（省略時）、`center`、`top`です。
+- `presentation`は省略できます。`theme`の色は6桁、または透明度を含む8桁の16進数で指定し、`cornerRadius`は0〜40です。
+- 各選択肢には`scene`と、`button`、`key`、`touch`の少なくとも一つが必要です。`key`を併記すると、キーでも選べます。
+- 表示したときは先頭のボタンにフォーカスがあります。TabとShift+Tabで移動し、EnterかSpaceで決定できます。
+- 翻訳する文言には`text`の代わりに`labelId`を指定し、言語稿の`labels`に訳を書きます。
+- 選択が決まったとき、時間切れになったとき、再生を中断したときに、ボタンは消えます。
+
 ### 次に実行するシーンの決まり方
 
 シーンの中ではアクションを上から順に実行します。移動するアクションを実行するとその移動先へ、移動しないまま
@@ -1132,6 +1244,7 @@ _図: 移動先を決めるのは、移動するアクションと`scenes`の記
 | `keyInputToChangeScene`   | 押されたキーに対応するシーン                                                           | キー入力             |
 | `touchInputToChangeScene` | タッチされたアクターに対応するシーン                                                   | タッチ入力           |
 | `poseInputToChangeScene`  | 最初に認識したポーズに対応するシーン                                                   | ポーズ認識           |
+| `choice`                  | 選ばれた選択肢の`scene`                                                                | 選択肢の入力         |
 | 移動するアクションなし    | `scenes`の記述順で次のシーン。最後のシーンなら物語が終了する                           | シーンの全アクション |
 | `transition`              | 移動しない。続けて`goto`または`branch`を書く                                           | 画面効果の秒数       |
 
