@@ -15,7 +15,7 @@
     "url": "https://github.com/kubohiroya"
   },
   "license": "SEE LICENSE IN LICENSES.md",
-  "packageManager": "pnpm@11.28.8",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=24.0.0"
   },
